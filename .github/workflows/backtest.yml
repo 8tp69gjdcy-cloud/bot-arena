@@ -1,0 +1,35 @@
+name: Backtest
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13 6 * * 6"   # hver lørdag morgen
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-arena
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Kør backtest
+        env:
+          ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
+          ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
+        run: python bots/backtest.py
+      - name: Gem resultat
+        run: |
+          git config user.name "bot-arena"
+          git config user.email "bot-arena@users.noreply.github.com"
+          git add docs/data/backtest.json
+          git diff --cached --quiet || git commit -m "Ny backtest"
+          git push

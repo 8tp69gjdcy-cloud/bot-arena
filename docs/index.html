@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Arena</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2e38; --text:#e7e9ee; --muted:#8b91a0; --a:#4f8cff; --b:#f0a03c; --spy:#8b91a0; --up:#3ccf7a; --down:#ef5a5a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { margin:0 0 4px; font-size: 28px; }
+  h2 { font-size: 17px; margin: 0 0 14px; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+  .grid .card { margin-bottom:0; }
+  .name { font-weight:600; display:flex; align-items:center; gap:8px; }
+  .dot { width:10px; height:10px; border-radius:50%; }
+  .big { font-size: 30px; font-weight: 700; margin: 10px 0 2px; font-variant-numeric: tabular-nums; }
+  .ret { font-weight:600; font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 10px; line-height: 1.5; }
+  .lead { font-size: 15px; margin-bottom:16px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 30px 0; text-align:center; }
+  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bot Arena</h1>
+  <p class="sub">To bots med hver 100.000 USD i falske penge (Alpaca paper trading). Opdateres hver hverdag.</p>
+
+  <div class="card lead" id="leader">Henter data…</div>
+
+  <div class="grid">
+    <div class="card" id="card-A"></div>
+    <div class="card" id="card-B"></div>
+  </div>
+
+  <div class="card">
+    <h2>Formue over tid (live)</h2>
+    <div id="live-wrap"><canvas id="live" height="110"></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>Backtest: hvordan strategierne ville have klaret sig</h2>
+    <div id="bt-wrap"><canvas id="bt" height="110"></canvas></div>
+    <p class="meta">Simulering på historiske kurser, uden kurtage. Fortid er ingen garanti for fremtiden. SPY er S&amp;P 500 til sammenligning.</p>
+  </div>
+
+  <div class="card">
+    <h2>Seneste handler</h2>
+    <div class="grid" id="trades"></div>
+  </div>
+</main>
+<script>
+const START = 100000;
+const BOTS = {
+  A: { name: "Bot A – Momentum", color: "#4f8cff", desc: "Køber de 5 aktier, der er steget mest de sidste ~3 måneder." },
+  B: { name: "Bot B – Kontrarianer", color: "#f0a03c", desc: "Køber de 5 aktier, der er faldet mest den seneste uge (i en optrend)." },
+};
+const usd = v => v.toLocaleString("da-DK", { maximumFractionDigits: 0 }) + " USD";
+const pct = v => (v >= 0 ? "+" : "") + (v * 100).toLocaleString("da-DK", { maximumFractionDigits: 2 }) + " %";
+const getJSON = url => fetch(url + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+
+Chart.defaults.color = "#8b91a0";
+Chart.defaults.borderColor = "#2a2e38";
+function lineChart(el, datasets) {
+  new Chart(el, {
+    type: "line",
+    data: { datasets },
+    options: {
+      parsing: false, animation: false, interaction: { mode: "index", intersect: false },
+      elements: { point: { radius: 0 } },
+      scales: { x: { type: "category", labels: datasets[0].data.map(p => p.x), ticks: { maxTicksLimit: 8 } },
+                y: { ticks: { callback: v => (v / 1000).toLocaleString("da-DK") + "k" } } },
+      plugins: { tooltip: { callbacks: { label: c => c.dataset.label + ": " + usd(c.parsed.y) } } },
+    },
+  });
+}
+
+(async () => {
+  const [history, bt] = await Promise.all([getJSON("data/history.json"), getJSON("data/backtest.json")]);
+  const latest = history && history.length ? history[history.length - 1] : null;
+
+  for (const id of ["A", "B"]) {
+    const b = BOTS[id], s = latest && latest.bots[id];
+    const eq = s ? s.equity : START, r = eq / START - 1;
+    document.getElementById("card-" + id).innerHTML = `
+      <div class="name"><span class="dot" style="background:${b.color}"></span>${b.name}</div>
+      <div class="big">${usd(eq)}</div>
+      <div class="ret ${r >= 0 ? "up" : "down"}">${pct(r)}</div>
+      <div class="meta">${b.desc}<br>Ejer: ${s && s.positions.length ? s.positions.join(", ") : "ingenting endnu"}</div>`;
+  }
+
+  if (latest) {
+    const a = latest.bots.A.equity, b = latest.bots.B.equity;
+    const diff = Math.abs(a - b);
+    document.getElementById("leader").innerHTML = diff < 1
+      ? "Stillingen er lige."
+      : `<b>${BOTS[a > b ? "A" : "B"].name}</b> fører med ${usd(diff)}. Sidst opdateret ${latest.time.replace("T", " ").replace("Z", " UTC")}.`;
+    const ds = ["A", "B"].map(id => ({
+      label: BOTS[id].name, borderColor: BOTS[id].color, borderWidth: 2,
+      data: history.filter(h => h.bots[id]).map(h => ({ x: h.time.slice(0, 10), y: h.bots[id].equity })),
+    }));
+    lineChart(document.getElementById("live"), ds);
+    document.getElementById("trades").innerHTML = ["A", "B"].map(id => {
+      const t = [...history].reverse().find(h => h.bots[id] && h.bots[id].trades.length);
+      return `<div><div class="name"><span class="dot" style="background:${BOTS[id].color}"></span>${BOTS[id].name}</div>
+        ${t ? `<p class="meta">${t.time.slice(0, 10)}</p><ul>${t.bots[id].trades.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p class="meta">Ingen handler endnu.</p>`}</div>`;
+    }).join("");
+  } else {
+    document.getElementById("leader").textContent = "Konkurrencen er ikke startet endnu. Den første kørsel sker næste hverdag, mens det amerikanske marked er åbent.";
+    document.getElementById("live-wrap").innerHTML = '<div class="empty">Ingen data endnu.</div>';
+    document.getElementById("trades").innerHTML = '<div class="meta">Ingen handler endnu.</div>';
+  }
+
+  if (bt) {
+    const ds = [
+      ...["A", "B"].map(id => ({ label: BOTS[id].name, borderColor: BOTS[id].color, borderWidth: 2, data: bt.curves[id].map(([x, y]) => ({ x, y })) })),
+      { label: "SPY (S&P 500)", borderColor: "#8b91a0", borderDash: [4, 4], borderWidth: 1.5, data: bt.curves.SPY.map(([x, y]) => ({ x, y })) },
+    ];
+    lineChart(document.getElementById("bt"), ds);
+  } else {
+    document.getElementById("bt-wrap").innerHTML = '<div class="empty">Backtesten er ikke kørt endnu.</div>';
+  }
+})();
+</script>
+</body>
+</html>

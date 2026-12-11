@@ -1,0 +1,37 @@
+name: Kør bots
+
+on:
+  schedule:
+    - cron: "47 15 * * 1-5"   # hverdage kl. 15:47 UTC (16:47 dansk vintertid), mens USA-markedet er åbent
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-arena
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Rebalancér og log formue
+        env:
+          ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
+          ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
+          ALPACA_B_KEY: ${{ secrets.ALPACA_B_KEY }}
+          ALPACA_B_SECRET: ${{ secrets.ALPACA_B_SECRET }}
+        run: python bots/run.py
+      - name: Gem historik
+        run: |
+          git config user.name "bot-arena"
+          git config user.email "bot-arena@users.noreply.github.com"
+          git add docs/data/history.json
+          git diff --cached --quiet || git commit -m "Dagens resultater"
+          git push
