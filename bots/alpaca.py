@@ -11,7 +11,9 @@ DATA_URL = "https://data.alpaca.markets"
 
 class Alpaca:
     def __init__(self, key_env: str, secret_env: str):
-        key, secret = os.environ.get(key_env), os.environ.get(secret_env)
+        # strip(): fjerner mellemrum/linjeskift der kan komme med ved indsættelse
+        key = (os.environ.get(key_env) or "").strip()
+        secret = (os.environ.get(secret_env) or "").strip()
         if not key or not secret:
             raise SystemExit(f"Mangler hemmeligheden {key_env} eller {secret_env}")
         self.s = requests.Session()
