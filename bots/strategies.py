@@ -23,8 +23,8 @@ def momentum(closes, lookback=63, skip=5):
     return ranked[:HOLDINGS]
 
 
-def contrarian(closes, lookback=5, trend=200):
-    """Bot B: køb de 5 aktier der er faldet mest den seneste uge,
+def contrarian(closes, lookback=3, trend=200):
+    """Bot B: køb de 5 aktier der er faldet mest de seneste 3 handelsdage,
     men kun hvis de stadig ligger over deres 200-dages gennemsnit."""
     scores = {}
     for sym, series in closes.items():

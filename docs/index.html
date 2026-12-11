@@ -60,7 +60,7 @@
 const START = 100000;
 const BOTS = {
   A: { name: "Bot A – Momentum", color: "#4f8cff", desc: "Køber de 5 aktier, der er steget mest de sidste ~3 måneder." },
-  B: { name: "Bot B – Kontrarianer", color: "#f0a03c", desc: "Køber de 5 aktier, der er faldet mest den seneste uge (i en optrend)." },
+  B: { name: "Bot B – Kontrarianer", color: "#f0a03c", desc: "Køber de 5 aktier, der er faldet mest de seneste 3 dage (i en optrend)." },
 };
 const usd = v => v.toLocaleString("da-DK", { maximumFractionDigits: 0 }) + " USD";
 const pct = v => (v >= 0 ? "+" : "") + (v * 100).toLocaleString("da-DK", { maximumFractionDigits: 2 }) + " %";

@@ -5,7 +5,7 @@ To trading-bots konkurrerer mod hinanden med hver 100.000 USD i **falske penge**
 | Bot | Strategi |
 |---|---|
 | **A – Momentum** | Ejer de 5 aktier, der er steget mest de sidste ~3 måneder (seneste uge springes over). |
-| **B – Kontrarianer** | Ejer de 5 aktier, der er faldet mest den seneste uge, men kun hvis de ligger over deres 200-dages gennemsnit. |
+| **B – Kontrarianer** | Ejer de 5 aktier, der er faldet mest de seneste 3 handelsdage, men kun hvis de ligger over deres 200-dages gennemsnit. |
 
 Begge vælger fra de samme 25 store amerikanske aktier, investerer 95 % i lige store dele og rebalancerer én gang hver hverdag.
 

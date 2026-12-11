@@ -32,8 +32,8 @@ def make(lookback, trend=200, holdings=5, uptrend_63=False, zscore=False):
 
 
 VARIANTS = {
-    "nu: 5d fald, >200d": make(5),
-    "3d fald, >200d": make(3),
+    "gammel B: 5d fald, >200d": make(5),
+    "nu: 3d fald, >200d": make(3),
     "10d fald, >200d": make(10),
     "21d fald, >200d": make(21),
     "5d fald, >200d, 10 aktier": make(5, holdings=10),
