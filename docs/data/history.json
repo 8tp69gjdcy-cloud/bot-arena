@@ -1,0 +1,31 @@
+[
+ {
+  "time": "2026-12-14T17:19Z",
+  "bots": {
+   "A": {
+    "equity": 100000.0,
+    "cash": 100000.0,
+    "positions": [],
+    "trades": [
+     "KØB 18 COST",
+     "KØB 143 DIS",
+     "KØB 28 MA",
+     "KØB 109 PG",
+     "KØB 155 WMT"
+    ]
+   },
+   "B": {
+    "equity": 100000.0,
+    "cash": 100000.0,
+    "positions": [],
+    "trades": [
+     "KØB 57 AAPL",
+     "KØB 18 COST",
+     "KØB 204 KO",
+     "KØB 28 MA",
+     "KØB 155 WMT"
+    ]
+   }
+  }
+ }
+]
