@@ -101,5 +101,41 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-17T16:24Z",
+  "bots": {
+   "A": {
+    "equity": 98054.13,
+    "cash": 6300.37,
+    "positions": [
+     "COST",
+     "DIS",
+     "MA",
+     "PG",
+     "V"
+    ],
+    "trades": [
+     "KØB 1 PG"
+    ]
+   },
+   "B": {
+    "equity": 98226.57,
+    "cash": 5535.54,
+    "positions": [
+     "AAPL",
+     "COST",
+     "DIS",
+     "HD",
+     "WMT"
+    ],
+    "trades": [
+     "SÆLG 57 AAPL",
+     "SÆLG 1 DIS",
+     "KØB 29 MA",
+     "KØB 1 WMT"
+    ]
+   }
+  }
  }
 ]
