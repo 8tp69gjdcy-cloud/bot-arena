@@ -137,5 +137,45 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-18T16:21Z",
+  "bots": {
+   "A": {
+    "equity": 100163.1,
+    "cash": 6128.69,
+    "positions": [
+     "COST",
+     "DIS",
+     "MA",
+     "PG",
+     "V"
+    ],
+    "trades": [
+     "SÆLG 1 DIS",
+     "SÆLG 44 V",
+     "KØB 57 HD"
+    ]
+   },
+   "B": {
+    "equity": 100516.37,
+    "cash": 5561.09,
+    "positions": [
+     "COST",
+     "DIS",
+     "HD",
+     "MA",
+     "WMT"
+    ],
+    "trades": [
+     "SÆLG 18 COST",
+     "SÆLG 147 DIS",
+     "SÆLG 57 HD",
+     "SÆLG 29 MA",
+     "SÆLG 156 WMT",
+     "KØB 376 JNJ"
+    ]
+   }
+  }
  }
 ]
