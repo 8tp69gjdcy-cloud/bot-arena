@@ -177,5 +177,39 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-21T16:29Z",
+  "bots": {
+   "A": {
+    "equity": 99819.85,
+    "cash": 6224.5,
+    "positions": [
+     "COST",
+     "DIS",
+     "HD",
+     "MA",
+     "PG"
+    ],
+    "trades": [
+     "SÆLG 2 DIS",
+     "SÆLG 57 HD",
+     "KØB 1 PG",
+     "KØB 43 V"
+    ]
+   },
+   "B": {
+    "equity": 101035.35,
+    "cash": 5065.11,
+    "positions": [
+     "JNJ"
+    ],
+    "trades": [
+     "SÆLG 376 JNJ",
+     "KØB 146 HD",
+     "KØB 518 KO"
+    ]
+   }
+  }
  }
 ]
