@@ -211,5 +211,38 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-22T16:32Z",
+  "bots": {
+   "A": {
+    "equity": 100805.29,
+    "cash": 6437.44,
+    "positions": [
+     "COST",
+     "DIS",
+     "MA",
+     "PG",
+     "V"
+    ],
+    "trades": [
+     "KØB 1 DIS"
+    ]
+   },
+   "B": {
+    "equity": 101229.49,
+    "cash": 31620.62,
+    "positions": [
+     "HD",
+     "KO"
+    ],
+    "trades": [
+     "SÆLG 49 HD",
+     "SÆLG 518 KO",
+     "KØB 68 AMD",
+     "KØB 83 AVGO"
+    ]
+   }
+  }
  }
 ]
