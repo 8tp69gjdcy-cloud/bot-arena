@@ -244,5 +244,39 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-23T16:30Z",
+  "bots": {
+   "A": {
+    "equity": 101607.64,
+    "cash": 6440.41,
+    "positions": [
+     "COST",
+     "DIS",
+     "MA",
+     "PG",
+     "V"
+    ],
+    "trades": [
+     "SÆLG 2 DIS",
+     "KØB 1 PG"
+    ]
+   },
+   "B": {
+    "equity": 102799.91,
+    "cash": 17231.97,
+    "positions": [
+     "AMD",
+     "AVGO",
+     "HD"
+    ],
+    "trades": [
+     "SÆLG 83 AVGO",
+     "KØB 1 HD",
+     "KØB 83 TSLA"
+    ]
+   }
+  }
  }
 ]
