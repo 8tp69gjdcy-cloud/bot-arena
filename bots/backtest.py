@@ -25,9 +25,7 @@ def TESTS(old, core_sh, sh):
     return [
         ("gamle regler", {"rules": old, "shadow": core_sh, "core_only": True}),
         ("+ lån, ingen risikogrænse", {"rules": {**RULES, "short": False}, "shadow": core_sh, "core_only": True}),
-        ("+ short", {"shadow": core_sh, "core_only": True}),
-        ("+ hele markedet, risiko 3%", {"rules": {**RULES, "risk": 0.03}, "shadow": sh}),
-        ("+ hele markedet", {"shadow": sh}),
+        ("+ hele markedet, højst 2", {"shadow": sh}),
     ]
 
 
