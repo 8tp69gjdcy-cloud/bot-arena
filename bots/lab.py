@@ -23,10 +23,15 @@ def show(name, curve, trades=(), exp=1.0):
 
 show("SPY", benchmark(spy, dates))
 R = lambda **k: {**RULES, **k}
-for n, b, r in [
-    ("A 3,5 ATR 1%", TrendHunter(), RULES), ("A 3,5 ATR 2%", TrendHunter(), R(risk=.02)), ("A 5 ATR 2%", TrendHunter(trail=5), R(risk=.02)),
-    ("B band need3 1%", ReversalHunter(), RULES),
-    ("B run need2 trend 1%", ReversalHunter(need=2, target="run"), RULES), ("B run need2 1%", ReversalHunter(need=2, target="run", trend=False), RULES),
-    ("B run need2 trend 2%", ReversalHunter(need=2, target="run"), R(risk=.02)), ("B run need2 2%", ReversalHunter(need=2, target="run", trend=False), R(risk=.02)),
-]:
-    show(n, *simulate(b, ind, dates, rules=r))
+VARIANTS = [
+    ("A rs t3,5", TrendHunter(rs=True), R()), ("A rs t3,5 2%", TrendHunter(rs=True), R(risk=.02)),
+    ("A rs t5 uden sma50", TrendHunter(rs=True, trail=5, brk=None), R(risk=.02)),
+    ("A rs t7 uden sma50", TrendHunter(rs=True, trail=7, brk=None), R(risk=.02)),
+    ("A rs t7 uden sma50 6 pos", TrendHunter(rs=True, trail=7, brk=None), R(risk=.03, max_positions=6)),
+    ("B run trend 1%", ReversalHunter(need=2, target="run"), R()),
+    ("B run trend 1,5%", ReversalHunter(need=2, target="run"), R(risk=.015)),
+    ("B run trend uden be", ReversalHunter(need=2, target="run", be=False), R()),
+]
+if __name__ == "__main__":
+    for n, b, r in VARIANTS:
+        show(n, *simulate(b, ind, dates, rules=r))

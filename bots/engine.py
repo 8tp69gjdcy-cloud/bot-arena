@@ -31,7 +31,7 @@ def decide(bot, ind, idx, positions, equity, peak, rules=RULES):
         e = bot.entry(ind[s], i)
         if e:
             cands.append({"symbol": s, "price": float(ind[s]["c"][i]), **e})
-    cands.sort(key=lambda e: (e["score"], e["rank"]), reverse=True)
+    cands.sort(key=lambda e: e["rank"] if getattr(bot, "rs", False) else (e["score"], e["rank"]), reverse=True)
 
     keep = {s: p for s, p in positions.items() if s not in sells}
     invested = sum(p["qty"] * (float(ind[s]["c"][idx[s]]) if s in idx else p["entry"]) for s, p in keep.items())

@@ -25,8 +25,8 @@ class TrendHunter:
     """Bot A: køber styrke. Finder aktier i optrend, der bryder ud, og rider med."""
     id, name = "A", "Trendjægeren"
 
-    def __init__(self, trail=3.5, need=3):
-        self.trail, self.need = trail, need
+    def __init__(self, trail=3.5, need=3, rs=False, brk="sma50"):
+        self.trail, self.need, self.rs, self.brk = trail, need, rs, brk
 
     def entry(self, x, i):
         c, atr = x["c"][i], x["atr"][i]
@@ -55,7 +55,7 @@ class TrendHunter:
         if len(conf) < self.need:
             return None
         return {"score": len(trig) + len(conf), "signals": trig + conf,
-                "stop": c - self.trail * atr, "rank": float(np.nan_to_num(x["ret126"][i]))}
+                "stop": c - self.trail * atr, "rank": float(np.nan_to_num(x["ret126"][i])) * (100 if self.rs else 1)}
 
     def update(self, x, i, pos):
         pos["high"] = max(pos.get("high", 0), float(x["c"][i]))
@@ -65,7 +65,7 @@ class TrendHunter:
         c = x["c"][i]
         if c < pos["stop"]:
             return "ramte det glidende stop"
-        if c < x["sma50"][i] and x["macd"][i] < 0:
+        if self.brk == "sma50" and c < x["sma50"][i] and x["macd"][i] < 0:
             return "trenden er brudt (under 50-dages snit, MACD negativ)"
         return None
 
