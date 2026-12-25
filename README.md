@@ -18,14 +18,18 @@ Dashboard: https://8tp69gjdcy-cloud.github.io/bot-arena/
 | `bots/indicators.py` | Indikatorer og mønstre: snit, RSI, MACD, ADX, ATR, Bollinger, lysestager, støtte, dobbeltbund, divergens |
 | `bots/strategies.py` | De to bots: hvornår de køber og sælger |
 | `bots/engine.py` | Fælles regler for risiko og størrelse. Samme kode live og i test |
+| `bots/learn.py` | Læring af egne og historiske handler |
+| `bots/macro.py` | Medvind eller modvind i økonomien |
+| `bots/report.py` | Ugerapport fra hver bot |
+| `bots/bundle.py` | Samler data til dashboardet i Claude |
 | `bots/run.py` | Den daglige kørsel. `--plan` viser planen uden at handle, `--check` tjekker forbindelsen |
-| `bots/backtest.py` | Test på historiske kurser og "virker signalerne?" |
+| `bots/backtest.py` | Test på historiske kurser |
 | `docs/` | Dashboardet og dets data |
 
 ## Hvornår kører det
 
 - **Kør bots:** hverdage kl. 15:47 UTC (16:47 dansk vintertid). Handler kun, når børsen er åben, og højst én gang om dagen.
-- **Backtest:** lørdag morgen, eller manuelt under *Actions*. Handler ikke.
+- **Backtest, læring og rapporter:** lørdag morgen, eller manuelt under *Actions*. Handler ikke.
 
 Koden kan kun tale med `paper-api.alpaca.markets` og stopper, hvis kontoen ikke er en papirkonto.
 Nøglerne ligger som repository secrets: `ALPACA_A_KEY`, `ALPACA_A_SECRET`, `ALPACA_B_KEY`, `ALPACA_B_SECRET`.

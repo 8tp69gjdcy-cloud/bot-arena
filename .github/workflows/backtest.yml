@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests numpy
-      - name: Kør backtest og vis næste plan (ingen handler)
+      - name: Kør backtest og skriv rapporter (ingen handler)
         env:
           ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
           ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
@@ -31,7 +31,8 @@ jobs:
           ALPACA_B_SECRET: ${{ secrets.ALPACA_B_SECRET }}
         run: |
           python bots/backtest.py
-          python bots/run.py --plan || true
+          python bots/run.py --plan
+          python bots/report.py
       - name: Gem resultat
         run: |
           git config user.name "bot-arena"

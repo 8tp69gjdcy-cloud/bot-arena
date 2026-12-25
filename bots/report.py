@@ -1,0 +1,111 @@
+"""Ugerapport fra hver bot: hvordan gik det, hvilke fejl lavede den, hvad har den lært,
+og hvad gør den anderledes. Alt er regnet ud fra data. Hver ændring, der loves her, er allerede slået til i koden."""
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
+load = lambda n, d: json.loads((DATA / n).read_text()) if (DATA / n).exists() else d
+num = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")
+pct = lambda v, n=1: ("+" if v > 0 else "") + num(100 * v, n) + " %"
+NAMES = {"A": "Trendjægeren", "B": "Vendejægeren"}
+
+
+def join(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " og " + xs[-1]
+
+
+def mistakes(week):
+    """Obduktion af ugens tab. Hver type fejl nævnes én gang med de aktier, det gik ud over."""
+    kinds = {}
+    for t in week:
+        if t["ret"] >= 0:
+            continue
+        if t["r"] < -1.3:
+            k = "Kursen sprang forbi mit stop, så tabet blev større end planlagt"
+        elif t.get("best_r", 0) >= 1:
+            k = "Jeg var godt i plus, men gav hele gevinsten tilbage"
+        elif t["days"] <= 3:
+            k = "Jeg købte for tidligt. Signalet holdt højst 3 dage"
+        elif t.get("level") != "medvind":
+            k = "Jeg købte, mens økonomien ikke gav medvind"
+        else:
+            k = "Signalet så rigtigt ud, men bevægelsen kom aldrig"
+        kinds.setdefault(k, []).append(f"{t['symbol']} {pct(t['ret'])}")
+    return [f"{k}: {join(v)}." for k, v in sorted(kinds.items(), key=lambda x: -len(x[1]))]
+
+
+def write(k, L, prev, trades, history, state, since):
+    me, sig = L["bots"][k], L["bots"][k]["signals"]
+    own = [t for t in trades if t["bot"] == k]
+    week = [t for t in own if t["out"] > since]
+    hist = [h for h in history if h.get("season", 1) >= 2 and k in h["bots"]]
+    r = {"went": [], "mistakes": [], "learned": [], "plan": []}
+
+    if hist:
+        base = state["bots"][k]["start_equity"]
+        before = [h for h in hist if h["time"][:10] <= since]
+        now, was = hist[-1]["bots"][k]["equity"], before[-1]["bots"][k]["equity"] if before else base
+        r["went"].append(f"{pct(now / was - 1, 2)} siden sidste rapport og {pct(now / base - 1, 2)} i hele sæsonen.")
+        spy = hist[-1]["spy"] / state["start"]["spy"] - 1
+        r["went"].append(f"S&P 500 har givet {pct(spy, 2)} i hele sæsonen, så jeg er {'foran' if now / base - 1 > spy else 'bagud'}.")
+        r["went"].append(f"{len(week)} {'afsluttet handel' if len(week) == 1 else 'afsluttede handler'}, heraf {sum(t['ret'] > 0 for t in week)} med gevinst." if week else "Ingen afsluttede handler siden sidst.")
+        r["mistakes"] = mistakes(week) or ["Ingen handler endte med tab siden sidst." if week else "Jeg har ikke lukket nogen handler, så der er ingen fejl at gennemgå endnu."]
+    else:
+        r["went"].append(f"Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på {me['n']} afsluttede eksempler fra de sidste to år.")
+        r["mistakes"].append("Ingen rigtige handler endnu, så ingen egne fejl.")
+
+    good, bad, off = ([s for s in sig if t(s)] for t in (lambda s: s["weight"] > 1, lambda s: s["weight"] == 0.5, lambda s: s["weight"] == 0))
+    show = lambda s: f"{s['signal']} ({num(s['r'], 2)} R over {s['n']} gange)"
+    r["learned"].append(f"Mine opskrifter har i snit givet {num(me['base_r'], 2)} R pr. handel. 1 R er det beløb, jeg sætter på spil.")
+    if good:
+        r["learned"].append("Virker klart bedre end resten: " + join(map(show, good)) + ".")
+    if bad or off:
+        r["learned"].append("Virker klart dårligere end resten: " + join(map(show, bad + off)) + ".")
+    if not good and not bad and not off:
+        big = [s for s in sig if s["n"] >= 40]
+        r["learned"].append("Ingen af mine signaler er bevist bedre eller dårligere end de andre." + (f" Bedst lige nu er {show(big[0])}, og svagest er {show(big[-1])}, men det kan være tilfældigt." if len(big) > 1 else ""))
+    if me["level_n"] >= 40 and me["level"] != "medvind":
+        r["learned"].append(f"I det nuværende marked ({me['level']}) har jeg givet {num(me['level_r'], 2)} R i snit.")
+
+    if off:
+        r["plan"].append("Jeg køber ikke længere på " + join(s["signal"] for s in off) + ", før det virker igen.")
+    if bad:
+        r["plan"].append("Jeg lægger halv vægt på " + join(s["signal"] for s in bad) + ".")
+    if good:
+        r["plan"].append("Jeg vælger først aktier med " + join(s["signal"] for s in good) + ".")
+    if me["quarantine"]:
+        r["plan"].append("Jeg køber ikke " + join(f"{s} ({q['left']} handelsdage endnu)" for s, q in me["quarantine"].items()) + ", fordi jeg har tabt på dem to gange i træk.")
+    if me["brake"]:
+        r["plan"].append(f"Økonomien er {me['level']}, og det plejer ikke at passe mig. Jeg investerer højst {100 * me['cap']:.0f} % og sætter {num(100 * me['risk'], 2)} % på spil pr. handel.")
+    if not r["plan"]:
+        r["plan"].append("Jeg ændrer ikke noget nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen.")
+
+    if prev:
+        old = {s["signal"]: s["weight"] for s in prev["signals"]}
+        ch = [f"{s['signal']} fra {num(old[s['signal']])} til {num(s['weight'])}" for s in sig if s["signal"] in old and old[s["signal"]] != s["weight"]]
+        r["changed"] = "Ændret vægt siden sidst: " + join(ch) + "." if ch else "Ingen ændringer i vægtene siden sidst."
+    if len(own) >= 30 and hist and hist[-1]["bots"][k]["equity"] / state["bots"][k]["start_equity"] < hist[-1]["spy"] / state["start"]["spy"] - 0.05:
+        r["ask"] = f"Jeg er mere end 5 procentpoint bag S&P 500 efter {len(own)} handler. Min egen læring er ikke nok, så grundstrategien bør laves om."
+    r["signals"] = [{q: s[q] for q in ("signal", "weight")} for s in sig]
+    return r
+
+
+def main():
+    L, reports = load("learning.json", None), load("reports.json", [])
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    reports = [r for r in reports if r["date"] != today]
+    if not L:
+        return
+    prev = reports[-1] if reports else None
+    since = prev["date"] if prev else (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+    args = load("trades.json", []), load("history.json", []), load("state.json", {}), since
+    reports.append({"date": today, "macro": L["macro"], "bots": {k: write(k, L, prev["bots"][k] if prev else None, *args) for k in NAMES}})
+    (DATA / "reports.json").write_text(json.dumps(reports[-60:], ensure_ascii=False, indent=1))
+    for k in NAMES:
+        print(NAMES[k], json.dumps({q: v for q, v in reports[-1]["bots"][k].items() if q != "signals"}, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
