@@ -177,3 +177,20 @@ def double_bottom(x, i):
             deep = neck - min(x["l"][a], x["l"][b]) >= 2 * x["atr"][i]
             return bool(deep and x["c"][i] > neck >= x["c"][i - 1])
     return False
+
+
+def mirror(b):
+    """Vender grafen på hovedet (1/kurs). Et fald ligner så en stigning, og de samme regler finder short-signaler."""
+    inv = lambda k: 1 / np.asarray(b[k], float)
+    return {"d": b["d"], "o": inv("o"), "h": inv("l"), "l": inv("h"), "c": inv("c"), "v": b["v"]}
+
+
+def pair(ind, s, b):
+    """Lægger aktien i ind to gange: "AAPL" (køb) og "-AAPL" (short)."""
+    ind[s] = compute(b)
+    ind["-" + s] = compute(mirror(b))
+
+
+def real(s, v):
+    """Fra spejlkurs til rigtig kurs."""
+    return 1 / v if s[0] == "-" else v

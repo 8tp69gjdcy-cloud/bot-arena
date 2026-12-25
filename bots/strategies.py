@@ -5,11 +5,13 @@ Hver bot har to funktioner:
   exit(x, i, pos) -> None eller en begrundelse (tekst)
 x er alle indikatorer for én aktie (se indicators.compute), i er dagen.
 """
+import re
+
 import numpy as np
 
 import indicators as ta
 
-# Store, likvide amerikanske aktier fra alle sektorer. Samme liste for begge bots.
+# Kernen: store amerikanske aktier fra alle sektorer. Uden for listen kræves ét signal mere (se scan.py).
 UNIVERSE = [
     "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "JPM", "V",
     "UNH", "XOM", "JNJ", "PG", "MA", "HD", "COST", "KO", "PEP", "WMT",
@@ -19,14 +21,67 @@ UNIVERSE = [
     "PFE", "ABT", "LLY", "GS", "MS",
 ]
 WARMUP = 260  # handelsdage der skal til, før alle indikatorer er klar
+CORE = set(UNIVERSE)
+
+# De samme signaler på den spejlvendte graf hedder noget andet.
+BEAR = {
+    "brud over 55-dages top": "brud under 55-dages bund", "udbrud fra smalle Bollinger-bånd": "fald ud af smalle Bollinger-bånd",
+    "MACD krydser op": "MACD krydser ned", "MACD positiv": "MACD negativ", "tæt på 52-ugers top": "tæt på 52-ugers bund",
+    "bullish engulfing": "bearish engulfing", "hammer": "stjerneskud", "morgenstjerne": "aftenstjerne",
+    "tilbage over nederste Bollinger-bånd": "tilbage under øverste Bollinger-bånd", "bullish RSI-divergens": "bearish RSI-divergens",
+    "dobbeltbund med brud over halsen": "dobbelttop med brud under halsen", "RSI(2) var oversolgt": "RSI(2) var overkøbt",
+    "sektoren er stærk": "sektoren er svag", "brød støtten (stop)": "brød modstanden (stop)",
+}
+
+
+def bear(sig):
+    if sig in BEAR:
+        return BEAR[sig]
+    flip = lambda m: str(100 - int(m.group(0)))
+    if sig.startswith("ADX"):
+        return sig.replace("stærk trend", "stærk nedtrend")
+    if sig.startswith("RSI(14)"):
+        return "RSI(14) oppe i " + re.sub(r"\d+$", flip, sig).split()[-1]
+    if sig.startswith("RSI "):
+        return re.sub(r"\d+", flip, sig, count=1).replace("styrke uden overophedning", "svaghed uden panik")
+    if sig.startswith("støtte"):
+        return sig.replace("støtte", "modstand")
+    if sig.startswith("volumen"):
+        return sig + " i faldet"
+    return sig
+
+
+def find(bot, s, x, i):
+    """Bottens signal i aktien, eller None. "-AAPL" betyder short. Uden for kernen kræves ét signal mere."""
+    e = bot.entry(x, i)
+    if not e or (s.lstrip("-") not in CORE and not bot.strong(e)):
+        return None
+    if s[0] == "-":
+        for k in ("trig", "conf", "signals"):
+            e[k] = [bear(v) for v in e[k]]
+    return e
+
+
+def why_out(bot, s, x, i, pos):
+    w = bot.exit(x, i, pos)
+    return bear(w) if w and s[0] == "-" else w
 
 
 class TrendHunter:
-    """Bot A: køber styrke. Finder aktier i optrend, der bryder ud, og rider med."""
+    """Bot A: følger trends. Køber udbrud i optrend og shorter brud i nedtrend."""
     id, name = "A", "Trendjægeren"
 
     def __init__(self, trail=5, need=3):
         self.trail, self.need = trail, need
+
+    def strong(self, e):
+        return len(e["conf"]) > self.need
+
+    def maybe(self, x):
+        """Hurtig forsortering: dage, hvor et signal overhovedet er muligt."""
+        h = x["macd_hist"]
+        with np.errstate(invalid="ignore"):
+            return (x["c"] > x["sma50"]) & (x["sma50"] > x["sma200"]) & ((x["c"] > x["hh20"]) | ((h > 0) & (ta.prev(h) <= 0)))
 
     def entry(self, x, i):
         c, atr = x["c"][i], x["atr"][i]
@@ -78,11 +133,18 @@ class TrendHunter:
 
 
 class ReversalHunter:
-    """Bot B: køber vendinger. Kræver at grafen VISER en vending, ikke bare et fald."""
+    """Bot B: handler vendinger. Kræver at grafen VISER vendingen. Køber efter dyk og shorter efter hop."""
     id, name = "B", "Vendejægeren"
 
     def __init__(self, need=2, max_days=20):
         self.need, self.max_days = need, max_days
+
+    def strong(self, e):
+        return e["score"] > self.need
+
+    def maybe(self, x):
+        with np.errstate(invalid="ignore"):
+            return (x["c"] > ta.prev(x["c"])) & (x["c"] >= x["sma200"])
 
     def entry(self, x, i):
         c, atr = x["c"][i], x["atr"][i]

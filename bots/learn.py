@@ -9,6 +9,11 @@ Resultatet måles i R: 1 R er det beløb, der blev sat på spil. +2 R betyder, a
 """
 import re
 
+import numpy as np
+
+from indicators import real
+from strategies import find
+
 WINDOW = 504        # handelsdage, der læres af
 SHRINK = 25         # så mange neutrale handler lægges oveni, så få heldige træffere ikke styrer
 MIN_N = 40          # mindst så mange tilfælde, før et signal kan dømmes
@@ -18,29 +23,46 @@ QUARANTINE = 40     # handelsdages karantæne til en aktie efter to tab i træk
 
 
 def key(sig):
-    for a, b in (("ADX", "ADX over 20"), ("volumen", "høj volumen"), ("RSI(14)", "RSI(14) under 40"),
-                 ("RSI(2)", "RSI(2) oversolgt"), ("støtte", "støtte testet før")):
+    """Samler signaler med tal i under ét navn. Short-signaler har deres egne navne og læres for sig."""
+    if sig.startswith("ADX"):
+        return "ADX over 20 i nedtrend" if "nedtrend" in sig else "ADX over 20"
+    if sig.startswith("volumen"):
+        return "høj volumen i faldet" if sig.endswith("i faldet") else "høj volumen"
+    if sig.startswith("RSI(14)"):
+        return "RSI(14) over 60" if "oppe" in sig else "RSI(14) under 40"
+    for a, b in (("RSI(2) var oversolgt", "RSI(2) oversolgt"), ("RSI(2) var overkøbt", "RSI(2) overkøbt"),
+                 ("støtte", "støtte testet før"), ("modstand testet", "modstand testet før")):
         if sig.startswith(a):
             return b
-    return "RSI 50-75" if re.match(r"RSI \d", sig) else sig
+    if re.match(r"RSI \d", sig):
+        return "RSI 25-50" if "svaghed" in sig else "RSI 50-75"
+    return sig
 
 
-def shadows(bot, ind, levels, warmup):
-    """Følger hver opskrift til dørs med bottens egne salgsregler, én ad gangen pr. aktie."""
-    out, entries = [], {}
+def result_r(s, entry, stop, out, atr):
+    """Gevinst i R med rigtige kurser. entry, stop og out er i grafens egne tal (spejlet for short)."""
+    a, b, c = (real(s, v) for v in (entry, max(min(stop, entry - 0.25 * atr), entry * 0.05), out))
+    return (c - a) / (a - b)
+
+
+def shadows(bot, ind, levels, warmup, member=None):
+    """Følger hver opskrift til dørs med bottens egne salgsregler, én ad gangen pr. aktie.
+    member(s, dato): var aktien på listen den dag? Returnerer (skyggehandler, {dato: [(s, signal)]})."""
+    out, found = [], {}
     for s, x in ind.items():
         n, busy = len(x["c"]), -1
-        ent = entries[s] = {}
-        for i in range(warmup, n):
-            e = bot.entry(x, i)
+        for i in np.flatnonzero(bot.maybe(x)):
+            i = int(i)
+            if i < warmup or (member and not member(s, x["d"][i])):
+                continue
+            e = find(bot, s, x, i)
             if not e:
                 continue
-            ent[i] = e
+            found.setdefault(x["d"][i], []).append((s, e))
             if i <= busy or i + 1 >= n:
                 continue
             px = float(x["o"][i + 1])
             pos = {"entry": px, "stop": e["stop"], "days": 0}
-            risk = max(px - e["stop"], 0.25 * float(x["atr"][i]))
             j = i + 1
             while j < n:
                 pos["days"] += 1
@@ -53,17 +75,16 @@ def shadows(bot, ind, levels, warmup):
                 continue
             busy = j
             out.append({"s": s, "in": x["d"][i], "out": x["d"][j + 1], "level": levels.get(x["d"][i], {}).get("level", "medvind"),
-                        "keys": [key(k) for k in e["signals"]], "r": (float(x["o"][j + 1]) - px) / risk})
+                        "side": "short" if s[0] == "-" else "long", "keys": [key(k) for k in e["signals"]],
+                        "r": result_r(s, px, e["stop"], float(x["o"][j + 1]), float(x["atr"][i]))})
     out.sort(key=lambda t: t["out"])
-    return out, entries
+    return out, found
 
 
-class Brain:
-    """Det, botten ved på en bestemt dag."""
+class Side:
+    """Det, botten ved om sine køb (long) eller sine væddemål på fald (short)."""
 
-    def __init__(self, shadow, own, today, since, level):
-        rows = [(t["keys"], t["r"], t["level"], 1) for t in shadow if since <= t["out"] <= today]
-        rows += [([key(k) for k in t["signals"]], t["r"], t.get("level", level), OWN) for t in own if t["out"] <= today and t.get("r") is not None]
+    def __init__(self, rows, level, short):
         self.level, self.n = level, len(rows)
         tot = sum(w for *_, w in rows)
         self.base = sum(r * w for _, r, _, w in rows) / tot if tot else 0.0
@@ -86,6 +107,24 @@ class Brain:
         now = lev.get(level, [])
         self.level_n, self.level_r = len(now), (sum(now) + SHRINK * self.base) / (len(now) + SHRINK)
         self.brake = level != "medvind" and not (len(now) >= MIN_N and self.level_r >= self.base)
+        # Køb holder pause, hvis de har tabt i snit de sidste to år. Short skal omvendt først have tjent penge:
+        # aktier stiger over tid, så et væddemål på fald starter i modvind.
+        self.ok = self.n >= MIN_N and self.base > 0 if short else not (self.n >= MIN_N and self.base < 0)
+
+
+class Brain:
+    """Alt, botten ved på en bestemt dag."""
+
+    def __init__(self, shadow, own, today, since, level):
+        rows = {"long": [], "short": []}
+        for t in shadow:
+            if since <= t["out"] <= today:
+                rows[t["side"]].append((t["keys"], t["r"], t["level"], 1))
+        for t in own:
+            if t["out"] <= today and t.get("r") is not None:
+                rows[t.get("side", "long")].append(([key(k) for k in t["signals"]], t["r"], t.get("level", level), OWN))
+        self.level, self.side = level, {k: Side(v, level, k == "short") for k, v in rows.items()}
+        self.sig = {**self.side["long"].sig, **self.side["short"].sig}
 
     def weight(self, sig):
         return self.sig.get(key(sig), {"weight": 1.0})["weight"]

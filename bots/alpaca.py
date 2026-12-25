@@ -1,5 +1,6 @@
 """Lille Alpaca-klient der KUN kan tale med papirserveren (falske penge)."""
 import os
+import re
 import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -55,19 +56,49 @@ class Alpaca:
         })
 
     # --- kursdata ---
-    def daily_bars(self, symbols, start):
+    def assets(self, status="active"):
+        return self._req("GET", PAPER_URL, "/v2/assets", params={"status": status, "asset_class": "us_equity"})
+
+    def daily_bars(self, symbols, start, end=None):
         """{symbol: {d, o, h, l, c, v}} med FÆRDIGE dagskurser (til og med i går, New York-tid)."""
         ny = datetime.now(ZoneInfo("America/New_York"))
-        end = (ny - timedelta(days=1)).strftime("%Y-%m-%d")
-        out = {s: {k: [] for k in "dohlcv"} for s in symbols}
+        end = end or (ny - timedelta(days=1)).strftime("%Y-%m-%d")
+        out = {}
+        for k in range(0, len(symbols), 150):
+            self._chunk(list(symbols[k:k + 150]), start, end, out)
+        return out
+
+    def _chunk(self, symbols, start, end, out):
         for feed in ("sip", "iex"):  # sip = alle børser; iex er reserven
+            part = {s: {k: [] for k in "dohlcv"} for s in symbols}
             try:
-                self._fetch(symbols, start, end, feed, out)
-                return out
+                self._fetch(symbols, start, end, feed, part)
+                out.update(part)
+                return
             except RuntimeError as e:
+                bad = re.search(r"invalid symbol: ([A-Za-z0-9./_-]+)", str(e))
+                if bad and bad.group(1) in symbols:
+                    return self._chunk([s for s in symbols if s != bad.group(1)], start, end, out)
                 if feed == "iex" or not any(k in str(e) for k in (" 403 ", " 422 ")):
                     raise
-                out = {s: {k: [] for k in "dohlcv"} for s in symbols}
+
+    def today(self, symbols):
+        """Dagens kurser indtil nu: {symbol: {o, h, l, c, v, d}}. Helst alle børser, 15 min. forsinket."""
+        for feed in ("delayed_sip", "iex"):
+            try:
+                out = {}
+                for k in range(0, len(symbols), 150):
+                    data = self._req("GET", DATA_URL, "/v2/stocks/snapshots", params={"symbols": ",".join(symbols[k:k + 150]), "feed": feed})
+                    for s, x in (data.get("snapshots") or data).items():
+                        b = (x or {}).get("dailyBar")
+                        if b:
+                            # iex er kun én børs, så dens volumen kan ikke sammenlignes med normalen
+                            out[s] = {"d": b["t"][:10], **{q: float(b[q]) for q in "ohlc"}, "v": float(b["v"]) if feed != "iex" else 0.0}
+                return out
+            except RuntimeError as e:
+                if feed == "iex":
+                    raise
+                print("Skifter til iex:", str(e)[:120])
 
     def _fetch(self, symbols, start, end, feed, out):
         token = None

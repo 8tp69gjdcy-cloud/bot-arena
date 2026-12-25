@@ -19,7 +19,8 @@ SECTOR = {s: e for e, l in {
     "XLY": "AMZN TSLA HD LOW MCD NKE SBUX", "XLI": "GE CAT BA HON UPS", "XLC": "GOOGL META NFLX DIS"}.items() for s in l.split()}
 # dage, før tallet var offentligt kendt (så testen ikke snyder)
 FRED = {"VIXCLS": 1, "DGS10": 1, "UNRATE": 40, "CPIAUCSL": 45}
-LEVELS = {"medvind": {"cap": 0.97, "risk": 1.0}, "blandet": {"cap": 0.97, "risk": 0.85}, "modvind": {"cap": 0.60, "risk": 0.6}}
+# cap: højst så meget i køb (af formuen). size: hvor stort hvert køb er. Gælder ikke short.
+LEVELS = {"medvind": {"cap": 9, "size": 1.0}, "blandet": {"cap": 9, "size": 0.85}, "modvind": {"cap": 0.60, "size": 0.6}}
 
 
 def fred(series, start="2014-01-01"):
