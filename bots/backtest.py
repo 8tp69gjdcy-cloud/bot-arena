@@ -56,7 +56,9 @@ def simulate(bot, ind, dates, start=0, rules=RULES, mac=None, shadow=None, entri
             if brain is None or n % 5 == 0 or brain.level != level:
                 k = dates.index(d)
                 brain = learn.Brain(shadow, trades if own_lessons else [], d, dates[max(0, k - learn.WINDOW)], level)
-            ctx["brain"] = brain if brain.n >= 60 else None
+            ctx["brain"] = brain
+            if mac and not brain.brake:
+                ctx.update(macro.LEVELS["medvind"])
         if own_lessons and (mac or shadow is not None):
             ctx["blocked"] = learn.quarantine(trades, seen)
             ctx["risk"] = ctx.get("risk", 1) * learn.humility(trades)
@@ -100,10 +102,10 @@ def main():
     curves = {}
     for k, bot in BOTS.items():
         sh, ent = learn.shadows(bot, ind, mac, WARMUP)
-        for name, kw in (("uden", {}), ("kun makro", {"mac": mac, "own_lessons": False}), ("kun læring", {"shadow": sh}), ("begge", {"mac": mac, "shadow": sh})):
+        for name, kw in (("uden", {}), ("kun makro", {"mac": mac, "own_lessons": False}), ("kun signaler", {"shadow": sh, "own_lessons": False}), ("egne fejl", {"shadow": [], "own_lessons": True}), ("det hele", {"mac": mac, "shadow": sh})):
             c, trades, exp = simulate(bot, ind, dates, entries=ent, **kw)
             z = stats(c, trades, exp)
-            print(k, f"{name:11s}", {q: round(float(v), 3) for q, v in z.items()})
+            print(k, f"{name:13s}", {q: round(float(v), 3) for q, v in z.items()})
             if name == "uden":
                 result["before"][k] = z
         curves[k], result["stats"][k] = c, z

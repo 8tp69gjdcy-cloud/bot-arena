@@ -11,7 +11,8 @@ import re
 
 WINDOW = 504        # handelsdage, der læres af
 SHRINK = 25         # så mange neutrale handler lægges oveni, så få heldige træffere ikke styrer
-MIN_N = 20          # mindst så mange tilfælde, før et signal kan sættes på pause
+MIN_N = 40          # mindst så mange tilfælde, før et signal kan dømmes
+PROOF = 2.0         # beviskrav (t-værdi): under det regnes forskellen for tilfældig
 OWN = 3             # egne handler tæller tredobbelt
 QUARANTINE = 10     # handelsdage efter ét tab i en aktie
 QUARANTINE_2 = 60   # efter to tab i træk
@@ -68,27 +69,28 @@ class Brain:
         self.level, self.n = level, len(rows)
         tot = sum(w for *_, w in rows)
         self.base = sum(r * w for _, r, _, w in rows) / tot if tot else 0.0
-        acc = {}
+        acc, lev = {}, {}
         for ks, r, lv, w in rows:
+            lev.setdefault(lv, []).append(r)
             for k in set(ks):
-                a = acc.setdefault(k, {"n": 0, "sum": 0.0, "w": 0, "ln": 0, "lsum": 0.0, "lw": 0, "win": 0})
-                a["n"] += 1; a["w"] += w; a["sum"] += r * w; a["win"] += r > 0
-                if lv == level:
-                    a["ln"] += 1; a["lw"] += w; a["lsum"] += r * w
+                acc.setdefault(k, []).append((r, w, lv))
         self.sig = {}
-        for k, a in acc.items():
-            allm = (a["sum"] + SHRINK * self.base) / (a["w"] + SHRINK)      # trukket mod bottens gennemsnit
-            est = (a["lsum"] + SHRINK * allm) / (a["lw"] + SHRINK)           # og derefter mod dagens vejr
-            paused = a["n"] >= MIN_N and est < -0.05
-            self.sig[k] = {"n": a["n"], "n_level": a["ln"], "win": a["win"] / a["n"], "r": est,
-                           "weight": 0.0 if paused else min(2.0, max(0.25, 1 + 4 * (est - self.base)))}
+        for k, v in acc.items():
+            n, w = len(v), sum(x[1] for x in v)
+            raw = sum(r * q for r, q, _ in v) / w
+            sd = (sum(q * (r - raw) ** 2 for r, q, _ in v) / w) ** 0.5
+            t = (raw - self.base) / (sd / n ** 0.5) if sd and n > 1 else 0.0
+            est = (raw * w + SHRINK * self.base) / (w + SHRINK)     # trukket mod bottens gennemsnit
+            proven = n >= MIN_N and abs(t) >= PROOF
+            self.sig[k] = {"n": n, "win": sum(r > 0 for r, *_ in v) / n, "r": est, "t": t,
+                           "weight": 1.0 if not proven else 0.0 if t < 0 and est < 0 else 0.5 if t < 0 else 1.5}
+        # Har botten selv klaret sig dårligere i det vejr, vi har nu? Ellers behøver den ikke bremse.
+        now = lev.get(level, [])
+        self.level_n, self.level_r = len(now), (sum(now) + SHRINK * self.base) / (len(now) + SHRINK)
+        self.brake = level != "medvind" and not (len(now) >= MIN_N and self.level_r >= self.base)
 
     def weight(self, sig):
         return self.sig.get(key(sig), {"weight": 1.0})["weight"]
-
-    def expect(self, signals):
-        v = [self.sig[key(k)]["r"] for k in signals if key(k) in self.sig]
-        return sum(v) / len(v) if v else self.base
 
 
 def quarantine(own, days):

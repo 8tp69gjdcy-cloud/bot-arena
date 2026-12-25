@@ -39,11 +39,8 @@ def decide(bot, ind, idx, positions, equity, peak, rules=RULES, ctx=None, entrie
             e["no"] = f"i karantæne {blocked[s][0]} handelsdage endnu efter tab"
         elif brain:
             rank = bot.judge(e, brain)
-            exp = e["expect"] = round(brain.expect(e["signals"]), 3)
             if rank is None:
                 e["no"] = "for få signaler, der virker for tiden"
-            elif exp < 0:
-                e["no"] = "opskriften har tabt penge i dette marked"
             else:
                 e["rank"] = rank
         cands.append(e)
