@@ -1,7 +1,8 @@
 """Lille Alpaca-klient der KUN kan tale med papirserveren (falske penge)."""
 import os
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -54,19 +55,33 @@ class Alpaca:
         })
 
     # --- kursdata ---
-    def daily_closes(self, symbols, days):
-        """{symbol: [(dato, lukkekurs), ...]} for de seneste `days` kalenderdage."""
-        start = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
-        out = {s: [] for s in symbols}
+    def daily_bars(self, symbols, start):
+        """{symbol: {d, o, h, l, c, v}} med FÆRDIGE dagskurser (til og med i går, New York-tid)."""
+        ny = datetime.now(ZoneInfo("America/New_York"))
+        end = (ny - timedelta(days=1)).strftime("%Y-%m-%d")
+        out = {s: {k: [] for k in "dohlcv"} for s in symbols}
+        for feed in ("sip", "iex"):  # sip = alle børser; iex er reserven
+            try:
+                self._fetch(symbols, start, end, feed, out)
+                return out
+            except RuntimeError as e:
+                if feed == "iex" or not any(k in str(e) for k in (" 403 ", " 422 ")):
+                    raise
+                out = {s: {k: [] for k in "dohlcv"} for s in symbols}
+
+    def _fetch(self, symbols, start, end, feed, out):
         token = None
         while True:
-            params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start,
-                      "adjustment": "all", "feed": "iex", "limit": 10000}
+            params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start, "end": end,
+                      "adjustment": "all", "feed": feed, "limit": 10000}
             if token:
                 params["page_token"] = token
             data = self._req("GET", DATA_URL, "/v2/stocks/bars", params=params)
             for sym, bars in (data.get("bars") or {}).items():
-                out[sym].extend((b["t"][:10], float(b["c"])) for b in bars)
+                for b in bars:
+                    out[sym]["d"].append(b["t"][:10])
+                    for k in "ohlcv":
+                        out[sym][k].append(float(b[k]))
             token = data.get("next_page_token")
             if not token:
-                return out
+                return
