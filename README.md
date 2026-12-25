@@ -1,21 +1,31 @@
-# bot-arena
+# Bot Arena
 
-To trading-bots konkurrerer mod hinanden med hver 100.000 USD i **falske penge** på Alpacas paper trading.
+To trading-bots dyster mod hinanden på **teknisk analyse** med falske penge (Alpaca paper trading).
+Dashboard: https://8tp69gjdcy-cloud.github.io/bot-arena/
 
-| Bot | Strategi |
+| Bot | Idé |
 |---|---|
-| **A – Momentum** | Ejer de 5 aktier, der er steget mest de sidste ~3 måneder (seneste uge springes over). |
-| **B – Kontrarianer** | Ejer de 5 aktier, der er faldet mest de seneste 3 handelsdage, men kun hvis de ligger over deres 200-dages gennemsnit. |
+| **A, Trendjægeren** | Køber aktier i optrend, når de bryder ud, og rider med på et glidende stop. |
+| **B, Vendejægeren** | Køber, når grafen viser, at et dyk er vendt: lysestager, dobbeltbund, RSI-divergens og støtte. |
 
-Begge vælger fra de samme 25 store amerikanske aktier, investerer 95 % i lige store dele og rebalancerer én gang hver hverdag.
+- **[REGLER.md](REGLER.md)**: opgaven, de fælles regler og hver bots strategi
+- **[VIDEN.md](VIDEN.md)**: hvad forskningen siger om teknisk analyse, og hvad vores egne tests viste
 
-## Sådan kører det
+## Sådan hænger det sammen
 
-- **Kør bots** (`.github/workflows/trade.yml`): hver hverdag kl. 15:47 UTC. Handler og gemmer formuen i `docs/data/history.json`.
-- **Backtest** (`backtest.yml`): hver lørdag, eller manuelt under *Actions*. Gemmer i `docs/data/backtest.json`.
-- **Tjek forbindelse** (`check.yml`): logger ind på begge konti uden at handle.
-- **Dashboard**: `docs/index.html`, hostet med GitHub Pages.
+| Fil | Gør |
+|---|---|
+| `bots/indicators.py` | Indikatorer og mønstre: snit, RSI, MACD, ADX, ATR, Bollinger, lysestager, støtte, dobbeltbund, divergens |
+| `bots/strategies.py` | De to bots: hvornår de køber og sælger |
+| `bots/engine.py` | Fælles regler for risiko og størrelse. Samme kode live og i test |
+| `bots/run.py` | Den daglige kørsel. `--plan` viser planen uden at handle, `--check` tjekker forbindelsen |
+| `bots/backtest.py` | Test på historiske kurser og "virker signalerne?" |
+| `docs/` | Dashboardet og dets data |
 
-Koden kan kun tale med `paper-api.alpaca.markets` og stopper, hvis kontonummeret ikke er en papirkonto (starter med `PA`).
+## Hvornår kører det
 
-Nøglerne ligger som repository secrets: `ALPACA_A_KEY`, `ALPACA_A_SECRET`, `ALPACA_B_KEY` og `ALPACA_B_SECRET`.
+- **Kør bots:** hverdage kl. 15:47 UTC (16:47 dansk vintertid). Handler kun, når børsen er åben, og højst én gang om dagen.
+- **Backtest:** lørdag morgen, eller manuelt under *Actions*. Handler ikke.
+
+Koden kan kun tale med `paper-api.alpaca.markets` og stopper, hvis kontoen ikke er en papirkonto.
+Nøglerne ligger som repository secrets: `ALPACA_A_KEY`, `ALPACA_A_SECRET`, `ALPACA_B_KEY`, `ALPACA_B_SECRET`.

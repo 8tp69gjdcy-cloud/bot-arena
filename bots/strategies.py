@@ -25,8 +25,8 @@ class TrendHunter:
     """Bot A: køber styrke. Finder aktier i optrend, der bryder ud, og rider med."""
     id, name = "A", "Trendjægeren"
 
-    def __init__(self, trail=3.5, need=3, rs=False, brk="sma50"):
-        self.trail, self.need, self.rs, self.brk = trail, need, rs, brk
+    def __init__(self, trail=5, need=3):
+        self.trail, self.need = trail, need
 
     def entry(self, x, i):
         c, atr = x["c"][i], x["atr"][i]
@@ -47,7 +47,7 @@ class TrendHunter:
         if x["macd_hist"][i] > 0:
             conf.append("MACD positiv")
         if x["v"][i] > 1.2 * x["vol20"][i]:
-            conf.append(f"volumen {x['v'][i] / x['vol20'][i]:.1f}x normalen")
+            conf.append(f"volumen {x['v'][i] / x['vol20'][i]:.1f} gange normalen".replace(".", ","))
         if 50 <= x["rsi"][i] <= 75:
             conf.append(f"RSI {x['rsi'][i]:.0f}: styrke uden overophedning")
         if c > 0.95 * x["hh252"][i]:
@@ -55,7 +55,7 @@ class TrendHunter:
         if len(conf) < self.need:
             return None
         return {"score": len(trig) + len(conf), "signals": trig + conf,
-                "stop": c - self.trail * atr, "rank": float(np.nan_to_num(x["ret126"][i])) * (100 if self.rs else 1)}
+                "stop": c - self.trail * atr, "rank": float(np.nan_to_num(x["ret126"][i]))}  # stærkest de sidste 6 måneder først
 
     def update(self, x, i, pos):
         pos["high"] = max(pos.get("high", 0), float(x["c"][i]))
@@ -65,8 +65,6 @@ class TrendHunter:
         c = x["c"][i]
         if c < pos["stop"]:
             return "ramte det glidende stop"
-        if self.brk == "sma50" and c < x["sma50"][i] and x["macd"][i] < 0:
-            return "trenden er brudt (under 50-dages snit, MACD negativ)"
         return None
 
 
@@ -74,14 +72,14 @@ class ReversalHunter:
     """Bot B: køber vendinger. Kræver at grafen VISER en vending, ikke bare et fald."""
     id, name = "B", "Vendejægeren"
 
-    def __init__(self, need=3, max_days=20, trend=True, stop=1.5, target="band", be=True):
-        self.need, self.max_days, self.trend, self.stop, self.target, self.be = need, max_days, trend, stop, target, be
+    def __init__(self, need=2, max_days=20):
+        self.need, self.max_days = need, max_days
 
     def entry(self, x, i):
         c, atr = x["c"][i], x["atr"][i]
         if c <= x["c"][i - 1]:          # dagen skal lukke i plus
             return None
-        if self.trend and c < x["sma200"][i]:
+        if c < x["sma200"][i]:
             return None
         trig = []
         candle = ta.bullish_candle(x, i)
@@ -104,30 +102,24 @@ class ReversalHunter:
         if t:
             conf.append(f"støtte testet {t + 1} gange")
         if x["v"][i] > 1.2 * x["vol20"][i]:
-            conf.append(f"volumen {x['v'][i] / x['vol20'][i]:.1f}x normalen")
+            conf.append(f"volumen {x['v'][i] / x['vol20'][i]:.1f} gange normalen".replace(".", ","))
         score = len(trig) + len(conf)
         if score < self.need:
             return None
         return {"score": score, "signals": trig + conf,
-                "stop": min(x["l"][i - 3:i + 1].min() - 0.5 * atr, c - self.stop * atr),
-                "rank": score + float(np.nan_to_num(-x["rsi"][i])) / 100}
+                "stop": min(x["l"][i - 3:i + 1].min() - 0.5 * atr, c - 1.5 * atr),
+                "rank": score + float(np.nan_to_num(-x["rsi"][i])) / 100}  # flest signaler først
 
     def update(self, x, i, pos):
         pos["high"] = max(pos.get("high", 0), float(x["c"][i]))
         # Når handlen er 2 ATR i plus, flyttes stoppet op til købskursen.
-        if self.be and pos["high"] > pos["entry"] + 2 * float(x["atr"][i]):
+        if pos["high"] > pos["entry"] + 2 * float(x["atr"][i]):
             pos["stop"] = max(pos["stop"], pos["entry"])
 
     def exit(self, x, i, pos):
         c = x["c"][i]
         if c < pos["stop"]:
             return "brød støtten (stop)"
-        if self.target == "band" and c >= x["bb_up"][i]:
-            return "nåede målet: øverste Bollinger-bånd"
-        if self.target == "swing" and x["c"][i - 1] >= x["ema10"][i - 1] and c < x["ema10"][i] and c > pos["entry"]:
-            return "opsvinget mister kraft: lukker under 10-dages snit"
-        if self.target != "run" and x["rsi"][i] > 70:
-            return "RSI over 70: overkøbt"
         if pos["days"] >= self.max_days and c < x["sma20"][i]:
             return f"vendingen udeblev efter {pos['days']} dage"
         return None

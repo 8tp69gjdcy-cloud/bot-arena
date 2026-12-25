@@ -20,8 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
-      - name: Rebalancér og log formue
+      - run: pip install requests numpy
+      - name: Handl på tekniske signaler (kun papirkonti)
         env:
           ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
           ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
@@ -29,9 +29,10 @@ jobs:
           ALPACA_B_SECRET: ${{ secrets.ALPACA_B_SECRET }}
         run: python bots/run.py
       - name: Gem historik
+        if: always()
         run: |
           git config user.name "bot-arena"
           git config user.email "bot-arena@users.noreply.github.com"
-          git add docs/data/history.json
+          git add docs/data
           git diff --cached --quiet || git commit -m "Dagens resultater"
           git push

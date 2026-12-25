@@ -4,7 +4,7 @@ så begge bots altid er bundet af præcis de samme grænser."""
 RULES = {
     "max_positions": 8,      # højst 8 aktier ad gangen
     "max_weight": 0.20,      # højst 20 % af formuen i én aktie
-    "risk": 0.01,            # højst 1 % af formuen tabes, hvis stoppet rammes
+    "risk": 0.015,           # højst 1,5 % af formuen tabes, hvis stoppet rammes
     "cash_buffer": 0.03,     # mindst 3 % kontanter, aldrig lånte penge
     "brake_drawdown": 0.10,  # nede over 10 % fra toppen: halv risiko
 }
@@ -31,7 +31,7 @@ def decide(bot, ind, idx, positions, equity, peak, rules=RULES):
         e = bot.entry(ind[s], i)
         if e:
             cands.append({"symbol": s, "price": float(ind[s]["c"][i]), **e})
-    cands.sort(key=lambda e: e["rank"] if getattr(bot, "rs", False) else (e["score"], e["rank"]), reverse=True)
+    cands.sort(key=lambda e: e["rank"], reverse=True)
 
     keep = {s: p for s, p in positions.items() if s not in sells}
     invested = sum(p["qty"] * (float(ind[s]["c"][idx[s]]) if s in idx else p["entry"]) for s, p in keep.items())

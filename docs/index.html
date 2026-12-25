@@ -4,129 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bot Arena</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='15' height='32' fill='%234f8cff'/%3E%3Crect x='17' width='15' height='32' fill='%23e07a2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap">
 <style>
-  :root { --bg:#0f1115; --card:#181b22; --line:#2a2e38; --text:#e7e9ee; --muted:#8b91a0; --a:#4f8cff; --b:#f0a03c; --spy:#8b91a0; --up:#3ccf7a; --down:#ef5a5a; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
-  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
-  h1 { margin:0 0 4px; font-size: 28px; }
-  h2 { font-size: 17px; margin: 0 0 14px; }
-  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
-  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
-  .grid .card { margin-bottom:0; }
-  .name { font-weight:600; display:flex; align-items:center; gap:8px; }
-  .dot { width:10px; height:10px; border-radius:50%; }
-  .big { font-size: 30px; font-weight: 700; margin: 10px 0 2px; font-variant-numeric: tabular-nums; }
-  .ret { font-weight:600; font-variant-numeric: tabular-nums; }
-  .up { color: var(--up); } .down { color: var(--down); }
-  .meta { color: var(--muted); font-size: 13px; margin-top: 10px; line-height: 1.5; }
-  .lead { font-size: 15px; margin-bottom:16px; }
-  .empty { color: var(--muted); font-size: 14px; padding: 30px 0; text-align:center; }
-  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+:root{--bg:#0d1017;--card:#141821;--line:#262c39;--text:#eceff5;--mut:#9aa3b5;--a:#4f8cff;--b:#e07a2c;--spy:#8b93a5;--up:#45c48a;--down:#ef6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 72px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:18px}
+h1{margin:0;font-size:30px;font-weight:800;font-stretch:80%}
+h2{margin:0 0 4px;font-size:19px;font-weight:700}
+h3{margin:0;font-size:16px;font-weight:700}
+p{margin:0}.mut{color:var(--mut)}.sm{font-size:13.5px}
+.up{color:var(--up)}.down{color:var(--down)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden}
+.side{background:var(--card);padding:22px;border-top:6px solid var(--c)}
+.side:last-child{text-align:right}
+.side .nm{font-size:23px;font-weight:800;font-stretch:80%}
+.side .pc{font-size:clamp(34px,8vw,60px);font-weight:800;font-stretch:78%;line-height:1.1;margin-top:10px}
+.lead{padding:12px 22px;background:#1b202c;grid-column:1/-1;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 14px}
+nav button{font:inherit;font-weight:600;color:var(--mut);background:none;border:1px solid transparent;border-radius:9px;padding:9px 15px;min-height:44px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--text);background:var(--card);border-color:var(--line)}
+button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+section[hidden]{display:none}
+.card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.two>.card{margin:0}
+.bn{display:flex;align-items:center;gap:9px}.bn:before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.card ul,.card ol{margin:10px 0 0;padding-left:20px}.card li{margin:5px 0}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font-size:13.5px;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:7px}
+.ch{position:relative}.ch svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.tip{position:absolute;top:4px;pointer-events:none;background:#05070b;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap;display:none;z-index:2}
+.tip b{margin-right:6px}
+.scr{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+td{white-space:nowrap}td:first-child,td.l{white-space:normal}th{color:var(--mut);font-weight:500;text-align:right}td{text-align:right}th:first-child,td:first-child,.l{text-align:left!important}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}
+.tag{display:inline-block;background:#232a38;border-radius:6px;padding:2px 8px;margin:3px 4px 0 0;font-size:13px}
+.pos{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin:10px 0 24px}
+.pos .card{margin:0;padding:16px}.row{display:flex;justify-content:space-between;gap:10px}
+.empty{color:var(--mut);padding:16px 0}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.side{padding:16px 14px}.side .nm{font-size:19px}.card{padding:16px}.pos{grid-template-columns:minmax(0,1fr)}table{font-size:12.5px}th,td{padding:8px 4px}nav button{padding:9px 11px}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Bot Arena</h1>
-  <p class="sub">To bots med hver 100.000 USD i falske penge (Alpaca paper trading). Opdateres hver hverdag.</p>
+<header><h1>Bot Arena</h1><p class="mut sm" id="stamp">Henter data</p></header>
+<div class="duel" id="duel"></div>
+<nav role="tablist" aria-label="Sider">
+<button role="tab" aria-selected="true" data-t="duellen">Duellen</button><button role="tab" aria-selected="false" data-t="grafer">Grafer</button><button role="tab" aria-selected="false" data-t="handler">Handler</button><button role="tab" aria-selected="false" data-t="regler">Regler</button><button role="tab" aria-selected="false" data-t="test">Test på fortiden</button>
+</nav>
 
-  <div class="card lead" id="leader">Henter data…</div>
+<section id="duellen">
+<div class="card"><h2>Opgaven</h2><p>To bots dyster mod hinanden. De har samme regler, samme 50 aktier og må kun bruge kursgrafen: ingen nyheder, regnskaber eller mavefornemmelser. Den, der tjener flest procent, vinder måneden. Pengene er falske.</p></div>
+<div class="two">
+<div class="card" style="--c:var(--a)"><h3 class="bn">Trendjægeren (Bot A)</h3><p class="mut" style="margin-top:8px">»Det, der stiger, bliver ved med at stige.«</p><ul><li>Køber aktier i optrend, når de bryder ud.</li><li>Leder efter: brud over 55-dages top, udbrud fra smalle Bollinger-bånd, MACD-kryds, ADX og volumen.</li><li>Rider med, til kursen falder ned til et glidende stop.</li></ul></div>
+<div class="card" style="--c:var(--b)"><h3 class="bn">Vendejægeren (Bot B)</h3><p class="mut" style="margin-top:8px">»Alle dyk slutter. Jeg venter på beviset.«</p><ul><li>Køber aktier, når grafen viser, at et dyk er vendt.</li><li>Leder efter: hammer, engulfing, morgenstjerne, dobbeltbund, RSI-divergens og støtte.</li><li>Sælger, hvis støtten brydes, eller vendingen udebliver.</li></ul></div>
+</div>
+<div class="card"><h2>Stillingen dag for dag</h2><p class="mut sm" id="live-note"></p><div id="live"></div></div>
+<div class="card"><h2>Månedens vinder</h2><div class="scr" id="months"></div></div>
+</section>
 
-  <div class="grid">
-    <div class="card" id="card-A"></div>
-    <div class="card" id="card-B"></div>
-  </div>
+<section id="grafer" hidden><p class="mut" id="g-note" style="margin-bottom:14px"></p><div id="g"></div></section>
+<section id="handler" hidden><div id="h"></div></section>
 
-  <div class="card">
-    <h2>Formue over tid (live)</h2>
-    <div id="live-wrap"><canvas id="live" height="110"></canvas></div>
-  </div>
+<section id="regler" hidden>
+<div class="card"><h2>Fælles regler</h2><ol>
+<li>Kun falske penge på Alpacas papirkonti. Koden kan ikke tale med en rigtig konto.</li>
+<li>Kun tekniske signaler fra kurs og volumen må udløse køb og salg.</li>
+<li>Samme 50 store amerikanske aktier til begge.</li>
+<li>Højst 8 aktier ad gangen og højst 20 % af formuen i hver.</li>
+<li>Højst 1,5 % af formuen må stå på spil pr. handel, målt fra købskurs til stop. Kurser kan springe forbi stoppet, så tabet kan blive større.</li>
+<li>Falder en bot mere end 10 % fra sin top, halveres risikoen, til den er tilbage.</li>
+<li>Ingen lånte penge og ingen væddemål på fald.</li>
+<li>Én beslutning pr. handelsdag, ud fra gårsdagens færdige kurser.</li>
+<li>Strategierne ændres ikke midt i en sæson. Laves de om, starter en ny sæson.</li>
+</ol></div>
+<div class="two">
+<div class="card" style="--c:var(--a)"><h3 class="bn">Trendjægeren</h3><p style="margin-top:8px"><b>Skal være opfyldt:</b> kurs over 50-dages snit, som er over 200-dages snit.</p><p style="margin-top:8px"><b>Køb:</b> mindst ét udbrud (55-dages top, smalle Bollinger-bånd eller MACD-kryds) og mindst 3 af 5 bekræftelser: ADX over 20, positiv MACD, høj volumen, RSI 50-75, tæt på 52-ugers top.</p><p style="margin-top:8px"><b>Valg:</b> stærkeste aktie de sidste 6 måneder først.</p><p style="margin-top:8px"><b>Salg:</b> kursen lukker 5 ATR under den højeste lukkekurs siden købet.</p></div>
+<div class="card" style="--c:var(--b)"><h3 class="bn">Vendejægeren</h3><p style="margin-top:8px"><b>Skal være opfyldt:</b> kurs over 200-dages snit, og dagen lukker i plus.</p><p style="margin-top:8px"><b>Køb:</b> mindst ét vendemønster (lysestage, tilbage over Bollinger-båndet, RSI-divergens eller dobbeltbund) og mindst 2 signaler i alt. Oversolgt RSI, testet støtte og høj volumen tæller med.</p><p style="margin-top:8px"><b>Valg:</b> flest signaler først.</p><p style="margin-top:8px"><b>Salg:</b> lukker under stoppet lige under støtten, eller er under 20-dages snit efter 20 dage. Stoppet flyttes op til købskursen, når handlen er 2 ATR i plus.</p></div>
+</div>
+<div class="card"><h2>Ordbog</h2><p class="mut" style="margin-top:6px"><b>ATR</b> er aktiens normale daglige udsving. <b>RSI</b> måler fra 0 til 100, om noget er købt eller solgt for hårdt. <b>MACD</b> viser, om farten tager til. <b>ADX</b> viser, hvor stærk trenden er. <b>Bollinger-bånd</b> er et normalt område omkring kursen. <b>Støtte</b> er et niveau, hvor kursen før er vendt op.</p></div>
+</section>
 
-  <div class="card">
-    <h2>Backtest: hvordan strategierne ville have klaret sig</h2>
-    <div id="bt-wrap"><canvas id="bt" height="110"></canvas></div>
-    <p class="meta">Simulering på historiske kurser, uden kurtage. Fortid er ingen garanti for fremtiden. SPY er S&amp;P 500 til sammenligning.</p>
-  </div>
-
-  <div class="card">
-    <h2>Seneste handler</h2>
-    <div class="grid" id="trades"></div>
-  </div>
+<section id="test" hidden><div id="t"></div></section>
 </main>
 <script>
-const START = 100000;
-const BOTS = {
-  A: { name: "Bot A – Momentum", color: "#4f8cff", desc: "Køber de 5 aktier, der er steget mest de sidste ~3 måneder." },
-  B: { name: "Bot B – Kontrarianer", color: "#f0a03c", desc: "Køber de 5 aktier, der er faldet mest de seneste 3 dage (i en optrend)." },
-};
-const usd = v => v.toLocaleString("da-DK", { maximumFractionDigits: 0 }) + " USD";
-const pct = v => (v >= 0 ? "+" : "") + (v * 100).toLocaleString("da-DK", { maximumFractionDigits: 2 }) + " %";
-const getJSON = url => fetch(url + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+const BOTS={A:{n:"Trendjægeren",c:"#4f8cff"},B:{n:"Vendejægeren",c:"#e07a2c"},SPY:{n:"S&P 500",c:"#8b93a5"}};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const num=(v,d=0)=>v.toLocaleString("da-DK",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=1)=>(v=Math.round(v*10**(d+2))/10**(d+2)||0,v>0?"+":"")+num(v*100,d)+" %",cls=v=>v>0?"up":v<0?"down":"";
+const dato=s=>new Date(s.slice(0,10)+"T12:00Z").toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"});
+const get=u=>fetch("data/"+u+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+document.querySelectorAll("nav button").forEach((b,i,all)=>{b.onclick=()=>{all.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$(x.dataset.t).hidden=!on});history.replaceState(null,"","#"+b.dataset.t)};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+all.length)%all.length];n.focus();n.click()}}});
+const start=document.querySelector(`nav [data-t="${location.hash.slice(1)}"]`);if(start)start.click();
+const legend=ks=>`<div class="leg">${ks.map(k=>`<span style="--c:${BOTS[k].c}">${esc(BOTS[k].n)}</span>`).join("")}</div>`;
+const path=(v,X,Y)=>{let o="",on=false;v.forEach((y,i)=>{if(y==null){on=false;return}o+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(y).toFixed(1);on=true});return o};
+function hover(box,n,X,W,show){const s=box.querySelector("svg"),t=box.querySelector(".tip"),l=box.querySelector(".x");
+ const at=i=>{i=Math.max(0,Math.min(n-1,i));box.i=i;l.setAttribute("x1",X(i));l.setAttribute("x2",X(i));l.style.display="";t.innerHTML=show(i);t.style.display="block";const w=box.clientWidth,px=X(i)/W*w;t.style.left=(px>w/2?Math.max(0,px-t.offsetWidth-12):Math.min(w-t.offsetWidth,px+12))+"px"};
+ s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;at(b)};
+ const off=()=>{t.style.display="none";l.style.display="none"};s.onpointerleave=off;s.onblur=off;s.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();at((box.i??0)+d)}}}
+function lines(el,days,ser,fmt,label){const small=el.clientWidth&&el.clientWidth<560,W=small?420:1000,H=small?280:330,L=small?52:62,R=12,T=12,B=28,n=days.length;
+ const all=Object.values(ser).flat().filter(v=>v!=null);let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo||.02)*.08;lo-=pad;hi+=pad;
+ const X=i=>n<2?(L+W-R)/2:L+i/(n-1)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),ks=Object.keys(ser);
+ const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*m).find(k=>k>=raw);let g="";for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262c39"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fmt(Math.abs(v)<1e-9?0:v)}</text>`;
+ const q=n<2?[0]:small?[0,n-1]:[0,Math.round((n-1)/3),Math.round((n-1)*2/3),n-1],u=[...new Set(q)];
+ g+=u.map((i,k)=>`<text x="${X(i)}" y="${H-6}" text-anchor="${n<2?"middle":k==0?"start":k==u.length-1?"end":"middle"}">${dato(days[i])}</text>`).join("");
+ el.innerHTML=legend(ks)+`<div class="ch"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(label)}" font-size="13" fill="#9aa3b5">${g}${ks.map(k=>`<path d="${path(ser[k],X,Y)}" fill="none" stroke="${BOTS[k].c}" stroke-width="2" stroke-linejoin="round"/>${n<8?ser[k].map((v,i)=>v==null?"":`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="${BOTS[k].c}" stroke="#141821" stroke-width="2"/>`).join(""):""}`).join("")}<line class="x" y1="${T}" y2="${H-B}" stroke="#9aa3b5" style="display:none"/></svg><div class="tip"></div></div>`;
+ hover(el.querySelector(".ch"),n,X,W,i=>`<div class="mut">${dato(days[i])}</div>`+ks.map(k=>`<div><b>${ser[k][i]==null?"-":fmt(ser[k][i])}</b>${esc(BOTS[k].n)}</div>`).join(""))}
+function candles(el,ch,o,name){const W=460,H=250,L=4,R=50,T=10,B=8,n=ch.d.length,bb=o.bot=="B";
+ const vs=[...ch.h,...ch.l,o.stop,o.entry].filter(v=>v!=null);let lo=Math.min(...vs),hi=Math.max(...vs);const p=(hi-lo)*.05;lo-=p;hi+=p;
+ const X=i=>L+(i+.5)/n*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),w=Math.max(1.6,(W-L-R)/n-1.6);
+ const body=ch.d.map((_,i)=>{const up=ch.c[i]>=ch.o[i],c=up?"#45c48a":"#ef6b6b",a=Y(Math.max(ch.o[i],ch.c[i])),b=Y(Math.min(ch.o[i],ch.c[i]));return `<path d="M${X(i).toFixed(1)} ${Y(ch.h[i]).toFixed(1)}V${Y(ch.l[i]).toFixed(1)}" stroke="${c}"/><rect x="${(X(i)-w/2).toFixed(1)}" y="${a.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,b-a).toFixed(1)}" fill="${up?"#141821":c}" stroke="${c}"/>`}).join("");
+ const clip=v=>v.map(y=>y==null||y>hi||y<lo?null:y),ln=(v,c,d="")=>`<path d="${path(clip(v),X,Y)}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="${d}"/>`;
+ let ys=o.entry&&Math.abs(Y(o.entry)-Y(o.stop))<13?(Y(o.stop)>Y(o.entry)?[Y(o.entry)-2,Y(o.entry)+12]:[Y(o.stop)+12,Y(o.stop)-2]):[o.entry?Y(o.entry):0,Y(o.stop)];
+ const lev=(v,t,c,y)=>v==null?"":`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 4"/><text x="${W-R+5}" y="${y+4}" fill="${c}">${t}</text>`;
+ el.innerHTML=`<div class="ch"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Kursgraf for ${esc(name)}, seneste ${n} handelsdage" font-size="13">${bb?ln(ch.bb_up,"#6d778c")+ln(ch.bb_low,"#6d778c"):ln(ch.sma50,"#c9a7ff")}${ln(ch.sma200,"#e8d48a")}${body}${lev(o.entry,"Købt","#eceff5",ys[0])}${lev(o.stop,"Stop","#ff9a9a",ys[1])}<line class="x" y1="${T}" y2="${H-B}" stroke="#9aa3b5" style="display:none"/></svg><div class="tip"></div></div>`;
+ hover(el.querySelector(".ch"),n,X,W,i=>`<div class="mut">${dato(ch.d[i])}</div><div><b>${num(ch.c[i],2)}</b>luk</div><div class="mut">høj ${num(ch.h[i],2)}, lav ${num(ch.l[i],2)}</div>`)}
+const tags=s=>`<div style="margin-top:8px">${s.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`;
+const head=(k,t="")=>`<h2 class="bn" style="--c:${BOTS[k].c}">${BOTS[k].n}${t}</h2>`;
 
-Chart.defaults.color = "#8b91a0";
-Chart.defaults.borderColor = "#2a2e38";
-function lineChart(el, datasets) {
-  new Chart(el, {
-    type: "line",
-    data: { datasets },
-    options: {
-      parsing: false, animation: false, interaction: { mode: "index", intersect: false },
-      elements: { point: { radius: 0 } },
-      scales: { x: { type: "category", labels: datasets[0].data.map(p => p.x), ticks: { maxTicksLimit: 8 } },
-                y: { ticks: { callback: v => (v / 1000).toLocaleString("da-DK") + "k" } } },
-      plugins: { tooltip: { callbacks: { label: c => c.dataset.label + ": " + usd(c.parsed.y) } } },
-    },
-  });
-}
+(async()=>{
+const [hist,st,an,tr,bt]=await Promise.all(["history.json","state.json","analysis.json","trades.json","backtest.json"].map(get));
+const H=hist||[],s1=H.filter(e=>!e.season||e.season<2),s2=H.filter(e=>e.season>=2),live=!!(st&&st.start&&s2.length),last=s2[s2.length-1];
+const ser={A:[],B:[]};s2.forEach(e=>["A","B"].forEach(k=>ser[k].push(e.bots[k]?e.bots[k].equity/st.bots[k].start_equity-1:ser[k][ser[k].length-1]??0)));
+const now=k=>live?ser[k][ser[k].length-1]:0,eq=k=>{for(const e of [...H].reverse())if(e.bots[k])return e.bots[k].equity;return 1e5};
+$("stamp").textContent=live?`Sæson 2, startet ${dato(st.start.date)}. Opdateret ${new Date(last.time).toLocaleString("da-DK",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:"Sæson 2 starter ved næste handelsdag";
+$("duel").innerHTML=["A","B"].map(k=>`<div class="side" style="--c:${BOTS[k].c}"><div class="nm">${BOTS[k].n}</div><div class="pc">${pct(now(k),2)}</div><div class="mut">${num(eq(k))} USD i falske penge</div></div>`).join("")+`<div class="lead">${!live?"Begge starter på 0 % i den nye sæson.":Math.abs(now("A")-now("B"))<5e-5?"Det står lige.":`<b>${BOTS[now("A")>now("B")?"A":"B"].n}</b> fører med ${num(Math.abs(now("A")-now("B"))*100,2)} procentpoint.`}</div>`;
+const r1=s1.length?s1[s1.length-1]:null,f1=r1?`Sæson 1 med de gamle strategier sluttede ${dato(r1.time)}: Bot A ${pct(r1.bots.A.equity/1e5-1)}, Bot B ${pct(r1.bots.B.equity/1e5-1)}.`:"";
+if(live){$("live-note").textContent="Afkast siden sæsonstart. "+f1;const sp=s2.map(e=>e.spy?e.spy/st.start.spy-1:null);lines($("live"),s2.map(e=>e.time),{...ser,SPY:sp},v=>pct(v,Math.abs(v)<.1?1:0),"Afkast for begge bots og S&P 500 siden sæsonstart");
+ const m={};s2.forEach((e,i)=>{m[e.time.slice(0,7)]=i});let p={A:0,B:0},w={A:0,B:0},cur=last.time.slice(0,7);
+ const rows=Object.entries(m).map(([mo,i])=>{const r={};["A","B"].forEach(k=>{r[k]=(1+ser[k][i])/(1+p[k])-1;p[k]=ser[k][i]});const v=r.A===r.B?null:r.A>r.B?"A":"B";if(v&&mo!==cur)w[v]++;return `<tr><td>${new Date(mo+"-15").toLocaleDateString("da-DK",{month:"long",year:"numeric"})}</td><td class="${cls(r.A)}">${pct(r.A,2)}</td><td class="${cls(r.B)}">${pct(r.B,2)}</td><td>${mo===cur?"I gang":v?BOTS[v].n:"Uafgjort"}</td></tr>`}).reverse();
+ $("months").innerHTML=`<p class="mut">Vundne måneder: ${BOTS.A.n} ${w.A}, ${BOTS.B.n} ${w.B}</p><table><tr><th>Måned</th><th>${BOTS.A.n}</th><th>${BOTS.B.n}</th><th>Vinder</th></tr>${rows.join("")}</table>`}
+else{$("live-note").textContent=f1;$("live").innerHTML='<p class="empty">Grafen begynder ved første handel i sæson 2.</p>';$("months").innerHTML='<p class="empty">Den første måned er ikke afgjort endnu.</p>'}
 
-(async () => {
-  const [history, bt] = await Promise.all([getJSON("data/history.json"), getJSON("data/backtest.json")]);
-  const latest = history && history.length ? history[history.length - 1] : null;
+if(an){$("g-note").innerHTML=`Kurser til og med ${dato(an.day)}. Lysestager: grøn og hul er en dag i plus, rød er en dag i minus. Lilla er 50-dages snit, gul er 200-dages snit, grå er Bollinger-bånd.${an.planned?" <b>Køb er en plan, ikke en handel.</b> Den regnes om, før der handles.":""}`;
+ for(const k of ["A","B"]){const b=an.bots[k];if(!b)continue;const d=document.createElement("div"),sold=new Set(b.sells.map(x=>x.symbol));const cards=[...b.positions.map(p=>({...p,t:"ejer"})),...b.buys.map(p=>({...p,t:"køb"}))];
+ d.innerHTML=head(k)+(cards.length?`<div class="pos">${cards.map(p=>`<div class="card"><div class="row"><h3>${esc(p.symbol)}</h3><span class="${p.t=="ejer"?cls(p.close/p.entry-1):"mut"}">${p.t=="ejer"?pct(p.close/p.entry-1)+(sold.has(p.symbol)?", sælges":""):an.planned?"Vil købe":"Købt i dag"}</span></div><div class="c"></div>${tags(p.signals||[])}</div>`).join("")}</div>`:'<p class="empty">Ingen aktier lige nu.</p>')+(b.watch.length?`<p class="mut sm" style="margin:-10px 0 28px">Har også signal, men der var ikke plads: ${b.watch.map(x=>esc(x.symbol)).join(", ")}</p>`:"");
+ $("g").append(d);d.querySelectorAll(".c").forEach((e,i)=>candles(e,cards[i].chart,{stop:cards[i].stop,entry:cards[i].entry,bot:k},cards[i].symbol))}}
+else $("g").innerHTML='<p class="empty">Ingen analyse endnu.</p>';
 
-  for (const id of ["A", "B"]) {
-    const b = BOTS[id], s = latest && latest.bots[id];
-    const eq = s ? s.equity : START, r = eq / START - 1;
-    document.getElementById("card-" + id).innerHTML = `
-      <div class="name"><span class="dot" style="background:${b.color}"></span>${b.name}</div>
-      <div class="big">${usd(eq)}</div>
-      <div class="ret ${r >= 0 ? "up" : "down"}">${pct(r)}</div>
-      <div class="meta">${b.desc}<br>Ejer: ${s && s.positions.length ? s.positions.join(", ") : "ingenting endnu"}</div>`;
-  }
+$("h").innerHTML=["A","B"].map(k=>{const t=(tr||[]).filter(x=>x.bot==k),w=t.filter(x=>x.ret>0).length,log=s2.filter(e=>e.bots[k]&&e.bots[k].trades.length).slice(-10).reverse();
+ return `<div class="card">${head(k)}<p class="mut">${t.length?`${t.length} afsluttede handler, ${num(w/t.length*100)} % med gevinst, i alt ${t.reduce((a,x)=>a+x.pnl,0)>0?"+":""}${num(t.reduce((a,x)=>a+x.pnl,0))} USD`:"Ingen afsluttede handler endnu"}</p>${log.length?`<div class="scr"><table><tr><th>Handel</th><th class="l">Hvorfor</th></tr>${log.map(e=>e.bots[k].trades.map(x=>`<tr><td style="white-space:nowrap"><b>${x.side=="KØB"?"Køb":"Salg"}: ${num(Math.abs(x.qty))} ${esc(x.symbol)}</b><br><span class="mut">${dato(e.time)}</span></td><td class="l">${esc(x.why)}</td></tr>`).join("")).join("")}</table></div>`:""}</div>`}).join("");
 
-  if (latest) {
-    const a = latest.bots.A.equity, b = latest.bots.B.equity;
-    const diff = Math.abs(a - b);
-    document.getElementById("leader").innerHTML = diff < 1
-      ? "Stillingen er lige."
-      : `<b>${BOTS[a > b ? "A" : "B"].name}</b> fører med ${usd(diff)}. Sidst opdateret ${latest.time.replace("T", " ").replace("Z", " UTC")}.`;
-    const ds = ["A", "B"].map(id => ({
-      label: BOTS[id].name, borderColor: BOTS[id].color, borderWidth: 2,
-      data: history.filter(h => h.bots[id]).map(h => ({ x: h.time.slice(0, 10), y: h.bots[id].equity })),
-    }));
-    lineChart(document.getElementById("live"), ds);
-    document.getElementById("trades").innerHTML = ["A", "B"].map(id => {
-      const t = [...history].reverse().find(h => h.bots[id] && h.bots[id].trades.length);
-      return `<div><div class="name"><span class="dot" style="background:${BOTS[id].color}"></span>${BOTS[id].name}</div>
-        ${t ? `<p class="meta">${t.time.slice(0, 10)}</p><ul>${t.bots[id].trades.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p class="meta">Ingen handler endnu.</p>`}</div>`;
-    }).join("");
-  } else {
-    document.getElementById("leader").textContent = "Konkurrencen er ikke startet endnu. Den første kørsel sker næste hverdag, mens det amerikanske marked er åbent.";
-    document.getElementById("live-wrap").innerHTML = '<div class="empty">Ingen data endnu.</div>';
-    document.getElementById("trades").innerHTML = '<div class="meta">Ingen handler endnu.</div>';
-  }
-
-  if (bt) {
-    const ds = [
-      ...["A", "B"].map(id => ({ label: BOTS[id].name, borderColor: BOTS[id].color, borderWidth: 2, data: bt.curves[id].map(([x, y]) => ({ x, y })) })),
-      { label: "SPY (S&P 500)", borderColor: "#8b91a0", borderDash: [4, 4], borderWidth: 1.5, data: bt.curves.SPY.map(([x, y]) => ({ x, y })) },
-    ];
-    lineChart(document.getElementById("bt"), ds);
-  } else {
-    document.getElementById("bt-wrap").innerHTML = '<div class="empty">Backtesten er ikke kørt endnu.</div>';
-  }
+if(bt&&bt.stats){const S=bt.stats,row=(t,f)=>`<tr><td>${t}</td>${["A","B","SPY"].map(k=>`<td>${f(S[k])??"-"}</td>`).join("")}</tr>`,th=`<th>${BOTS.A.n}</th><th>${BOTS.B.n}</th><th>S&amp;P 500</th>`;
+ const best=["A","B"].filter(k=>S[k].total>S.SPY.total);
+ $("t").innerHTML=`<div class="card"><h2>${best.length==2?"Begge slog S&amp;P 500":best.length?BOTS[best[0]].n+" slog S&amp;P 500, den anden gjorde ikke":"Ingen af dem slog S&amp;P 500"}</h2><p class="mut">Hvad 100.000 USD var blevet til fra ${dato(bt.from)} til ${dato(bt.to)}, med 0,05 % i omkostning pr. handel.</p><div id="bt"></div></div>
+ <div class="card"><h2>Tallene</h2><div class="scr"><table><tr><th></th>${th}</tr>${row("Samlet afkast",s=>pct(s.total,0))}${row("Afkast pr. år",s=>pct(s.cagr))}${row("Største fald undervejs",s=>pct(s.maxdd))}${row("Afkast ift. udsving (Sharpe)",s=>num(s.sharpe,2))}${row("Handler",s=>s.trades?num(s.trades):null)}${row("Handler med gevinst",s=>s.winrate?num(s.winrate*100)+" %":null)}${row("Dage pr. handel",s=>s.avg_days?num(s.avg_days):null)}</table></div></div>
+ <div class="card"><h2>År for år</h2><div class="scr"><table><tr><th>År</th>${th}</tr>${Object.keys(bt.years.SPY).map(y=>`<tr><td>${y}</td>${["A","B","SPY"].map(k=>`<td class="${cls(bt.years[k][y])}">${pct(bt.years[k][y])}</td>`).join("")}</tr>`).join("")}</table></div></div>
+ <div class="card"><h2>Virker signalerne?</h2><p class="mut">Gennemsnitligt afkast 10 handelsdage efter et køb-signal. En helt tilfældig dag gav ${pct(bt.lab.base,2)}, så kun signaler klart over det har hjulpet.</p><div class="two" style="margin:12px 0 0">${["A","B"].map(k=>`<div class="scr">${head(k)}<table><tr><th>Signal</th><th>Gange</th><th>Afkast</th><th>I plus</th></tr>${bt.lab[k].map(r=>`<tr><td>${esc(r.signal)}</td><td>${num(r.n)}</td><td>${pct(r.avg,2)}</td><td>${num(r.hit*100)} %</td></tr>`).join("")}</table></div>`).join("")}</div></div>
+ <div class="card"><h2>Læs det med forbehold</h2><p class="mut">Aktierne er valgt i dag, fordi de er store nu. Det pynter på fortiden, fordi tabere mangler på listen. Omkring 140 varianter blev prøvet, før reglerne blev låst, og det pynter også. De rigtige resultater er dem i Duellen.</p></div>`;
+ const sec=$("test"),draw=()=>{const cs=bt.curves,m={A:{},B:{},SPY:{}};for(const k in m)cs[k].forEach(([d,v])=>m[k][d]=v);const ds=cs.SPY.map(x=>x[0]);lines($("bt"),ds,{A:ds.map(d=>m.A[d]??null),B:ds.map(d=>m.B[d]??null),SPY:ds.map(d=>m.SPY[d])},v=>num(v/1000)+"k","Test på historiske kurser")};
+ if(!sec.hidden)draw();document.querySelector('[data-t="test"]').addEventListener("click",draw)}
+else $("t").innerHTML='<p class="empty">Testen er ikke kørt endnu.</p>';
 })();
 </script>
 </body>
