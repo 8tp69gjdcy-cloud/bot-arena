@@ -1,0 +1,234 @@
+{
+ "time": "2026-12-25T12:12Z",
+ "macro": {
+  "level": "medvind",
+  "score": "7 af 7",
+  "checks": [
+   {
+    "name": "Markedets trend",
+    "ok": true,
+    "text": "S&P 500 er 1,0 % fra 200-dages snit"
+   },
+   {
+    "name": "Bredde",
+    "ok": true,
+    "text": "68 % af de 50 aktier er over 200-dages snit"
+   },
+   {
+    "name": "Kredit",
+    "ok": true,
+    "text": "risikable obligationer klarer sig bedre end sikre"
+   },
+   {
+    "name": "Frygt (VIX)",
+    "ok": true,
+    "text": "VIX er 15,7, grænsen er 22"
+   },
+   {
+    "name": "Renter",
+    "ok": true,
+    "text": "10-årig rente er 5,02 %, ændret -0,16 point på 3 måneder"
+   },
+   {
+    "name": "Arbejdsløshed",
+    "ok": true,
+    "text": "4,0 %, 0,0 point over årets laveste niveau"
+   },
+   {
+    "name": "Inflation",
+    "ok": true,
+    "text": "3,7 % om året mod 4,3 % et halvt år før"
+   }
+  ]
+ },
+ "bots": {
+  "A": {
+   "day": "2026-12-24",
+   "level": "medvind",
+   "base_r": 0.412,
+   "n": 150,
+   "level_n": 141,
+   "level_r": 0.379,
+   "brake": false,
+   "cap": 0.97,
+   "risk": 0.015,
+   "quarantine": {},
+   "signals": [
+    {
+     "signal": "tæt på 52-ugers top",
+     "n": 97,
+     "win": 0.474,
+     "r": 0.523,
+     "t": 0.619,
+     "weight": 1.0
+    },
+    {
+     "signal": "udbrud fra smalle Bollinger-bånd",
+     "n": 39,
+     "win": 0.436,
+     "r": 0.513,
+     "t": 0.424,
+     "weight": 1.0
+    },
+    {
+     "signal": "sektoren er stærk",
+     "n": 93,
+     "win": 0.495,
+     "r": 0.471,
+     "t": 0.382,
+     "weight": 1.0
+    },
+    {
+     "signal": "brud over 55-dages top",
+     "n": 88,
+     "win": 0.455,
+     "r": 0.457,
+     "t": 0.278,
+     "weight": 1.0
+    },
+    {
+     "signal": "ADX over 20",
+     "n": 89,
+     "win": 0.416,
+     "r": 0.442,
+     "t": 0.155,
+     "weight": 1.0
+    },
+    {
+     "signal": "MACD positiv",
+     "n": 144,
+     "win": 0.438,
+     "r": 0.42,
+     "t": 0.055,
+     "weight": 1.0
+    },
+    {
+     "signal": "RSI 50-75",
+     "n": 133,
+     "win": 0.436,
+     "r": 0.351,
+     "t": -0.496,
+     "weight": 1.0
+    },
+    {
+     "signal": "høj volumen",
+     "n": 77,
+     "win": 0.455,
+     "r": 0.306,
+     "t": -0.895,
+     "weight": 1.0
+    },
+    {
+     "signal": "MACD krydser op",
+     "n": 42,
+     "win": 0.452,
+     "r": 0.304,
+     "t": -0.899,
+     "weight": 1.0
+    }
+   ]
+  },
+  "B": {
+   "day": "2026-12-24",
+   "level": "medvind",
+   "base_r": 0.316,
+   "n": 632,
+   "level_n": 547,
+   "level_r": 0.343,
+   "brake": false,
+   "cap": 0.97,
+   "risk": 0.015,
+   "quarantine": {},
+   "signals": [
+    {
+     "signal": "dobbeltbund med brud over halsen",
+     "n": 55,
+     "win": 0.527,
+     "r": 0.531,
+     "t": 0.821,
+     "weight": 1.0
+    },
+    {
+     "signal": "høj volumen",
+     "n": 201,
+     "win": 0.453,
+     "r": 0.459,
+     "t": 0.835,
+     "weight": 1.0
+    },
+    {
+     "signal": "RSI(2) oversolgt",
+     "n": 338,
+     "win": 0.432,
+     "r": 0.448,
+     "t": 1.032,
+     "weight": 1.0
+    },
+    {
+     "signal": "bullish engulfing",
+     "n": 148,
+     "win": 0.405,
+     "r": 0.403,
+     "t": 0.439,
+     "weight": 1.0
+    },
+    {
+     "signal": "hammer",
+     "n": 176,
+     "win": 0.426,
+     "r": 0.391,
+     "t": 0.461,
+     "weight": 1.0
+    },
+    {
+     "signal": "RSI(14) under 40",
+     "n": 246,
+     "win": 0.439,
+     "r": 0.39,
+     "t": 0.511,
+     "weight": 1.0
+    },
+    {
+     "signal": "tilbage over nederste Bollinger-bånd",
+     "n": 204,
+     "win": 0.441,
+     "r": 0.345,
+     "t": 0.202,
+     "weight": 1.0
+    },
+    {
+     "signal": "støtte testet før",
+     "n": 494,
+     "win": 0.399,
+     "r": 0.301,
+     "t": -0.142,
+     "weight": 1.0
+    },
+    {
+     "signal": "bullish RSI-divergens",
+     "n": 29,
+     "win": 0.448,
+     "r": 0.274,
+     "t": -0.157,
+     "weight": 1.0
+    },
+    {
+     "signal": "sektoren er stærk",
+     "n": 270,
+     "win": 0.422,
+     "r": 0.227,
+     "t": -0.725,
+     "weight": 1.0
+    },
+    {
+     "signal": "morgenstjerne",
+     "n": 87,
+     "win": 0.391,
+     "r": 0.225,
+     "t": -0.568,
+     "weight": 1.0
+    }
+   ]
+  }
+ }
+}
