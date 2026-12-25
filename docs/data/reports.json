@@ -45,22 +45,23 @@
   "bots": {
    "A": {
     "went": [
-     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 150 afsluttede eksempler fra de sidste to år."
+     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 1176 afsluttede eksempler fra de sidste to år."
     ],
     "mistakes": [
      "Ingen handler i sæson 2 endnu, så ingen nye fejl.",
      "I sæson 1 handlede min gamle strategi 23 gange på 9 dage og købte V tilbage, kort efter den havde solgt."
     ],
     "learned": [
-     "Mine opskrifter har i snit givet 0,41 R pr. handel. 1 R er det beløb, jeg sætter på spil.",
-     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er tæt på 52-ugers top (0,52 R over 97 gange), og svagest er MACD krydser op (0,30 R over 42 gange), men det kan være tilfældigt."
+     "Mine køb har i snit givet 0,70 R, og mine short har givet -0,37 R. 1 R er afstanden ned til stoppet.",
+     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er MACD krydser op (0,88 R over 195 gange), og svagest er sektoren er stærk (0,53 R over 93 gange), men det kan være tilfældigt."
     ],
     "plan": [
-     "Jeg ændrer ikke noget nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
+     "Jeg shorter ikke lige nu. Det har tabt penge i snit de sidste to år. Jeg begynder, når det vender.",
+     "Jeg ændrer ikke vægten af mine signaler nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
     ],
     "signals": [
      {
-      "signal": "tæt på 52-ugers top",
+      "signal": "MACD krydser op",
       "weight": 1.0
      },
      {
@@ -68,7 +69,11 @@
       "weight": 1.0
      },
      {
-      "signal": "sektoren er stærk",
+      "signal": "ADX over 20",
+      "weight": 1.0
+     },
+     {
+      "signal": "høj volumen",
       "weight": 1.0
      },
      {
@@ -76,7 +81,7 @@
       "weight": 1.0
      },
      {
-      "signal": "ADX over 20",
+      "signal": "tæt på 52-ugers top",
       "weight": 1.0
      },
      {
@@ -88,29 +93,26 @@
       "weight": 1.0
      },
      {
-      "signal": "høj volumen",
-      "weight": 1.0
-     },
-     {
-      "signal": "MACD krydser op",
+      "signal": "sektoren er stærk",
       "weight": 1.0
      }
     ]
    },
    "B": {
     "went": [
-     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 632 afsluttede eksempler fra de sidste to år."
+     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 4662 afsluttede eksempler fra de sidste to år."
     ],
     "mistakes": [
      "Ingen handler i sæson 2 endnu, så ingen nye fejl.",
      "I sæson 1 handlede min gamle strategi 35 gange på 9 dage og købte AVGO, HD, KO og MA tilbage, kort efter den havde solgt."
     ],
     "learned": [
-     "Mine opskrifter har i snit givet 0,32 R pr. handel. 1 R er det beløb, jeg sætter på spil.",
-     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er dobbeltbund med brud over halsen (0,53 R over 55 gange), og svagest er morgenstjerne (0,23 R over 87 gange), men det kan være tilfældigt."
+     "Mine køb har i snit givet 0,26 R, og mine short har givet -0,26 R. 1 R er afstanden ned til stoppet.",
+     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er dobbeltbund med brud over halsen (0,40 R over 348 gange), og svagest er morgenstjerne (0,18 R over 372 gange), men det kan være tilfældigt."
     ],
     "plan": [
-     "Jeg ændrer ikke noget nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
+     "Jeg shorter ikke lige nu. Det har tabt penge i snit de sidste to år. Jeg begynder, når det vender.",
+     "Jeg ændrer ikke vægten af mine signaler nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
     ],
     "signals": [
      {
@@ -118,31 +120,7 @@
       "weight": 1.0
      },
      {
-      "signal": "høj volumen",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI(2) oversolgt",
-      "weight": 1.0
-     },
-     {
       "signal": "bullish engulfing",
-      "weight": 1.0
-     },
-     {
-      "signal": "hammer",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI(14) under 40",
-      "weight": 1.0
-     },
-     {
-      "signal": "tilbage over nederste Bollinger-bånd",
-      "weight": 1.0
-     },
-     {
-      "signal": "støtte testet før",
       "weight": 1.0
      },
      {
@@ -150,7 +128,31 @@
       "weight": 1.0
      },
      {
+      "signal": "tilbage over nederste Bollinger-bånd",
+      "weight": 1.0
+     },
+     {
+      "signal": "høj volumen",
+      "weight": 1.0
+     },
+     {
+      "signal": "RSI(14) under 40",
+      "weight": 1.0
+     },
+     {
+      "signal": "RSI(2) oversolgt",
+      "weight": 1.0
+     },
+     {
+      "signal": "hammer",
+      "weight": 1.0
+     },
+     {
       "signal": "sektoren er stærk",
+      "weight": 1.0
+     },
+     {
+      "signal": "støtte testet før",
       "weight": 1.0
      },
      {
