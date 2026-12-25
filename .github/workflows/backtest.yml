@@ -2,8 +2,6 @@ name: Backtest
 
 on:
   workflow_dispatch:
-  push:
-    branches: [laering]
   schedule:
     - cron: "13 6 * * 6"   # hver lørdag morgen
 

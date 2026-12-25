@@ -36,6 +36,23 @@ def mistakes(week):
     return [f"{k}: {join(v)}." for k, v in sorted(kinds.items(), key=lambda x: -len(x[1]))]
 
 
+def season1(k, history):
+    """Fejlen fra den gamle strategi: købe en aktie tilbage, kort efter den var solgt."""
+    sold, again, n = set(), [], 0
+    for h in history:
+        if h.get("season", 1) >= 2 or k not in h["bots"]:
+            continue
+        have = set(h["bots"][k]["positions"])
+        for t in h["bots"][k]["trades"]:
+            n += 1
+            side, _, s = t.split()
+            if side == "KØB" and s in sold and s not in have:
+                again.append(s)
+            if side == "SÆLG":
+                sold.add(s)
+    return [f"I sæson 1 handlede min gamle strategi {n} gange på 9 dage og købte {join(sorted(set(again)))} tilbage, kort efter den havde solgt."] if again else []
+
+
 def write(k, L, prev, trades, history, state, since):
     me, sig = L["bots"][k], L["bots"][k]["signals"]
     own = [t for t in trades if t["bot"] == k]
@@ -54,7 +71,8 @@ def write(k, L, prev, trades, history, state, since):
         r["mistakes"] = mistakes(week) or ["Ingen handler endte med tab siden sidst." if week else "Jeg har ikke lukket nogen handler, så der er ingen fejl at gennemgå endnu."]
     else:
         r["went"].append(f"Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på {me['n']} afsluttede eksempler fra de sidste to år.")
-        r["mistakes"].append("Ingen rigtige handler endnu, så ingen egne fejl.")
+        r["mistakes"].append("Ingen handler i sæson 2 endnu, så ingen nye fejl.")
+        r["mistakes"] += season1(k, history)
 
     good, bad, off = ([s for s in sig if t(s)] for t in (lambda s: s["weight"] > 1, lambda s: s["weight"] == 0.5, lambda s: s["weight"] == 0))
     show = lambda s: f"{s['signal']} ({num(s['r'], 2)} R over {s['n']} gange)"

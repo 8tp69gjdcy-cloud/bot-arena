@@ -18,18 +18,18 @@
 
 | 13/1 2017 - 24/12 2026 | Trendjægeren | Vendejægeren | S&P 500 |
 |---|---|---|---|
-| Samlet afkast | +179 % | +270 % | +279 % |
-| Afkast pr. år | 10,9 % | 14,1 % | 14,4 % |
-| Største fald undervejs | -15,9 % | -22,8 % | -33,8 % |
+| Uden læring og makro | +179 % | +270 % | |
+| Med læring og makro | +141 % | +513 % | +279 % |
+| Største fald undervejs (med) | -15,0 % | -23,8 % | -33,8 % |
 
-**Ingen af dem slog S&P 500 i afkast, men begge faldt mindre undervejs.**
-
-De enkelte signaler gav stort set det samme som en tilfældig dag: 0,45-0,88 % over 10 handelsdage mod 0,79 %.
-Resultatet kommer altså mest af, at aktierne steg, og af at tab blev skåret af. Ikke af at mønstrene kan spå.
+- **Læring uden beviskrav gjorde begge bots dårligere.** De jagede tilfældigheder. Med et krav om t-værdi over 2 hjalp det Vendejægeren.
+- **Trendjægeren fandt ingen sikre lærdomme.** Den handler for sjældent. Karantæne og makrobremse kostede den lidt afkast.
+- **Vendejægerens tal er meget følsomt.** Små ændringer i læringen flyttede det fra +97 % til +513 %. Regn ikke med, at det gentager sig.
+- De enkelte signaler gav stort set det samme som en tilfældig dag. Pengene kommer mest af at skære tab af og lade gevinster løbe.
 
 ## Forbehold
 
 - De 50 aktier er valgt, fordi de er store i dag. Tabere mangler på listen, og det pynter på fortiden.
-- Cirka 140 varianter blev prøvet, de fleste på 2014-2018. Når man prøver mange, ser den bedste altid lidt for god ud.
+- Cirka 150 varianter blev prøvet, de fleste på 2014-2018. Når man prøver mange, ser den bedste altid lidt for god ud.
 - Reglerne blev valgt med øje for begge perioder. Den eneste helt ærlige prøve er sæson 2.
-- Bots lærer ikke af sig selv. Testen kører hver lørdag og viser, om signalerne virker, men reglerne ændres kun af et menneske.
+- Botterne justerer selv vægten af deres signaler. Grundstrategien ændres kun af et menneske.
