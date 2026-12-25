@@ -23,7 +23,7 @@ def mistakes(week):
         if t["ret"] >= 0:
             continue
         if t["r"] < -1.3:
-            k = "Kursen sprang forbi mit stop, så tabet blev større end planlagt"
+            k = "Kursen sprang forbi mit stop, så tabet blev større end ventet"
         elif t.get("best_r", 0) >= 1:
             k = "Jeg var godt i plus, men gav hele gevinsten tilbage"
         elif t["days"] <= 3:
@@ -32,7 +32,7 @@ def mistakes(week):
             k = "Jeg købte, mens økonomien ikke gav medvind"
         else:
             k = "Signalet så rigtigt ud, men bevægelsen kom aldrig"
-        kinds.setdefault(k, []).append(f"{t['symbol']} {pct(t['ret'])}")
+        kinds.setdefault(k, []).append(f"{t['symbol']}{' (short)' if t.get('side') == 'short' else ''} {pct(t['ret'])}")
     return [f"{k}: {join(v)}." for k, v in sorted(kinds.items(), key=lambda x: -len(x[1]))]
 
 
@@ -54,7 +54,9 @@ def season1(k, history):
 
 
 def write(k, L, prev, trades, history, state, since):
-    me, sig = L["bots"][k], L["bots"][k]["signals"]
+    me = L["bots"][k]
+    long, short = me["long"], me["short"]
+    sig = long["signals"] + (short["signals"] if short["ok"] else [])
     own = [t for t in trades if t["bot"] == k]
     week = [t for t in own if t["out"] > since]
     hist = [h for h in history if h.get("season", 1) >= 2 and k in h["bots"]]
@@ -68,15 +70,15 @@ def write(k, L, prev, trades, history, state, since):
         spy = hist[-1]["spy"] / state["start"]["spy"] - 1
         r["went"].append(f"S&P 500 har givet {pct(spy, 2)} i hele sæsonen, så jeg er {'foran' if now / base - 1 > spy else 'bagud'}.")
         r["went"].append(f"{len(week)} {'afsluttet handel' if len(week) == 1 else 'afsluttede handler'}, heraf {sum(t['ret'] > 0 for t in week)} med gevinst." if week else "Ingen afsluttede handler siden sidst.")
-        r["mistakes"] = mistakes(week) or ["Ingen handler endte med tab siden sidst." if week else "Jeg har ikke lukket nogen handler, så der er ingen fejl at gennemgå endnu."]
+        r["mistakes"] = mistakes(week) or ["Ingen handler endte med tab siden sidst." if week else "Jeg har ikke lukket nogen handler siden sidst, så der er ingen nye fejl."]
     else:
-        r["went"].append(f"Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på {me['n']} afsluttede eksempler fra de sidste to år.")
+        r["went"].append(f"Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på {long['n'] + short['n']} afsluttede eksempler fra de sidste to år.")
         r["mistakes"].append("Ingen handler i sæson 2 endnu, så ingen nye fejl.")
         r["mistakes"] += season1(k, history)
 
     good, bad, off = ([s for s in sig if t(s)] for t in (lambda s: s["weight"] > 1, lambda s: s["weight"] == 0.5, lambda s: s["weight"] == 0))
     show = lambda s: f"{s['signal']} ({num(s['r'], 2)} R over {s['n']} gange)"
-    r["learned"].append(f"Mine opskrifter har i snit givet {num(me['base_r'], 2)} R pr. handel. 1 R er det beløb, jeg sætter på spil.")
+    r["learned"].append(f"Mine køb har i snit givet {num(long['base_r'], 2)} R, og mine short har givet {num(short['base_r'], 2)} R. 1 R er afstanden ned til stoppet.")
     if good:
         r["learned"].append("Virker klart bedre end resten: " + join(map(show, good)) + ".")
     if bad or off:
@@ -93,15 +95,19 @@ def write(k, L, prev, trades, history, state, since):
         r["plan"].append("Jeg lægger halv vægt på " + join(s["signal"] for s in bad) + ".")
     if good:
         r["plan"].append("Jeg vælger først aktier med " + join(s["signal"] for s in good) + ".")
+    if not short["ok"]:
+        r["plan"].append("Jeg shorter ikke lige nu. Det har tabt penge i snit de sidste to år. Jeg begynder, når det vender.")
+    if not long["ok"]:
+        r["plan"].append("Jeg køber ikke op lige nu. Mine køb har tabt penge i snit de sidste to år.")
     if me["quarantine"]:
         r["plan"].append("Jeg køber ikke " + join(f"{s} ({q['left']} handelsdage endnu)" for s, q in me["quarantine"].items()) + ", fordi jeg har tabt på dem to gange i træk.")
     if me["brake"]:
-        r["plan"].append(f"Økonomien er {me['level']}, og det plejer ikke at passe mig. Jeg investerer højst {100 * me['cap']:.0f} % og sætter {num(100 * me['risk'], 2)} % på spil pr. handel.")
-    if not r["plan"]:
-        r["plan"].append("Jeg ændrer ikke noget nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen.")
+        r["plan"].append(f"Økonomien er {me['level']}, og det plejer ikke at passe mine køb. " + ("Jeg har højst 60 % af formuen i køb." if me["level"] == "modvind" else "Jeg gør hvert køb 15 % mindre."))
+    if not good and not bad and not off:
+        r["plan"].append("Jeg ændrer ikke vægten af mine signaler nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen.")
 
     if prev:
-        old = {s["signal"]: s["weight"] for s in prev["signals"]}
+        old = {s["signal"]: s["weight"] for s in prev.get("signals", [])}
         ch = [f"{s['signal']} fra {num(old[s['signal']])} til {num(s['weight'])}" for s in sig if s["signal"] in old and old[s["signal"]] != s["weight"]]
         r["changed"] = "Ændret vægt siden sidst: " + join(ch) + "." if ch else "Ingen ændringer i vægtene siden sidst."
     if len(own) >= 30 and hist and hist[-1]["bots"][k]["equity"] / state["bots"][k]["start_equity"] < hist[-1]["spy"] / state["start"]["spy"] - 0.05:

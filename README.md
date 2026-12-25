@@ -18,6 +18,7 @@ Dashboard: https://8tp69gjdcy-cloud.github.io/bot-arena/
 | `bots/indicators.py` | Indikatorer og mønstre: snit, RSI, MACD, ADX, ATR, Bollinger, lysestager, støtte, dobbeltbund, divergens |
 | `bots/strategies.py` | De to bots: hvornår de køber og sælger |
 | `bots/engine.py` | Fælles regler for risiko og størrelse. Samme kode live og i test |
+| `bots/scan.py` | Finder de 300 mest handlede aktier |
 | `bots/learn.py` | Læring af egne og historiske handler |
 | `bots/macro.py` | Medvind eller modvind i økonomien |
 | `bots/report.py` | Ugerapport fra hver bot |
@@ -28,7 +29,7 @@ Dashboard: https://8tp69gjdcy-cloud.github.io/bot-arena/
 
 ## Hvornår kører det
 
-- **Kør bots:** hverdage kl. 15:47 UTC (16:47 dansk vintertid). Handler kun, når børsen er åben, og højst én gang om dagen.
+- **Kør bots:** hver time på hverdage, mens børsen er åben (kl. xx:47). GitHub kan være forsinket.
 - **Backtest, læring og rapporter:** lørdag morgen, eller manuelt under *Actions*. Handler ikke.
 
 Koden kan kun tale med `paper-api.alpaca.markets` og stopper, hvis kontoen ikke er en papirkonto.

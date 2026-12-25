@@ -2,7 +2,7 @@ name: Kør bots
 
 on:
   schedule:
-    - cron: "47 15 * * 1-5"   # hverdage kl. 15:47 UTC (16:47 dansk vintertid), mens USA-markedet er åbent
+    - cron: "47 14-20 * * 1-5"   # hver time, mens USA-markedet er åbent. Er børsen lukket, sker der intet
   workflow_dispatch:
 
 permissions:

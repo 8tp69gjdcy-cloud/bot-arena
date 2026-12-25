@@ -31,7 +31,8 @@ jobs:
           ALPACA_B_SECRET: ${{ secrets.ALPACA_B_SECRET }}
         run: |
           python bots/backtest.py
-          echo færdig
+          python bots/run.py --plan
+          python bots/report.py
       - name: Gem resultat
         run: |
           git config user.name "bot-arena"
