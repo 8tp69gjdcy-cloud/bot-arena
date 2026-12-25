@@ -10,10 +10,13 @@ RULES = {
 }
 
 
-def decide(bot, ind, idx, positions, equity, peak, rules=RULES):
+def decide(bot, ind, idx, positions, equity, peak, rules=RULES, ctx=None, entries=None):
     """Dagens beslutninger ud fra lukkekurserne.
     ind: {symbol: indikatorer}, idx: {symbol: dagens indeks}, positions: {symbol: pos}
+    ctx: det lærte og makro: {"brain", "blocked", "risk", "cap"}. entries: færdigberegnede signaler (kun test).
     Returnerer (sælg {symbol: grund}, køb [{symbol, qty, ...}], kandidater)."""
+    ctx = ctx or {}
+    brain, blocked = ctx.get("brain"), ctx.get("blocked", {})
     sells = {}
     for s, pos in positions.items():
         if s not in idx:
@@ -28,18 +31,31 @@ def decide(bot, ind, idx, positions, equity, peak, rules=RULES):
     for s, i in idx.items():
         if s in positions:
             continue
-        e = bot.entry(ind[s], i)
-        if e:
-            cands.append({"symbol": s, "price": float(ind[s]["c"][i]), **e})
-    cands.sort(key=lambda e: e["rank"], reverse=True)
+        e = entries[s].get(i) if entries is not None else bot.entry(ind[s], i)
+        if not e:
+            continue
+        e = {"symbol": s, "price": float(ind[s]["c"][i]), **e}
+        if s in blocked:
+            e["no"] = f"i karantæne {blocked[s][0]} handelsdage endnu efter tab"
+        elif brain:
+            rank = bot.judge(e, brain)
+            exp = e["expect"] = round(brain.expect(e["signals"]), 3)
+            if rank is None:
+                e["no"] = "for få signaler, der virker for tiden"
+            elif exp < 0:
+                e["no"] = "opskriften har tabt penge i dette marked"
+            else:
+                e["rank"] = rank
+        cands.append(e)
+    cands.sort(key=lambda e: ("no" not in e, e["rank"]), reverse=True)
 
     keep = {s: p for s, p in positions.items() if s not in sells}
     invested = sum(p["qty"] * (float(ind[s]["c"][idx[s]]) if s in idx else p["entry"]) for s, p in keep.items())
-    room = equity * (1 - rules["cash_buffer"]) - invested
-    risk = rules["risk"] * (0.5 if equity < peak * (1 - rules["brake_drawdown"]) else 1)
+    room = equity * min(1 - rules["cash_buffer"], ctx.get("cap", 1)) - invested
+    risk = rules["risk"] * (0.5 if equity < peak * (1 - rules["brake_drawdown"]) else 1) * ctx.get("risk", 1)
     buys = []
     for e in cands:
-        if len(keep) + len(buys) >= rules["max_positions"]:
+        if "no" in e or len(keep) + len(buys) >= rules["max_positions"]:
             break
         dist = e["price"] - e["stop"]
         if dist <= 0:

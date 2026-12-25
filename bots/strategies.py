@@ -54,8 +54,17 @@ class TrendHunter:
             conf.append("tæt på 52-ugers top")
         if len(conf) < self.need:
             return None
-        return {"score": len(trig) + len(conf), "signals": trig + conf,
+        extra = ["sektoren er stærk"] if "sector" in x and x["sector"][i] else []
+        return {"trig": trig, "conf": conf, "score": len(trig) + len(conf), "signals": trig + conf + extra,
                 "stop": c - self.trail * atr, "rank": float(np.nan_to_num(x["ret126"][i]))}  # stærkest de sidste 6 måneder først
+
+    def judge(self, e, brain):
+        """Dømmer en opskrift med det, botten har lært. None = køb ikke. Ellers en rangering."""
+        w = [brain.weight(k) for k in e["conf"]]
+        if not any(brain.weight(k) for k in e["trig"]) or sum(v > 0 for v in w) < self.need:
+            return None
+        ws = [brain.weight(k) for k in e["signals"]]
+        return e["rank"] * sum(ws) / len(ws)
 
     def update(self, x, i, pos):
         pos["high"] = max(pos.get("high", 0), float(x["c"][i]))
@@ -106,9 +115,16 @@ class ReversalHunter:
         score = len(trig) + len(conf)
         if score < self.need:
             return None
-        return {"score": score, "signals": trig + conf,
+        extra = ["sektoren er stærk"] if "sector" in x and x["sector"][i] else []
+        return {"trig": trig, "conf": conf, "score": score, "signals": trig + conf + extra,
                 "stop": min(x["l"][i - 3:i + 1].min() - 0.5 * atr, c - 1.5 * atr),
                 "rank": score + float(np.nan_to_num(-x["rsi"][i])) / 100}  # flest signaler først
+
+    def judge(self, e, brain):
+        ws = [brain.weight(k) for k in e["trig"] + e["conf"]]
+        if not any(brain.weight(k) for k in e["trig"]) or sum(v > 0 for v in ws) < self.need:
+            return None
+        return sum(brain.weight(k) for k in e["signals"])
 
     def update(self, x, i, pos):
         pos["high"] = max(pos.get("high", 0), float(x["c"][i]))

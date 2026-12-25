@@ -2,6 +2,8 @@ name: Backtest
 
 on:
   workflow_dispatch:
+  push:
+    branches: [laering]
   schedule:
     - cron: "13 6 * * 6"   # hver lørdag morgen
 
@@ -29,7 +31,7 @@ jobs:
           ALPACA_B_SECRET: ${{ secrets.ALPACA_B_SECRET }}
         run: |
           python bots/backtest.py
-          python bots/run.py --plan
+          python bots/run.py --plan || true
       - name: Gem resultat
         run: |
           git config user.name "bot-arena"
