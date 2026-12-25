@@ -61,7 +61,6 @@ def simulate(bot, ind, dates, start=0, rules=RULES, mac=None, shadow=None, entri
                 ctx.update(macro.LEVELS["medvind"])
         if own_lessons and (mac or shadow is not None):
             ctx["blocked"] = learn.quarantine(trades, seen)
-            ctx["risk"] = ctx.get("risk", 1) * learn.humility(trades)
         sells, buys, _ = decide(bot, ind, idx, positions, equity, peak, rules, ctx, entries)
     return curve, trades, float(np.mean(exposure))
 

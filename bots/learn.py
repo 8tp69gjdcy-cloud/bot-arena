@@ -1,9 +1,9 @@
 """Læring. Botten lærer af tre ting, og kun af det, der allerede er sket:
 
 1. Alle opskrifter fra de sidste to år (skyggehandler): hvad skete der, når signalerne kom?
-   Resultatet regnes for sig i medvind, blandet og modvind.
+   Et signal dømmes kun, når beviset er stærkt. Ellers jager botten tilfældigheder.
 2. Egne handler, som tæller tredobbelt.
-3. Egne tab: aktier, den tabte på, får karantæne, og efter en dårlig stime sættes risikoen ned.
+3. Egne tab: en aktie, den har tabt på to gange i træk, får karantæne.
 
 Resultatet måles i R: 1 R er det beløb, der blev sat på spil. +2 R betyder, at gevinsten var det dobbelte.
 """
@@ -14,9 +14,7 @@ SHRINK = 25         # så mange neutrale handler lægges oveni, så få heldige 
 MIN_N = 40          # mindst så mange tilfælde, før et signal kan dømmes
 PROOF = 2.0         # beviskrav (t-værdi): under det regnes forskellen for tilfældig
 OWN = 3             # egne handler tæller tredobbelt
-QUARANTINE = 10     # handelsdage efter ét tab i en aktie
-QUARANTINE_2 = 60   # efter to tab i træk
-STREAK = 12         # egne handler, der kigges på ved risiko
+QUARANTINE = 40     # handelsdages karantæne til en aktie efter to tab i træk
 
 
 def key(sig):
@@ -100,15 +98,10 @@ def quarantine(own, days):
         streak[t["symbol"]] = streak.get(t["symbol"], 0) + 1 if t["ret"] < 0 else 0
         out.pop(t["symbol"], None)
         k = streak[t["symbol"]]
-        if k:
+        if k >= 2:
             # dagen kan mangle, hvis handlen er fra i dag
-            left = (QUARANTINE_2 if k >= 2 else QUARANTINE) - (len(days) - 1 - at.get(t["out"], len(days) - 1))
+            left = QUARANTINE - (len(days) - 1 - at.get(t["out"], len(days) - 1))
             if left > 0:
                 out[t["symbol"]] = (left, k)
     return out
 
-
-def humility(own):
-    """Halv til fuld risiko ud fra de seneste egne handler."""
-    r = [t["r"] for t in own[-STREAK:] if t.get("r") is not None]
-    return 0.6 if len(r) >= 6 and sum(r) / len(r) < -0.1 else 1.0
