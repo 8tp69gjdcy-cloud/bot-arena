@@ -106,10 +106,10 @@ class Side:
         # Har botten selv klaret sig dårligere i det vejr, vi har nu? Ellers behøver den ikke bremse.
         now = lev.get(level, [])
         self.level_n, self.level_r = len(now), (sum(now) + SHRINK * self.base) / (len(now) + SHRINK)
-        self.brake = level != "medvind" and not (len(now) >= MIN_N and self.level_r >= self.base)
+        self.brake = bool(level != "medvind" and not (len(now) >= MIN_N and self.level_r >= self.base))
         # Køb holder pause, hvis de har tabt i snit de sidste to år. Short skal omvendt først have tjent penge:
         # aktier stiger over tid, så et væddemål på fald starter i modvind.
-        self.ok = self.n >= MIN_N and self.base > 0 if short else not (self.n >= MIN_N and self.base < 0)
+        self.ok = bool(self.n >= MIN_N and self.base > 0 if short else not (self.n >= MIN_N and self.base < 0))
 
 
 class Brain:

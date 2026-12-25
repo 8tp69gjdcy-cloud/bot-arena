@@ -34,7 +34,7 @@ def load(name, default):
 
 def save(name, obj):
     DATA.mkdir(parents=True, exist_ok=True)
-    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1))
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=float))
 
 
 def universe(api, day):
