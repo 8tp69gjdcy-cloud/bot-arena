@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25T18:52Z",
+ "time": "2026-12-26T06:59Z",
  "macro": {
   "level": "medvind",
   "score": "7 af 7",
@@ -48,83 +48,83 @@
    "brake": false,
    "cap": 9,
    "level_n": 738,
-   "level_r": 0.717,
+   "level_r": 0.704,
    "quarantine": {},
    "long": {
     "n": 777,
-    "base_r": 0.696,
+    "base_r": 0.683,
     "ok": true,
     "signals": [
      {
       "signal": "MACD krydser op",
-      "n": 195,
-      "win": 0.436,
-      "r": 0.88,
-      "t": 0.648,
+      "n": 196,
+      "win": 0.439,
+      "r": 0.909,
+      "t": 0.791,
       "weight": 1.0
      },
      {
       "signal": "udbrud fra smalle Bollinger-bånd",
       "n": 177,
       "win": 0.463,
-      "r": 0.868,
-      "t": 0.762,
+      "r": 0.867,
+      "t": 0.811,
       "weight": 1.0
      },
      {
       "signal": "ADX over 20",
       "n": 567,
       "win": 0.443,
-      "r": 0.801,
-      "t": 0.716,
+      "r": 0.784,
+      "t": 0.698,
       "weight": 1.0
      },
      {
       "signal": "høj volumen",
-      "n": 549,
-      "win": 0.432,
-      "r": 0.776,
-      "t": 0.529,
+      "n": 548,
+      "win": 0.431,
+      "r": 0.746,
+      "t": 0.426,
       "weight": 1.0
      },
      {
       "signal": "brud over 55-dages top",
       "n": 589,
       "win": 0.45,
-      "r": 0.746,
-      "t": 0.37,
+      "r": 0.73,
+      "t": 0.348,
       "weight": 1.0
      },
      {
       "signal": "tæt på 52-ugers top",
       "n": 627,
       "win": 0.458,
-      "r": 0.693,
-      "t": -0.02,
+      "r": 0.678,
+      "t": -0.043,
       "weight": 1.0
      },
      {
       "signal": "MACD positiv",
       "n": 758,
       "win": 0.441,
-      "r": 0.658,
-      "t": -0.335,
+      "r": 0.645,
+      "t": -0.343,
       "weight": 1.0
      },
      {
       "signal": "RSI 50-75",
-      "n": 670,
-      "win": 0.439,
-      "r": 0.562,
-      "t": -1.466,
+      "n": 671,
+      "win": 0.44,
+      "r": 0.561,
+      "t": -1.368,
       "weight": 1.0
      },
      {
       "signal": "sektoren er stærk",
       "n": 93,
       "win": 0.495,
-      "r": 0.531,
-      "t": -1.076,
+      "r": 0.528,
+      "t": -1.011,
       "weight": 1.0
      }
     ]
