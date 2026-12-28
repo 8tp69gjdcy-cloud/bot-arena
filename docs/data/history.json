@@ -312,5 +312,103 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-28T15:30Z",
+  "season": 2,
+  "spy": 737.53,
+  "bots": {
+   "A": {
+    "equity": 102482.53,
+    "positions": [
+     "ICE",
+     "MSI",
+     "SBUX"
+    ],
+    "trades": [
+     {
+      "side": "SÆLG",
+      "symbol": "COST",
+      "qty": 18.0,
+      "why": "ryddes ud: købt af den gamle strategi"
+     },
+     {
+      "side": "SÆLG",
+      "symbol": "DIS",
+      "qty": 142.0,
+      "why": "ryddes ud: købt af den gamle strategi"
+     },
+     {
+      "side": "SÆLG",
+      "symbol": "MA",
+      "qty": 28.0,
+      "why": "ryddes ud: købt af den gamle strategi"
+     },
+     {
+      "side": "SÆLG",
+      "symbol": "PG",
+      "qty": 110.0,
+      "why": "ryddes ud: købt af den gamle strategi"
+     },
+     {
+      "side": "SÆLG",
+      "symbol": "V",
+      "qty": 43.0,
+      "why": "ryddes ud: købt af den gamle strategi"
+     },
+     {
+      "side": "KØB",
+      "symbol": "ICE",
+      "qty": 112,
+      "why": "MACD krydser op, ADX 21: stærk trend, MACD positiv, RSI 63: styrke uden overophedning, tæt på 52-ugers top"
+     },
+     {
+      "side": "KØB",
+      "symbol": "MSI",
+      "qty": 35,
+      "why": "MACD krydser op, ADX 35: stærk trend, MACD positiv, RSI 70: styrke uden overophedning, tæt på 52-ugers top"
+     },
+     {
+      "side": "KØB",
+      "symbol": "SBUX",
+      "qty": 189,
+      "why": "MACD krydser op, MACD positiv, RSI 58: styrke uden overophedning, tæt på 52-ugers top"
+     }
+    ]
+   },
+   "B": {
+    "equity": 102710.72,
+    "positions": [
+     "COP",
+     "CVX"
+    ],
+    "trades": [
+     {
+      "side": "SÆLG",
+      "symbol": "AMD",
+      "qty": 101.0,
+      "why": "ryddes ud: købt af den gamle strategi"
+     },
+     {
+      "side": "SÆLG",
+      "symbol": "AVGO",
+      "qty": 124.0,
+      "why": "ryddes ud: købt af den gamle strategi"
+     },
+     {
+      "side": "KØB",
+      "symbol": "COP",
+      "qty": 149,
+      "why": "bullish RSI-divergens, støtte testet 3 gange"
+     },
+     {
+      "side": "KØB",
+      "symbol": "CVX",
+      "qty": 97,
+      "why": "bullish RSI-divergens, støtte testet 4 gange"
+     }
+    ]
+   }
+  }
  }
 ]

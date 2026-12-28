@@ -1,0 +1,104 @@
+{
+ "season": 2,
+ "start": {
+  "date": "2026-12-28",
+  "spy": 737.53
+ },
+ "bots": {
+  "A": {
+   "start_equity": 102482.53,
+   "peak": 102482.53,
+   "positions": {
+    "ICE": {
+     "qty": 112,
+     "entry": 182.2,
+     "stop": 167.21902117003668,
+     "stop0": 167.21902117003668,
+     "atr": 2.996195765992664,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "MACD krydser op",
+      "ADX 21: stærk trend",
+      "MACD positiv",
+      "RSI 63: styrke uden overophedning",
+      "tæt på 52-ugers top"
+     ],
+     "level": "medvind"
+    },
+    "MSI": {
+     "qty": 35,
+     "entry": 571.47,
+     "stop": 520.019993740903,
+     "stop0": 520.019993740903,
+     "atr": 10.290001251819394,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "MACD krydser op",
+      "ADX 35: stærk trend",
+      "MACD positiv",
+      "RSI 70: styrke uden overophedning",
+      "tæt på 52-ugers top"
+     ],
+     "level": "medvind"
+    },
+    "SBUX": {
+     "qty": 189,
+     "entry": 108.35,
+     "stop": 96.55724260851721,
+     "stop0": 96.55724260851721,
+     "atr": 2.358551478296557,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "MACD krydser op",
+      "MACD positiv",
+      "RSI 58: styrke uden overophedning",
+      "tæt på 52-ugers top"
+     ],
+     "level": "medvind"
+    }
+   }
+  },
+  "B": {
+   "start_equity": 102710.72,
+   "peak": 102710.72,
+   "positions": {
+    "COP": {
+     "qty": 149,
+     "entry": 137.43,
+     "stop": 132.40595050610594,
+     "stop0": 132.40595050610594,
+     "atr": 3.188098987788138,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "bullish RSI-divergens",
+      "støtte testet 3 gange"
+     ],
+     "level": "medvind"
+    },
+    "CVX": {
+     "qty": 97,
+     "entry": 211.52,
+     "stop": 204.01150479403603,
+     "stop0": 204.01150479403603,
+     "atr": 4.03699041192795,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "bullish RSI-divergens",
+      "støtte testet 4 gange"
+     ],
+     "level": "medvind"
+    }
+   }
+  }
+ }
+}
