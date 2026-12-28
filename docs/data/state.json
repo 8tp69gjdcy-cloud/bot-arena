@@ -11,8 +11,8 @@
    "positions": {
     "ICE": {
      "qty": 112,
-     "entry": 182.2,
-     "stop": 167.21902117003668,
+     "entry": 182.773571,
+     "stop": 167.24116402717954,
      "stop0": 167.21902117003668,
      "atr": 2.996195765992664,
      "date": "2026-12-28",
@@ -25,11 +25,12 @@
       "RSI 63: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 182.365
     },
     "MSI": {
      "qty": 35,
-     "entry": 571.47,
+     "entry": 571.4,
      "stop": 520.019993740903,
      "stop0": 520.019993740903,
      "atr": 10.290001251819394,
@@ -43,11 +44,12 @@
       "RSI 70: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 570.825
     },
     "SBUX": {
      "qty": 189,
-     "entry": 108.35,
+     "entry": 108.241852,
      "stop": 96.55724260851721,
      "stop0": 96.55724260851721,
      "atr": 2.358551478296557,
@@ -60,17 +62,36 @@
       "RSI 58: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
+     "level": "medvind",
+     "high": 108.11
+    },
+    "V": {
+     "qty": 45,
+     "entry": 448.08,
+     "stop": 411.46561202635564,
+     "stop0": 411.46561202635564,
+     "atr": 7.3228775947288645,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "brud over 55-dages top",
+      "ADX 21: stærk trend",
+      "MACD positiv",
+      "RSI 67: styrke uden overophedning",
+      "tæt på 52-ugers top"
+     ],
      "level": "medvind"
     }
    }
   },
   "B": {
    "start_equity": 102710.72,
-   "peak": 102710.72,
+   "peak": 102803.04,
    "positions": {
     "COP": {
      "qty": 149,
-     "entry": 137.43,
+     "entry": 137.13,
      "stop": 132.40595050610594,
      "stop0": 132.40595050610594,
      "atr": 3.188098987788138,
@@ -81,11 +102,12 @@
       "bullish RSI-divergens",
       "støtte testet 3 gange"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 137.67
     },
     "CVX": {
      "qty": 97,
-     "entry": 211.52,
+     "entry": 211.38,
      "stop": 204.01150479403603,
      "stop0": 204.01150479403603,
      "atr": 4.03699041192795,
@@ -95,6 +117,68 @@
      "signals": [
       "bullish RSI-divergens",
       "støtte testet 4 gange"
+     ],
+     "level": "medvind",
+     "high": 212.11
+    },
+    "EOG": {
+     "qty": 138,
+     "entry": 148.825,
+     "stop": 143.1518315211821,
+     "stop0": 143.1518315211821,
+     "atr": 3.4363369576358522,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "hammer",
+      "bullish RSI-divergens",
+      "støtte testet 4 gange"
+     ],
+     "level": "medvind"
+    },
+    "COST": {
+     "qty": 19,
+     "entry": 1056.075,
+     "stop": 1030.540183217206,
+     "stop0": 1030.540183217206,
+     "atr": 16.85383356558817,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "morgenstjerne",
+      "støtte testet 2 gange"
+     ],
+     "level": "medvind"
+    },
+    "LLY": {
+     "qty": 15,
+     "entry": 1351.115,
+     "stop": 1296.880885858482,
+     "stop0": 1296.880885858482,
+     "atr": 30.938228283035844,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "hammer",
+      "støtte testet 3 gange"
+     ],
+     "level": "medvind"
+    },
+    "XOM": {
+     "qty": 127,
+     "entry": 161.4,
+     "stop": 155.68871007121348,
+     "stop0": 155.68871007121348,
+     "atr": 3.192579857573065,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "hammer",
+      "støtte testet 5 gange"
      ],
      "level": "medvind"
     }

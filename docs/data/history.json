@@ -314,16 +314,17 @@
   }
  },
  {
-  "time": "2026-12-28T15:30Z",
+  "time": "2026-12-28T16:32Z",
   "season": 2,
-  "spy": 737.53,
+  "spy": 736.3,
   "bots": {
    "A": {
-    "equity": 102482.53,
+    "equity": 102346.04,
     "positions": [
      "ICE",
      "MSI",
-     "SBUX"
+     "SBUX",
+     "V"
     ],
     "trades": [
      {
@@ -373,14 +374,24 @@
       "symbol": "SBUX",
       "qty": 189,
       "why": "MACD krydser op, MACD positiv, RSI 58: styrke uden overophedning, tæt på 52-ugers top"
+     },
+     {
+      "side": "KØB",
+      "symbol": "V",
+      "qty": 45,
+      "why": "brud over 55-dages top, ADX 21: stærk trend, MACD positiv, RSI 67: styrke uden overophedning, tæt på 52-ugers top"
      }
     ]
    },
    "B": {
-    "equity": 102710.72,
+    "equity": 102803.04,
     "positions": [
      "COP",
-     "CVX"
+     "COST",
+     "CVX",
+     "EOG",
+     "LLY",
+     "XOM"
     ],
     "trades": [
      {
@@ -406,6 +417,30 @@
       "symbol": "CVX",
       "qty": 97,
       "why": "bullish RSI-divergens, støtte testet 4 gange"
+     },
+     {
+      "side": "KØB",
+      "symbol": "EOG",
+      "qty": 138,
+      "why": "hammer, bullish RSI-divergens, støtte testet 4 gange"
+     },
+     {
+      "side": "KØB",
+      "symbol": "COST",
+      "qty": 19,
+      "why": "morgenstjerne, støtte testet 2 gange"
+     },
+     {
+      "side": "KØB",
+      "symbol": "LLY",
+      "qty": 15,
+      "why": "hammer, støtte testet 3 gange"
+     },
+     {
+      "side": "KØB",
+      "symbol": "XOM",
+      "qty": 127,
+      "why": "hammer, støtte testet 5 gange"
      }
     ]
    }
