@@ -314,12 +314,12 @@
   }
  },
  {
-  "time": "2026-12-28T18:25Z",
+  "time": "2026-12-28T19:31Z",
   "season": 2,
-  "spy": 737.08,
+  "spy": 738.08,
   "bots": {
    "A": {
-    "equity": 102254.89,
+    "equity": 102347.8,
     "positions": [
      "ICE",
      "MSI",
@@ -384,13 +384,14 @@
     ]
    },
    "B": {
-    "equity": 102756.36,
+    "equity": 102815.72,
     "positions": [
      "COP",
      "COST",
      "CVX",
      "EOG",
      "LLY",
+     "TXN",
      "XOM"
     ],
     "trades": [
@@ -441,6 +442,12 @@
       "symbol": "XOM",
       "qty": 127,
       "why": "hammer, støtte testet 5 gange"
+     },
+     {
+      "side": "KØB",
+      "symbol": "TXN",
+      "qty": 69,
+      "why": "hammer, støtte testet 3 gange"
      }
     ]
    }

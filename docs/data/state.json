@@ -88,7 +88,7 @@
   },
   "B": {
    "start_equity": 102710.72,
-   "peak": 102803.04,
+   "peak": 102815.72,
    "positions": {
     "COP": {
      "qty": 149,
@@ -153,7 +153,7 @@
       "støtte testet 2 gange"
      ],
      "level": "medvind",
-     "high": 1054.96
+     "high": 1055.305
     },
     "LLY": {
      "qty": 15,
@@ -186,6 +186,21 @@
      ],
      "level": "medvind",
      "high": 161.1
+    },
+    "TXN": {
+     "qty": 69,
+     "entry": 294.08,
+     "stop": 275.65507063732485,
+     "stop0": 275.65507063732485,
+     "atr": 12.28328624178341,
+     "date": "2026-12-28",
+     "days": 0,
+     "seen": "2026-12-28",
+     "signals": [
+      "hammer",
+      "støtte testet 3 gange"
+     ],
+     "level": "medvind"
     }
    }
   }
