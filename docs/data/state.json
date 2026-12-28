@@ -120,7 +120,7 @@
       "støtte testet 4 gange"
      ],
      "level": "medvind",
-     "high": 212.21
+     "high": 212.505
     },
     "EOG": {
      "qty": 138,
@@ -169,7 +169,7 @@
       "støtte testet 3 gange"
      ],
      "level": "medvind",
-     "high": 1349.46
+     "high": 1351.29
     },
     "XOM": {
      "qty": 127,
@@ -185,7 +185,7 @@
       "støtte testet 5 gange"
      ],
      "level": "medvind",
-     "high": 161.04
+     "high": 161.1
     }
    }
   }
