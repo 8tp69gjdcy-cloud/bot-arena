@@ -67,7 +67,7 @@
     },
     "V": {
      "qty": 45,
-     "entry": 448.08,
+     "entry": 448.22,
      "stop": 411.46561202635564,
      "stop0": 411.46561202635564,
      "atr": 7.3228775947288645,
@@ -81,7 +81,8 @@
       "RSI 67: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 447.98
     }
    }
   },
@@ -119,11 +120,11 @@
       "støtte testet 4 gange"
      ],
      "level": "medvind",
-     "high": 212.11
+     "high": 212.21
     },
     "EOG": {
      "qty": 138,
-     "entry": 148.825,
+     "entry": 148.57,
      "stop": 143.1518315211821,
      "stop0": 143.1518315211821,
      "atr": 3.4363369576358522,
@@ -135,11 +136,12 @@
       "bullish RSI-divergens",
       "støtte testet 4 gange"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 148.55
     },
     "COST": {
      "qty": 19,
-     "entry": 1056.075,
+     "entry": 1056.287895,
      "stop": 1030.540183217206,
      "stop0": 1030.540183217206,
      "atr": 16.85383356558817,
@@ -150,11 +152,12 @@
       "morgenstjerne",
       "støtte testet 2 gange"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 1054.96
     },
     "LLY": {
      "qty": 15,
-     "entry": 1351.115,
+     "entry": 1349.64,
      "stop": 1296.880885858482,
      "stop0": 1296.880885858482,
      "atr": 30.938228283035844,
@@ -165,11 +168,12 @@
       "hammer",
       "støtte testet 3 gange"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 1349.46
     },
     "XOM": {
      "qty": 127,
-     "entry": 161.4,
+     "entry": 161.119843,
      "stop": 155.68871007121348,
      "stop0": 155.68871007121348,
      "atr": 3.192579857573065,
@@ -180,7 +184,8 @@
       "hammer",
       "støtte testet 5 gange"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 161.04
     }
    }
   }
