@@ -31,7 +31,7 @@
     "MSI": {
      "qty": 35,
      "entry": 571.4,
-     "stop": 523.41392275941,
+     "stop": 524.0857084736956,
      "stop0": 520.019993740903,
      "atr": 10.290001251819394,
      "date": "2026-12-28",
@@ -45,7 +45,7 @@
       "tæt på 52-ugers top"
      ],
      "level": "medvind",
-     "high": 572.69
+     "high": 573.55
     },
     "SBUX": {
      "qty": 189,
@@ -63,7 +63,7 @@
       "tæt på 52-ugers top"
      ],
      "level": "medvind",
-     "high": 108.145
+     "high": 108.23
     },
     "V": {
      "qty": 45,
@@ -155,7 +155,7 @@
       "støtte testet 4 gange"
      ],
      "level": "medvind",
-     "high": 150.465
+     "high": 150.78
     },
     "COST": {
      "qty": 19,
@@ -171,7 +171,7 @@
       "støtte testet 2 gange"
      ],
      "level": "medvind",
-     "high": 1056.35
+     "high": 1057.225
     },
     "LLY": {
      "qty": 15,
@@ -187,7 +187,7 @@
       "støtte testet 3 gange"
      ],
      "level": "medvind",
-     "high": 1351.29
+     "high": 1352.6
     },
     "XOM": {
      "qty": 127,
@@ -223,7 +223,7 @@
     },
     "MA": {
      "qty": 30,
-     "entry": 684.0427,
+     "entry": 683.78,
      "stop": 665.1660395906149,
      "stop0": 665.1660395906149,
      "atr": 11.054920818770247,
@@ -234,7 +234,8 @@
       "hammer",
       "dobbeltbund med brud over halsen"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 684.57
     }
    }
   }
