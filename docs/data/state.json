@@ -50,7 +50,7 @@
     "SBUX": {
      "qty": 189,
      "entry": 108.241852,
-     "stop": 96.90499058545987,
+     "stop": 96.93999058545987,
      "stop0": 96.55724260851721,
      "atr": 2.358551478296557,
      "date": "2026-12-28",
@@ -63,7 +63,7 @@
       "tæt på 52-ugers top"
      ],
      "level": "medvind",
-     "high": 108.11
+     "high": 108.145
     },
     "V": {
      "qty": 45,
@@ -171,7 +171,7 @@
       "støtte testet 2 gange"
      ],
      "level": "medvind",
-     "high": 1055.8
+     "high": 1056.35
     },
     "LLY": {
      "qty": 15,
@@ -220,6 +220,21 @@
      ],
      "level": "medvind",
      "high": 294.06
+    },
+    "MA": {
+     "qty": 30,
+     "entry": 684.0427,
+     "stop": 665.1660395906149,
+     "stop0": 665.1660395906149,
+     "atr": 11.054920818770247,
+     "date": "2026-12-29",
+     "days": 0,
+     "seen": "2026-12-29",
+     "signals": [
+      "hammer",
+      "dobbeltbund med brud over halsen"
+     ],
+     "level": "medvind"
     }
    }
   }

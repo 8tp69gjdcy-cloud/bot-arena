@@ -454,12 +454,12 @@
   }
  },
  {
-  "time": "2026-12-29T18:24Z",
+  "time": "2026-12-29T19:34Z",
   "season": 2,
-  "spy": 736.15,
+  "spy": 735.39,
   "bots": {
    "A": {
-    "equity": 102351.41,
+    "equity": 102307.97,
     "positions": [
      "CSCO",
      "ICE",
@@ -477,17 +477,25 @@
     ]
    },
    "B": {
-    "equity": 103827.63,
+    "equity": 103677.45,
     "positions": [
      "COP",
      "COST",
      "CVX",
      "EOG",
      "LLY",
+     "MA",
      "TXN",
      "XOM"
     ],
-    "trades": []
+    "trades": [
+     {
+      "side": "KØB",
+      "symbol": "MA",
+      "qty": 30,
+      "why": "hammer, dobbeltbund med brud over halsen"
+     }
+    ]
    }
   }
  }
