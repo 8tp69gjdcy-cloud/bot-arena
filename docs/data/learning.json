@@ -1,5 +1,5 @@
 {
- "time": "2026-12-29T17:28Z",
+ "time": "2026-12-29T18:24Z",
  "macro": {
   "level": "medvind",
   "score": "7 af 7",
@@ -255,19 +255,19 @@
       "weight": 1.0
      },
      {
-      "signal": "RSI(14) under 40",
-      "n": 1340,
-      "win": 0.423,
-      "r": 0.28,
-      "t": 0.364,
-      "weight": 1.0
-     },
-     {
       "signal": "RSI(2) oversolgt",
       "n": 1913,
       "win": 0.418,
       "r": 0.28,
       "t": 0.403,
+      "weight": 1.0
+     },
+     {
+      "signal": "RSI(14) under 40",
+      "n": 1340,
+      "win": 0.423,
+      "r": 0.28,
+      "t": 0.364,
       "weight": 1.0
      },
      {
