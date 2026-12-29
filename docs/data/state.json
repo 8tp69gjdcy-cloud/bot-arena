@@ -12,12 +12,12 @@
     "ICE": {
      "qty": 112,
      "entry": 182.773571,
-     "stop": 167.24116402717954,
+     "stop": 168.0378665966667,
      "stop0": 167.21902117003668,
      "atr": 2.996195765992664,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "MACD krydser op",
       "ADX 21: stærk trend",
@@ -26,17 +26,17 @@
       "tæt på 52-ugers top"
      ],
      "level": "medvind",
-     "high": 182.365
+     "high": 182.385
     },
     "MSI": {
      "qty": 35,
      "entry": 571.4,
-     "stop": 520.019993740903,
+     "stop": 521.9541799022671,
      "stop0": 520.019993740903,
      "atr": 10.290001251819394,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "MACD krydser op",
       "ADX 35: stærk trend",
@@ -45,17 +45,17 @@
       "tæt på 52-ugers top"
      ],
      "level": "medvind",
-     "high": 570.825
+     "high": 570.8399
     },
     "SBUX": {
      "qty": 189,
      "entry": 108.241852,
-     "stop": 96.55724260851721,
+     "stop": 96.90499058545987,
      "stop0": 96.55724260851721,
      "atr": 2.358551478296557,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "MACD krydser op",
       "MACD positiv",
@@ -68,12 +68,12 @@
     "V": {
      "qty": 45,
      "entry": 448.22,
-     "stop": 411.46561202635564,
+     "stop": 413.34270096324866,
      "stop0": 411.46561202635564,
      "atr": 7.3228775947288645,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "brud over 55-dages top",
       "ADX 21: stærk trend",
@@ -83,12 +83,29 @@
      ],
      "level": "medvind",
      "high": 447.98
+    },
+    "CSCO": {
+     "qty": 152,
+     "entry": 134.16,
+     "stop": 113.50212512968102,
+     "stop0": 113.50212512968102,
+     "atr": 4.131574974063796,
+     "date": "2026-12-29",
+     "days": 0,
+     "seen": "2026-12-29",
+     "signals": [
+      "brud over 55-dages top",
+      "ADX 44: stærk trend",
+      "MACD positiv",
+      "tæt på 52-ugers top"
+     ],
+     "level": "medvind"
     }
    }
   },
   "B": {
    "start_equity": 102710.72,
-   "peak": 102815.72,
+   "peak": 103627.43,
    "positions": {
     "COP": {
      "qty": 149,
@@ -97,14 +114,14 @@
      "stop0": 132.40595050610594,
      "atr": 3.188098987788138,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "bullish RSI-divergens",
       "støtte testet 3 gange"
      ],
      "level": "medvind",
-     "high": 137.67
+     "high": 139.755
     },
     "CVX": {
      "qty": 97,
@@ -113,14 +130,14 @@
      "stop0": 204.01150479403603,
      "atr": 4.03699041192795,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "bullish RSI-divergens",
       "støtte testet 4 gange"
      ],
      "level": "medvind",
-     "high": 212.83
+     "high": 215.82
     },
     "EOG": {
      "qty": 138,
@@ -129,15 +146,15 @@
      "stop0": 143.1518315211821,
      "atr": 3.4363369576358522,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "hammer",
       "bullish RSI-divergens",
       "støtte testet 4 gange"
      ],
      "level": "medvind",
-     "high": 148.55
+     "high": 150.465
     },
     "COST": {
      "qty": 19,
@@ -146,8 +163,8 @@
      "stop0": 1030.540183217206,
      "atr": 16.85383356558817,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "morgenstjerne",
       "støtte testet 2 gange"
@@ -162,8 +179,8 @@
      "stop0": 1296.880885858482,
      "atr": 30.938228283035844,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "hammer",
       "støtte testet 3 gange"
@@ -178,14 +195,14 @@
      "stop0": 155.68871007121348,
      "atr": 3.192579857573065,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "hammer",
       "støtte testet 5 gange"
      ],
      "level": "medvind",
-     "high": 161.1
+     "high": 163.32
     },
     "TXN": {
      "qty": 69,
@@ -194,14 +211,14 @@
      "stop0": 275.65507063732485,
      "atr": 12.28328624178341,
      "date": "2026-12-28",
-     "days": 0,
-     "seen": "2026-12-28",
+     "days": 1,
+     "seen": "2026-12-29",
      "signals": [
       "hammer",
       "støtte testet 3 gange"
      ],
      "level": "medvind",
-     "high": 294.04
+     "high": 294.06
     }
    }
   }

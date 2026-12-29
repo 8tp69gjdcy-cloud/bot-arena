@@ -452,5 +452,43 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-29T15:31Z",
+  "season": 2,
+  "spy": 737.42,
+  "bots": {
+   "A": {
+    "equity": 102260.49,
+    "positions": [
+     "CSCO",
+     "ICE",
+     "MSI",
+     "SBUX",
+     "V"
+    ],
+    "trades": [
+     {
+      "side": "KØB",
+      "symbol": "CSCO",
+      "qty": 152,
+      "why": "brud over 55-dages top, ADX 44: stærk trend, MACD positiv, tæt på 52-ugers top"
+     }
+    ]
+   },
+   "B": {
+    "equity": 103627.43,
+    "positions": [
+     "COP",
+     "COST",
+     "CVX",
+     "EOG",
+     "LLY",
+     "TXN",
+     "XOM"
+    ],
+    "trades": []
+   }
+  }
  }
 ]

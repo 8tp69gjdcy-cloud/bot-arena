@@ -1,5 +1,5 @@
 {
- "time": "2026-12-28T20:21Z",
+ "time": "2026-12-29T15:31Z",
  "macro": {
   "level": "medvind",
   "score": "7 af 7",
@@ -7,7 +7,7 @@
    {
     "name": "Markedets trend",
     "ok": true,
-    "text": "S&P 500 er 1,0 % fra 200-dages snit"
+    "text": "S&P 500 er 0,7 % fra 200-dages snit"
    },
    {
     "name": "Bredde",
@@ -22,12 +22,12 @@
    {
     "name": "Frygt (VIX)",
     "ok": true,
-    "text": "VIX er 15,7, grænsen er 22"
+    "text": "VIX er 14,8, grænsen er 22"
    },
    {
     "name": "Renter",
     "ok": true,
-    "text": "10-årig rente er 5,02 %, ændret -0,16 point på 3 måneder"
+    "text": "10-årig rente er 5,04 %, ændret -0,20 point på 3 måneder"
    },
    {
     "name": "Arbejdsløshed",
@@ -43,103 +43,103 @@
  },
  "bots": {
   "A": {
-   "day": "2026-12-24",
+   "day": "2026-12-28",
    "level": "medvind",
    "brake": false,
    "cap": 9,
-   "level_n": 738,
-   "level_r": 0.705,
+   "level_n": 712,
+   "level_r": 0.669,
    "quarantine": {},
    "long": {
-    "n": 777,
-    "base_r": 0.684,
+    "n": 751,
+    "base_r": 0.649,
     "ok": true,
     "signals": [
      {
       "signal": "MACD krydser op",
-      "n": 197,
-      "win": 0.442,
-      "r": 0.965,
-      "t": 0.971,
+      "n": 191,
+      "win": 0.429,
+      "r": 0.942,
+      "t": 0.986,
       "weight": 1.0
      },
      {
       "signal": "udbrud fra smalle Bollinger-bånd",
-      "n": 176,
-      "win": 0.466,
-      "r": 0.872,
-      "t": 0.829,
+      "n": 171,
+      "win": 0.456,
+      "r": 0.848,
+      "t": 0.855,
       "weight": 1.0
      },
      {
       "signal": "ADX over 20",
-      "n": 568,
-      "win": 0.442,
-      "r": 0.783,
-      "t": 0.688,
+      "n": 546,
+      "win": 0.429,
+      "r": 0.753,
+      "t": 0.697,
       "weight": 1.0
      },
      {
       "signal": "høj volumen",
-      "n": 547,
-      "win": 0.431,
-      "r": 0.749,
-      "t": 0.44,
+      "n": 534,
+      "win": 0.423,
+      "r": 0.724,
+      "t": 0.497,
       "weight": 1.0
      },
      {
       "signal": "brud over 55-dages top",
-      "n": 588,
-      "win": 0.449,
-      "r": 0.71,
-      "t": 0.198,
+      "n": 567,
+      "win": 0.437,
+      "r": 0.672,
+      "t": 0.163,
       "weight": 1.0
      },
      {
       "signal": "tæt på 52-ugers top",
-      "n": 627,
-      "win": 0.458,
-      "r": 0.679,
-      "t": -0.042,
+      "n": 602,
+      "win": 0.444,
+      "r": 0.636,
+      "t": -0.105,
       "weight": 1.0
      },
      {
       "signal": "MACD positiv",
-      "n": 758,
-      "win": 0.441,
-      "r": 0.646,
-      "t": -0.343,
+      "n": 733,
+      "win": 0.427,
+      "r": 0.607,
+      "t": -0.37,
       "weight": 1.0
      },
      {
       "signal": "RSI 50-75",
-      "n": 671,
-      "win": 0.44,
-      "r": 0.562,
-      "t": -1.364,
+      "n": 651,
+      "win": 0.429,
+      "r": 0.54,
+      "t": -1.193,
       "weight": 1.0
      },
      {
       "signal": "sektoren er stærk",
-      "n": 93,
-      "win": 0.495,
-      "r": 0.528,
-      "t": -1.015,
+      "n": 90,
+      "win": 0.478,
+      "r": 0.47,
+      "t": -1.201,
       "weight": 1.0
      }
     ]
    },
    "short": {
-    "n": 400,
+    "n": 401,
     "base_r": -0.371,
     "ok": false,
     "signals": [
      {
       "signal": "fald ud af smalle Bollinger-bånd",
-      "n": 73,
-      "win": 0.342,
-      "r": -0.316,
-      "t": 0.807,
+      "n": 74,
+      "win": 0.338,
+      "r": -0.317,
+      "t": 0.811,
       "weight": 1.0
      },
      {
@@ -147,37 +147,37 @@
       "n": 352,
       "win": 0.247,
       "r": -0.358,
-      "t": 0.376,
+      "t": 0.374,
       "weight": 1.0
      },
      {
       "signal": "høj volumen i faldet",
-      "n": 325,
-      "win": 0.234,
-      "r": -0.359,
-      "t": 0.35,
+      "n": 326,
+      "win": 0.233,
+      "r": -0.358,
+      "t": 0.351,
       "weight": 1.0
      },
      {
       "signal": "tæt på 52-ugers bund",
-      "n": 230,
-      "win": 0.235,
+      "n": 231,
+      "win": 0.234,
       "r": -0.369,
-      "t": 0.062,
+      "t": 0.063,
       "weight": 1.0
      },
      {
       "signal": "MACD negativ",
-      "n": 395,
-      "win": 0.228,
-      "r": -0.375,
+      "n": 396,
+      "win": 0.227,
+      "r": -0.374,
       "t": -0.09,
       "weight": 1.0
      },
      {
       "signal": "ADX over 20 i nedtrend",
-      "n": 312,
-      "win": 0.215,
+      "n": 313,
+      "win": 0.214,
       "r": -0.391,
       "t": -0.521,
       "weight": 1.0
@@ -187,126 +187,126 @@
       "n": 137,
       "win": 0.204,
       "r": -0.396,
-      "t": -0.502,
+      "t": -0.504,
       "weight": 1.0
      },
      {
       "signal": "brud under 55-dages bund",
-      "n": 283,
+      "n": 284,
       "win": 0.201,
       "r": -0.409,
-      "t": -0.982,
+      "t": -0.981,
       "weight": 1.0
      }
     ]
    }
   },
   "B": {
-   "day": "2026-12-24",
+   "day": "2026-12-28",
    "level": "medvind",
    "brake": false,
    "cap": 9,
-   "level_n": 2493,
-   "level_r": 0.246,
+   "level_n": 2442,
+   "level_r": 0.249,
    "quarantine": {},
    "long": {
-    "n": 2920,
-    "base_r": 0.256,
+    "n": 2870,
+    "base_r": 0.259,
     "ok": true,
     "signals": [
      {
       "signal": "dobbeltbund med brud over halsen",
-      "n": 348,
-      "win": 0.497,
-      "r": 0.401,
-      "t": 1.326,
-      "weight": 1.0
-     },
-     {
-      "signal": "bullish engulfing",
-      "n": 609,
-      "win": 0.452,
-      "r": 0.3,
-      "t": 0.524,
+      "n": 342,
+      "win": 0.494,
+      "r": 0.402,
+      "t": 1.292,
       "weight": 1.0
      },
      {
       "signal": "bullish RSI-divergens",
-      "n": 147,
-      "win": 0.49,
-      "r": 0.299,
-      "t": 0.301,
+      "n": 145,
+      "win": 0.497,
+      "r": 0.312,
+      "t": 0.367,
+      "weight": 1.0
+     },
+     {
+      "signal": "bullish engulfing",
+      "n": 601,
+      "win": 0.453,
+      "r": 0.305,
+      "t": 0.542,
       "weight": 1.0
      },
      {
       "signal": "tilbage over nederste Bollinger-bånd",
-      "n": 1161,
-      "win": 0.425,
-      "r": 0.291,
-      "t": 0.546,
+      "n": 1141,
+      "win": 0.426,
+      "r": 0.295,
+      "t": 0.568,
       "weight": 1.0
      },
      {
       "signal": "høj volumen",
-      "n": 1327,
+      "n": 1303,
       "win": 0.445,
-      "r": 0.29,
-      "t": 0.59,
+      "r": 0.289,
+      "t": 0.531,
       "weight": 1.0
      },
      {
       "signal": "RSI(14) under 40",
-      "n": 1355,
-      "win": 0.422,
-      "r": 0.282,
-      "t": 0.433,
+      "n": 1340,
+      "win": 0.423,
+      "r": 0.28,
+      "t": 0.364,
       "weight": 1.0
      },
      {
       "signal": "RSI(2) oversolgt",
-      "n": 1951,
-      "win": 0.415,
-      "r": 0.277,
-      "t": 0.4,
+      "n": 1913,
+      "win": 0.418,
+      "r": 0.28,
+      "t": 0.403,
       "weight": 1.0
      },
      {
       "signal": "hammer",
-      "n": 718,
-      "win": 0.387,
-      "r": 0.242,
-      "t": -0.158,
-      "weight": 1.0
-     },
-     {
-      "signal": "sektoren er stærk",
-      "n": 270,
-      "win": 0.422,
-      "r": 0.222,
-      "t": -0.277,
+      "n": 704,
+      "win": 0.389,
+      "r": 0.24,
+      "t": -0.21,
       "weight": 1.0
      },
      {
       "signal": "støtte testet før",
-      "n": 2459,
-      "win": 0.411,
+      "n": 2422,
+      "win": 0.412,
       "r": 0.209,
-      "t": -1.111,
+      "t": -1.17,
+      "weight": 1.0
+     },
+     {
+      "signal": "sektoren er stærk",
+      "n": 267,
+      "win": 0.419,
+      "r": 0.206,
+      "t": -0.426,
       "weight": 1.0
      },
      {
       "signal": "morgenstjerne",
-      "n": 372,
-      "win": 0.392,
-      "r": 0.18,
-      "t": -0.728,
+      "n": 365,
+      "win": 0.397,
+      "r": 0.189,
+      "t": -0.659,
       "weight": 1.0
      }
     ]
    },
    "short": {
-    "n": 1756,
-    "base_r": -0.258,
+    "n": 1760,
+    "base_r": -0.259,
     "ok": false,
     "signals": [
      {
@@ -314,23 +314,23 @@
       "n": 99,
       "win": 0.404,
       "r": -0.18,
-      "t": 0.775,
+      "t": 0.782,
       "weight": 1.0
      },
      {
       "signal": "dobbelttop med brud under halsen",
-      "n": 343,
-      "win": 0.382,
-      "r": -0.228,
-      "t": 0.671,
+      "n": 344,
+      "win": 0.378,
+      "r": -0.23,
+      "t": 0.65,
       "weight": 1.0
      },
      {
       "signal": "RSI(2) overkøbt",
-      "n": 968,
-      "win": 0.353,
-      "r": -0.243,
-      "t": 0.3,
+      "n": 970,
+      "win": 0.352,
+      "r": -0.244,
+      "t": 0.292,
       "weight": 1.0
      },
      {
@@ -338,55 +338,55 @@
       "n": 525,
       "win": 0.349,
       "r": -0.248,
-      "t": 0.151,
+      "t": 0.163,
       "weight": 1.0
      },
      {
       "signal": "aftenstjerne",
-      "n": 210,
-      "win": 0.319,
-      "r": -0.255,
-      "t": 0.039,
+      "n": 211,
+      "win": 0.318,
+      "r": -0.254,
+      "t": 0.058,
       "weight": 1.0
      },
      {
       "signal": "bearish engulfing",
-      "n": 407,
+      "n": 408,
       "win": 0.346,
-      "r": -0.271,
-      "t": -0.181,
+      "r": -0.272,
+      "t": -0.18,
       "weight": 1.0
      },
      {
       "signal": "høj volumen i faldet",
-      "n": 821,
-      "win": 0.347,
+      "n": 824,
+      "win": 0.346,
       "r": -0.273,
-      "t": -0.376,
+      "t": -0.377,
       "weight": 1.0
      },
      {
       "signal": "modstand testet før",
-      "n": 1523,
-      "win": 0.345,
-      "r": -0.279,
+      "n": 1526,
+      "win": 0.343,
+      "r": -0.28,
       "t": -0.583,
       "weight": 1.0
      },
      {
       "signal": "RSI(14) over 60",
-      "n": 672,
-      "win": 0.347,
-      "r": -0.28,
-      "t": -0.397,
+      "n": 673,
+      "win": 0.346,
+      "r": -0.281,
+      "t": -0.4,
       "weight": 1.0
      },
      {
       "signal": "stjerneskud",
-      "n": 395,
-      "win": 0.309,
-      "r": -0.328,
-      "t": -0.949,
+      "n": 397,
+      "win": 0.307,
+      "r": -0.33,
+      "t": -0.962,
       "weight": 1.0
      }
     ]
