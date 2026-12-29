@@ -1,5 +1,5 @@
 {
- "time": "2026-12-29T16:30Z",
+ "time": "2026-12-29T17:28Z",
  "day": "2026-12-29",
  "planned": false,
  "macro": {
@@ -62,7 +62,7 @@
       "RSI 63: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
-     "close": 182.31,
+     "close": 182.16,
      "chart": {
       "d": [
        "2026-08-21",
@@ -522,7 +522,7 @@
        180.26,
        181.88,
        182.04,
-       182.31
+       182.16
       ],
       "sma200": [
        152.95,
@@ -706,7 +706,7 @@
        171.67,
        172.21,
        172.69,
-       173.12
+       173.11
       ]
      }
     },
@@ -725,7 +725,7 @@
       "RSI 70: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
-     "close": 572.66,
+     "close": 572.69,
      "chart": {
       "d": [
        "2026-08-21",
@@ -1001,7 +1001,7 @@
        569.29,
        569.37,
        573.98,
-       572.94
+       573.15
       ],
       "l": [
        469.2,
@@ -1185,7 +1185,7 @@
        564.58,
        568.7,
        569.8,
-       572.66
+       572.69
       ],
       "sma200": [
        414.28,
@@ -1387,7 +1387,7 @@
       "RSI 58: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
-     "close": 108.06,
+     "close": 108.07,
      "chart": {
       "d": [
        "2026-08-21",
@@ -1847,7 +1847,7 @@
        105.4,
        106.66,
        107.89,
-       108.06
+       108.07
       ],
       "sma200": [
        94.86,
@@ -2050,7 +2050,7 @@
       "RSI 67: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
-     "close": 446.5,
+     "close": 446.29,
      "chart": {
       "d": [
        "2026-08-21",
@@ -2510,7 +2510,7 @@
        440.76,
        447.41,
        447.08,
-       446.5
+       446.29
       ],
       "sma200": [
        330.0,
@@ -2694,7 +2694,7 @@
        419.69,
        420.82,
        421.78,
-       422.68
+       422.67
       ]
      }
     },
@@ -2712,7 +2712,7 @@
       "MACD positiv",
       "tæt på 52-ugers top"
      ],
-     "close": 134.85,
+     "close": 134.43,
      "chart": {
       "d": [
        "2026-08-21",
@@ -2988,7 +2988,7 @@
        132.4,
        133.97,
        133.57,
-       135.04
+       135.28
       ],
       "l": [
        110.02,
@@ -3172,7 +3172,7 @@
        131.09,
        133.23,
        132.2,
-       134.85
+       134.43
       ],
       "sma200": [
        92.0,
@@ -3356,7 +3356,7 @@
        107.27,
        107.66,
        108.11,
-       108.66
+       108.65
       ]
      }
     }
@@ -3384,22 +3384,10 @@
       "brud over 55-dages top",
       "ADX 32: stærk trend",
       "MACD positiv",
-      "RSI 74: styrke uden overophedning",
+      "RSI 73: styrke uden overophedning",
       "tæt på 52-ugers top"
      ],
      "no": "pladserne til aktier uden for kernen er brugt"
-    },
-    {
-     "symbol": "EQT",
-     "side": "short",
-     "signals": [
-      "MACD krydser ned",
-      "ADX 23: stærk nedtrend",
-      "MACD negativ",
-      "RSI 39: svaghed uden panik",
-      "tæt på 52-ugers bund"
-     ],
-     "no": "short har tabt penge de sidste to år"
     }
    ]
   },
@@ -3417,7 +3405,7 @@
       "bullish RSI-divergens",
       "støtte testet 3 gange"
      ],
-     "close": 139.15,
+     "close": 139.37,
      "chart": {
       "d": [
        "2026-08-21",
@@ -3877,7 +3865,7 @@
        135.37,
        136.24,
        137.63,
-       139.15
+       139.37
       ],
       "sma200": [
        108.29,
@@ -3969,7 +3957,7 @@
        125.14,
        125.25,
        125.35,
-       125.44
+       125.45
       ],
       "bb_up": [
        134.65,
@@ -4061,7 +4049,7 @@
        144.03,
        144.14,
        144.24,
-       144.34
+       144.37
       ],
       "bb_low": [
        108.45,
@@ -4153,7 +4141,7 @@
        122.97,
        122.98,
        122.96,
-       122.93
+       122.92
       ]
      }
     },
@@ -4169,7 +4157,7 @@
       "bullish RSI-divergens",
       "støtte testet 4 gange"
      ],
-     "close": 214.64,
+     "close": 214.93,
      "chart": {
       "d": [
        "2026-08-21",
@@ -4629,7 +4617,7 @@
        208.5,
        209.73,
        213.21,
-       214.64
+       214.93
       ],
       "sma200": [
        173.96,
@@ -4813,7 +4801,7 @@
        221.64,
        221.52,
        221.62,
-       221.98
+       222.03
       ],
       "bb_low": [
        179.16,
@@ -4905,7 +4893,7 @@
        191.78,
        191.78,
        191.76,
-       191.66
+       191.64
       ]
      }
     },
@@ -4922,7 +4910,7 @@
       "bullish RSI-divergens",
       "støtte testet 4 gange"
      ],
-     "close": 149.62,
+     "close": 150.0,
      "chart": {
       "d": [
        "2026-08-21",
@@ -5382,7 +5370,7 @@
        146.37,
        147.72,
        148.39,
-       149.62
+       150.0
       ],
       "sma200": [
        124.37,
@@ -5474,7 +5462,7 @@
        141.48,
        141.57,
        141.66,
-       141.75
+       141.76
       ],
       "bb_up": [
        153.05,
@@ -5566,7 +5554,7 @@
        157.12,
        157.06,
        157.03,
-       156.77
+       156.82
       ],
       "bb_low": [
        132.71,
@@ -5658,7 +5646,7 @@
        134.52,
        134.51,
        134.51,
-       134.58
+       134.57
       ]
      }
     },
@@ -5674,7 +5662,7 @@
       "morgenstjerne",
       "støtte testet 2 gange"
      ],
-     "close": 1054.64,
+     "close": 1053.42,
      "chart": {
       "d": [
        "2026-08-21",
@@ -6134,7 +6122,7 @@
        1046.57,
        1051.81,
        1053.08,
-       1054.64
+       1053.42
       ],
       "sma200": [
        929.2,
@@ -6318,7 +6306,7 @@
        1122.41,
        1119.8,
        1115.17,
-       1113.12
+       1113.07
       ],
       "bb_low": [
        908.53,
@@ -6410,7 +6398,7 @@
        1003.43,
        1002.54,
        1002.7,
-       1002.25
+       1002.17
       ]
      }
     },
@@ -6426,7 +6414,7 @@
       "hammer",
       "støtte testet 3 gange"
      ],
-     "close": 1346.16,
+     "close": 1345.63,
      "chart": {
       "d": [
        "2026-08-21",
@@ -6886,7 +6874,7 @@
        1329.23,
        1349.81,
        1346.24,
-       1346.16
+       1345.63
       ],
       "sma200": [
        1048.47,
@@ -7162,7 +7150,7 @@
        1296.1,
        1294.03,
        1291.83,
-       1289.95
+       1289.9
       ]
      }
     },
@@ -7178,7 +7166,7 @@
       "hammer",
       "støtte testet 5 gange"
      ],
-     "close": 162.76,
+     "close": 163.03,
      "chart": {
       "d": [
        "2026-08-21",
@@ -7638,7 +7626,7 @@
        159.18,
        160.16,
        161.4,
-       162.76
+       163.03
       ],
       "sma200": [
        139.86,
@@ -7822,7 +7810,7 @@
        168.38,
        168.54,
        168.67,
-       168.83
+       168.87
       ],
       "bb_low": [
        147.12,
@@ -7914,7 +7902,7 @@
        146.95,
        147.0,
        146.99,
-       146.96
+       146.95
       ]
      }
     },
@@ -7930,7 +7918,7 @@
       "hammer",
       "støtte testet 3 gange"
      ],
-     "close": 293.16,
+     "close": 292.96,
      "chart": {
       "d": [
        "2026-08-21",
@@ -8390,7 +8378,7 @@
        293.7,
        293.69,
        295.19,
-       293.16
+       292.96
       ],
       "sma200": [
        231.3,
@@ -8574,7 +8562,7 @@
        305.41,
        306.42,
        307.64,
-       308.41
+       308.38
       ],
       "bb_low": [
        262.62,
@@ -8673,12 +8661,13 @@
    ],
    "buys": [],
    "sells": [],
-   "gross": 1.384,
+   "gross": 1.383,
    "watch": [
     {
      "symbol": "PLD",
      "side": "short",
      "signals": [
+      "aftenstjerne",
       "tilbage under øverste Bollinger-bånd",
       "RSI(2) var overkøbt",
       "RSI(14) oppe i 68",
@@ -8687,33 +8676,12 @@
      "no": "short har tabt penge de sidste to år"
     },
     {
-     "symbol": "PCG",
-     "side": "short",
-     "signals": [
-      "aftenstjerne",
-      "RSI(2) var overkøbt",
-      "RSI(14) oppe i 63",
-      "modstand testet 4 gange"
-     ],
-     "no": "short har tabt penge de sidste to år"
-    },
-    {
      "symbol": "AXON",
      "side": "short",
      "signals": [
-      "stjerneskud",
+      "aftenstjerne",
       "RSI(14) oppe i 65",
       "modstand testet 2 gange"
-     ],
-     "no": "short har tabt penge de sidste to år"
-    },
-    {
-     "symbol": "SCHW",
-     "side": "short",
-     "signals": [
-      "stjerneskud",
-      "RSI(2) var overkøbt",
-      "modstand testet 5 gange"
      ],
      "no": "short har tabt penge de sidste to år"
     },
@@ -8728,12 +8696,30 @@
      "no": "short har tabt penge de sidste to år"
     },
     {
-     "symbol": "NEE",
+     "symbol": "MELI",
+     "side": "short",
+     "signals": [
+      "aftenstjerne",
+      "RSI(2) var overkøbt",
+      "modstand testet 2 gange"
+     ],
+     "no": "short har tabt penge de sidste to år"
+    },
+    {
+     "symbol": "ORCL",
+     "side": "short",
+     "signals": [
+      "bearish engulfing",
+      "modstand testet 2 gange"
+     ],
+     "no": "short har tabt penge de sidste to år"
+    },
+    {
+     "symbol": "QCOM",
      "side": "short",
      "signals": [
       "stjerneskud",
-      "RSI(2) var overkøbt",
-      "modstand testet 2 gange"
+      "modstand testet 4 gange"
      ],
      "no": "short har tabt penge de sidste to år"
     }
