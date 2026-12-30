@@ -498,5 +498,45 @@
     ]
    }
   }
+ },
+ {
+  "time": "2026-12-30T15:31Z",
+  "season": 2,
+  "spy": 736.29,
+  "bots": {
+   "A": {
+    "equity": 103065.15,
+    "positions": [
+     "CSCO",
+     "ICE",
+     "MCD",
+     "MSI",
+     "SBUX",
+     "V"
+    ],
+    "trades": [
+     {
+      "side": "KØB",
+      "symbol": "MCD",
+      "qty": 71,
+      "why": "MACD krydser op, ADX 26: stærk trend, MACD positiv, RSI 66: styrke uden overophedning"
+     }
+    ]
+   },
+   "B": {
+    "equity": 103189.04,
+    "positions": [
+     "COP",
+     "COST",
+     "CVX",
+     "EOG",
+     "LLY",
+     "MA",
+     "TXN",
+     "XOM"
+    ],
+    "trades": []
+   }
+  }
  }
 ]
