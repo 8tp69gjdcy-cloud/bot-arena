@@ -1,7 +1,6 @@
 """Hele markedet: de 300 mest handlede amerikanske aktier. Fonde og ETF'er er sorteret fra.
 
-Listen laves én gang om måneden til de rigtige kørsler. Til testen laves en liste for hvert år ud fra
-december året før, også med aktier, der siden er forsvundet fra børsen. Ellers ville testen kende fremtiden."""
+Der laves en ny liste hvert år ud fra december året før, også med aktier, der siden er forsvundet fra børsen. Ellers ville testen kende fremtiden."""
 import re
 from datetime import datetime, timedelta
 

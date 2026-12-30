@@ -1,4 +1,4 @@
-"""Lille Alpaca-klient der KUN kan tale med papirserveren (falske penge)."""
+"""Lille Alpaca-klient, der kun henter kurser og børskalender. Den kan ikke handle."""
 import os
 import re
 import time
@@ -43,17 +43,11 @@ class Alpaca:
     def clock(self):
         return self._req("GET", PAPER_URL, "/v2/clock")
 
-    def positions(self):
-        return {p["symbol"]: p for p in self._req("GET", PAPER_URL, "/v2/positions")}
-
-    def cancel_all(self):
-        self._req("DELETE", PAPER_URL, "/v2/orders")
-
-    def order(self, symbol, qty, side):
-        return self._req("POST", PAPER_URL, "/v2/orders", json={
-            "symbol": symbol, "qty": str(qty), "side": side,
-            "type": "market", "time_in_force": "day",
-        })
+    def calendar(self, days):
+        """De næste handelsdage fra og med i dag (New York-tid)."""
+        ny = datetime.now(ZoneInfo("America/New_York"))
+        q = self._req("GET", PAPER_URL, "/v2/calendar", params={"start": ny.strftime("%Y-%m-%d"), "end": (ny + timedelta(days=days)).strftime("%Y-%m-%d")})
+        return [x["date"] for x in q]
 
     # --- kursdata ---
     def assets(self, status="active"):
