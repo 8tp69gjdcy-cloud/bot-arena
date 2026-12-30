@@ -1,24 +1,24 @@
 [
  {
   "d": "2026-12-30",
-  "time": "2026-12-30T17:27Z",
+  "time": "2026-12-30T18:20Z",
   "eq": {
-   "dobbelt": 10000.46,
-   "kurve": 10000.62,
-   "sektor": 9991.78,
+   "dobbelt": 9982.41,
+   "kurve": 9996.5,
+   "sektor": 9992.45,
    "maaned": 10000.0,
    "nat": 10000.0,
-   "kedelig": 9991.57,
+   "kedelig": 9992.7,
    "par": 10000.0,
-   "svingning": 10000.42,
-   "risiko": 9998.92,
-   "nyhed": 10008.99,
-   "aarstid": 9995.78,
+   "svingning": 9984.17,
+   "risiko": 9993.15,
+   "nyhed": 10008.69,
+   "aarstid": 9977.11,
    "frygt": 10000.0,
-   "oekonom": 10000.46,
-   "lotteri": 9988.74,
-   "vinter": 10004.56,
-   "SPY": 10000.46
+   "oekonom": 9982.41,
+   "lotteri": 9983.86,
+   "vinter": 9976.16,
+   "SPY": 9982.41
   }
  }
 ]
