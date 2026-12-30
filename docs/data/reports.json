@@ -1,331 +1,96 @@
 [
  {
-  "date": "2026-12-25",
-  "macro": {
-   "level": "medvind",
-   "score": "7 af 7",
-   "checks": [
-    {
-     "name": "Markedets trend",
-     "ok": true,
-     "text": "S&P 500 er 1,0 % fra 200-dages snit"
-    },
-    {
-     "name": "Bredde",
-     "ok": true,
-     "text": "68 % af de 50 aktier er over 200-dages snit"
-    },
-    {
-     "name": "Kredit",
-     "ok": true,
-     "text": "risikable obligationer klarer sig bedre end sikre"
-    },
-    {
-     "name": "Frygt (VIX)",
-     "ok": true,
-     "text": "VIX er 15,7, grænsen er 22"
-    },
-    {
-     "name": "Renter",
-     "ok": true,
-     "text": "10-årig rente er 5,02 %, ændret -0,16 point på 3 måneder"
-    },
-    {
-     "name": "Arbejdsløshed",
-     "ok": true,
-     "text": "4,0 %, 0,0 point over årets laveste niveau"
-    },
-    {
-     "name": "Inflation",
-     "ok": true,
-     "text": "3,7 % om året mod 4,3 % et halvt år før"
-    }
-   ]
-  },
+  "date": "2026-12-30",
   "bots": {
-   "A": {
-    "went": [
-     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 1176 afsluttede eksempler fra de sidste to år."
-    ],
-    "mistakes": [
-     "Ingen handler i sæson 2 endnu, så ingen nye fejl.",
-     "I sæson 1 handlede min gamle strategi 23 gange på 9 dage og købte V tilbage, kort efter den havde solgt."
-    ],
-    "learned": [
-     "Mine køb har i snit givet 0,70 R, og mine short har givet -0,37 R. 1 R er afstanden ned til stoppet.",
-     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er MACD krydser op (0,88 R over 195 gange), og svagest er sektoren er stærk (0,53 R over 93 gange), men det kan være tilfældigt."
-    ],
-    "plan": [
-     "Jeg shorter ikke lige nu. Det har tabt penge i snit de sidste to år. Jeg begynder, når det vender.",
-     "Jeg ændrer ikke vægten af mine signaler nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
-    ],
-    "signals": [
-     {
-      "signal": "MACD krydser op",
-      "weight": 1.0
-     },
-     {
-      "signal": "udbrud fra smalle Bollinger-bånd",
-      "weight": 1.0
-     },
-     {
-      "signal": "ADX over 20",
-      "weight": 1.0
-     },
-     {
-      "signal": "høj volumen",
-      "weight": 1.0
-     },
-     {
-      "signal": "brud over 55-dages top",
-      "weight": 1.0
-     },
-     {
-      "signal": "tæt på 52-ugers top",
-      "weight": 1.0
-     },
-     {
-      "signal": "MACD positiv",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI 50-75",
-      "weight": 1.0
-     },
-     {
-      "signal": "sektoren er stærk",
-      "weight": 1.0
-     }
-    ]
+   "dobbelt": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Min version »12 måneders afkast« har været den bedste af mine tre de sidste to år med +8,1 % om året.",
+    "plan": "Jeg bliver ved med »12 måneders afkast«."
    },
-   "B": {
-    "went": [
-     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 4662 afsluttede eksempler fra de sidste to år."
-    ],
-    "mistakes": [
-     "Ingen handler i sæson 2 endnu, så ingen nye fejl.",
-     "I sæson 1 handlede min gamle strategi 35 gange på 9 dage og købte AVGO, HD, KO og MA tilbage, kort efter den havde solgt."
-    ],
-    "learned": [
-     "Mine køb har i snit givet 0,26 R, og mine short har givet -0,26 R. 1 R er afstanden ned til stoppet.",
-     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er dobbeltbund med brud over halsen (0,40 R over 348 gange), og svagest er morgenstjerne (0,18 R over 372 gange), men det kan være tilfældigt."
-    ],
-    "plan": [
-     "Jeg shorter ikke lige nu. Det har tabt penge i snit de sidste to år. Jeg begynder, når det vender.",
-     "Jeg ændrer ikke vægten af mine signaler nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
-    ],
-    "signals": [
-     {
-      "signal": "dobbeltbund med brud over halsen",
-      "weight": 1.0
-     },
-     {
-      "signal": "bullish engulfing",
-      "weight": 1.0
-     },
-     {
-      "signal": "bullish RSI-divergens",
-      "weight": 1.0
-     },
-     {
-      "signal": "tilbage over nederste Bollinger-bånd",
-      "weight": 1.0
-     },
-     {
-      "signal": "høj volumen",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI(14) under 40",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI(2) oversolgt",
-      "weight": 1.0
-     },
-     {
-      "signal": "hammer",
-      "weight": 1.0
-     },
-     {
-      "signal": "sektoren er stærk",
-      "weight": 1.0
-     },
-     {
-      "signal": "støtte testet før",
-      "weight": 1.0
-     },
-     {
-      "signal": "morgenstjerne",
-      "weight": 1.0
-     }
-    ]
-   }
-  }
- },
- {
-  "date": "2026-12-26",
-  "macro": {
-   "level": "medvind",
-   "score": "7 af 7",
-   "checks": [
-    {
-     "name": "Markedets trend",
-     "ok": true,
-     "text": "S&P 500 er 1,0 % fra 200-dages snit"
-    },
-    {
-     "name": "Bredde",
-     "ok": true,
-     "text": "68 % af de 50 aktier er over 200-dages snit"
-    },
-    {
-     "name": "Kredit",
-     "ok": true,
-     "text": "risikable obligationer klarer sig bedre end sikre"
-    },
-    {
-     "name": "Frygt (VIX)",
-     "ok": true,
-     "text": "VIX er 15,7, grænsen er 22"
-    },
-    {
-     "name": "Renter",
-     "ok": true,
-     "text": "10-årig rente er 5,02 %, ændret -0,16 point på 3 måneder"
-    },
-    {
-     "name": "Arbejdsløshed",
-     "ok": true,
-     "text": "4,0 %, 0,0 point over årets laveste niveau"
-    },
-    {
-     "name": "Inflation",
-     "ok": true,
-     "text": "3,7 % om året mod 4,3 % et halvt år før"
-    }
-   ]
-  },
-  "bots": {
-   "A": {
-    "went": [
-     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 1176 afsluttede eksempler fra de sidste to år."
-    ],
-    "mistakes": [
-     "Ingen handler i sæson 2 endnu, så ingen nye fejl.",
-     "I sæson 1 handlede min gamle strategi 23 gange på 9 dage og købte V tilbage, kort efter den havde solgt."
-    ],
-    "learned": [
-     "Mine køb har i snit givet 0,68 R, og mine short har givet -0,37 R. 1 R er afstanden ned til stoppet.",
-     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er MACD krydser op (0,91 R over 196 gange), og svagest er sektoren er stærk (0,53 R over 93 gange), men det kan være tilfældigt."
-    ],
-    "plan": [
-     "Jeg shorter ikke lige nu. Det har tabt penge i snit de sidste to år. Jeg begynder, når det vender.",
-     "Jeg ændrer ikke vægten af mine signaler nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
-    ],
-    "changed": "Ingen ændringer i vægtene siden sidst.",
-    "signals": [
-     {
-      "signal": "MACD krydser op",
-      "weight": 1.0
-     },
-     {
-      "signal": "udbrud fra smalle Bollinger-bånd",
-      "weight": 1.0
-     },
-     {
-      "signal": "ADX over 20",
-      "weight": 1.0
-     },
-     {
-      "signal": "høj volumen",
-      "weight": 1.0
-     },
-     {
-      "signal": "brud over 55-dages top",
-      "weight": 1.0
-     },
-     {
-      "signal": "tæt på 52-ugers top",
-      "weight": 1.0
-     },
-     {
-      "signal": "MACD positiv",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI 50-75",
-      "weight": 1.0
-     },
-     {
-      "signal": "sektoren er stærk",
-      "weight": 1.0
-     }
-    ]
+   "kurve": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »12 måneders snit« har givet +9,7 % om året de sidste to år mod +7,8 % for min egen, »10 måneders snit«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »10 måneders snit«."
    },
-   "B": {
-    "went": [
-     "Jeg har ikke handlet i sæson 2 endnu. Jeg har øvet mig på 4662 afsluttede eksempler fra de sidste to år."
-    ],
-    "mistakes": [
-     "Ingen handler i sæson 2 endnu, så ingen nye fejl.",
-     "I sæson 1 handlede min gamle strategi 35 gange på 9 dage og købte AVGO, HD, KO og MA tilbage, kort efter den havde solgt."
-    ],
-    "learned": [
-     "Mine køb har i snit givet 0,26 R, og mine short har givet -0,26 R. 1 R er afstanden ned til stoppet.",
-     "Ingen af mine signaler er bevist bedre eller dårligere end de andre. Bedst lige nu er dobbeltbund med brud over halsen (0,40 R over 348 gange), og svagest er morgenstjerne (0,18 R over 372 gange), men det kan være tilfældigt."
-    ],
-    "plan": [
-     "Jeg shorter ikke lige nu. Det har tabt penge i snit de sidste to år. Jeg begynder, når det vender.",
-     "Jeg ændrer ikke vægten af mine signaler nu. Når jeg har ændret kurs uden sikkert bevis, er det gået dårligere i testen."
-    ],
-    "changed": "Ingen ændringer i vægtene siden sidst.",
-    "signals": [
-     {
-      "signal": "dobbeltbund med brud over halsen",
-      "weight": 1.0
-     },
-     {
-      "signal": "bullish engulfing",
-      "weight": 1.0
-     },
-     {
-      "signal": "bullish RSI-divergens",
-      "weight": 1.0
-     },
-     {
-      "signal": "tilbage over nederste Bollinger-bånd",
-      "weight": 1.0
-     },
-     {
-      "signal": "høj volumen",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI(14) under 40",
-      "weight": 1.0
-     },
-     {
-      "signal": "RSI(2) oversolgt",
-      "weight": 1.0
-     },
-     {
-      "signal": "hammer",
-      "weight": 1.0
-     },
-     {
-      "signal": "sektoren er stærk",
-      "weight": 1.0
-     },
-     {
-      "signal": "støtte testet før",
-      "weight": 1.0
-     },
-     {
-      "signal": "morgenstjerne",
-      "weight": 1.0
-     }
-    ]
+   "sektor": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Min version »12 måneders afkast« har været den bedste af mine tre de sidste to år med +15,3 % om året.",
+    "plan": "Jeg bliver ved med »12 måneders afkast«."
+   },
+   "maaned": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »4 dage før« har givet +4,3 % om året de sidste to år mod +4,1 % for min egen, »1 dag før«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »1 dag før«."
+   },
+   "nat": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Min version »kun i nedtrend« har været den bedste af mine tre de sidste to år med +0,7 % om året.",
+    "plan": "Jeg bliver ved med »kun i nedtrend«. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "kedelig": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »12 måneders udsving« har givet +9,8 % om året de sidste to år mod +7,0 % for min egen, »6 måneders udsving«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »6 måneders udsving«."
+   },
+   "par": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Min version »afstand 2,5« har været den bedste af mine tre de sidste to år med +15,2 % om året.",
+    "plan": "Jeg bliver ved med »afstand 2,5«."
+   },
+   "svingning": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »15 % udsving« har givet +8,0 % om året de sidste to år mod +7,4 % for min egen, »18 % udsving«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »18 % udsving«."
+   },
+   "risiko": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »6 måneders udsving« har givet +7,9 % om året de sidste to år mod +7,2 % for min egen, »3 måneders udsving«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »3 måneders udsving«."
+   },
+   "nyhed": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »60 dage« har givet +19,3 % om året de sidste to år mod -0,5 % for min egen, »20 dage«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »20 dage«."
+   },
+   "aarstid": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Min version »3 års mønster« har været den bedste af mine tre de sidste to år med -15,8 % om året.",
+    "plan": "Jeg bliver ved med »3 års mønster«. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "frygt": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »25 % spring« har givet +8,2 % om året de sidste to år mod +8,1 % for min egen, »10 % spring«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »10 % spring«. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "oekonom": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Min version »3 af 5 tjek« har været den bedste af mine tre de sidste to år med +12,5 % om året.",
+    "plan": "Jeg bliver ved med »3 af 5 tjek«."
+   },
+   "lotteri": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »3 aktier« har givet +47,0 % om året de sidste to år mod +35,5 % for min egen, »5 aktier«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »5 aktier«."
+   },
+   "vinter": {
+    "went": "Jeg har ikke handlet endnu.",
+    "wrong": "Ingen fejl endnu.",
+    "learned": "Version »industri« har givet +7,0 % om året de sidste to år mod -2,0 % for min egen, »Nasdaq«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »Nasdaq«."
    }
   }
  }

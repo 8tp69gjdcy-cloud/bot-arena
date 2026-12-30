@@ -1,35 +1,30 @@
-# Hvad ved vi om teknisk analyse?
+# Test på fortiden
 
-## Det siger forskningen
+Fra 2019-01-02 til 2026-12-29, med omkostninger og renter.
 
-- **Grafmønstre kan rumme information.** Lo, Mamaysky og Wang (2000) lod en computer finde mønstre som dobbeltbund i amerikanske aktier fra 1962 til 1996. Flere af dem ændrede fordelingen af afkastet bagefter. Det er ikke det samme som, at man tjener penge på dem. [Artikel](https://www.nber.org/papers/w7613)
-- **Trendregler virkede bedre før i tiden.** Szakmary og Lancaster fandt gevinst ved at følge trends i enkelte amerikanske aktier frem til 2007, men ikke efter. [Artikel](https://law-journals-books.vlex.com/vid/trendfollowing-trading-strategies-in-855656210)
-- **Mange regler falder fra hinanden på nye data.** Et studie af 6.406 tekniske regler over op til 66 år fandt, at fordelen svandt over tid og var meget følsom over for handelsomkostninger. [Artikel](https://link.springer.com/article/10.1007/s11408-023-00433-2)
-- **Korte dyk i en optrend.** Larry Connors' RSI(2)-regel køber kun over 200-dages snittet. Hans egne tests så gode ud, men de var uden handelsomkostninger. [Gennemgang](https://cxoadvisory.com/technical-trading/a-few-notes-on-short-term-trading-strategies-that-work)
-
-## Det brugte vi det til
-
-- Begge bots køber kun over 200-dages snittet.
-- Ét signal er aldrig nok. Der skal en udløser og bekræftelser til.
-- Tab holdes små, og gevinster får lov at løbe.
-- Testen regner med 0,05 % i omkostning pr. handel og køber først dagen efter signalet.
-
-## Det viste vores egne tests (13/1 2017 - 24/12 2026)
-
-| | Trendjægeren | Vendejægeren | S&P 500 |
+| Bot | I alt | Pr. år | Største fald |
 |---|---|---|---|
-| Gamle regler: afkast / største fald | +171 % / -15 % | +275 % / -24 % | |
-| Nye regler: afkast / største fald | +385 % / -32 % | +146 % / -46 % | +279 % / -34 % |
-
-- **Lånte penge og ingen risikogrænse** gav højere afkast for begge på de 50 kerneaktier, men også større fald.
-- **Aktier uden for kernen** trak ned, da de måtte tage 2 pladser. Kernen er dog valgt med bagklogskab, så sammenligningen er ikke helt fair.
-- **Short** tabte i snit penge for begge bots. Derfor skal short først bevise sit værd, før de bruger det.
-- **Læring uden beviskrav gjorde begge bots dårligere.** Med et krav om t-værdi over 2 hjalp det Vendejægeren.
-- **Flere handler om dagen er ikke testet.** Testen handler én gang om dagen.
+| Anti-lotteriet | +435 % | +23,4 % | -25 % |
+| S&P 500 | +237 % | +16,4 % | -34 % |
+| Bremseklodsen | +197 % | +14,6 % | -20 % |
+| Økonomen | +183 % | +13,9 % | -27 % |
+| Sektorhopperen | +161 % | +12,8 % | -30 % |
+| Dobbelt momentum | +93 % | +8,6 % | -34 % |
+| Den kedelige | +79 % | +7,6 % | -33 % |
+| Vinterbotten | +75 % | +7,3 % | -33 % |
+| Ligevægten | +55 % | +5,6 % | -19 % |
+| De fem kurve | +55 % | +5,6 % | -9 % |
+| Månedsskiftet | +54 % | +5,6 % | -9 % |
+| Parhandleren | +47 % | +4,9 % | -31 % |
+| Nyhedsjægeren | +19 % | +2,2 % | -68 % |
+| Frygtkøberen | -1 % | -0,1 % | -30 % |
+| Natteravnen | -18 % | -2,4 % | -37 % |
+| Årstidsbotten | -26 % | -3,6 % | -75 % |
 
 ## Forbehold
 
-- De 50 kerneaktier er valgt, fordi de er store i dag. Tabere mangler på listen, og det pynter på fortiden.
-- Cirka 160 varianter blev prøvet, de fleste på 2014-2018. Når man prøver mange, ser den bedste altid lidt for god ud.
-- Reglerne blev valgt med øje for begge perioder. Den eneste helt ærlige prøve er sæson 2.
-- Botterne justerer selv vægten af deres signaler. Grundstrategien ændres kun af et menneske.
+- Strategierne er kendte fra bøger og forskning. Mange har virket bedre før, end de gør nu.
+- Reglerne blev skrevet først og er ikke skruet til efter testen.
+- Botternes skift mellem versioner er med i tallene. Det hjalp nogle og skadede andre.
+- Aktielisterne er lavet, som markedet så ud dengang. Parhandleren bruger dog en liste fra i dag, og det pynter.
+- Natteravnen køber i testen præcis ved lukketid, men i virkeligheden cirka en halv time før.

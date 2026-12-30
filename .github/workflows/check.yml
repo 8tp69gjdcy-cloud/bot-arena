@@ -18,10 +18,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests numpy
-      - name: Forbind til begge papirkonti (ingen handler)
+      - name: Hent en kurs
         env:
           ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
           ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
-          ALPACA_B_KEY: ${{ secrets.ALPACA_B_KEY }}
-          ALPACA_B_SECRET: ${{ secrets.ALPACA_B_SECRET }}
         run: python bots/run.py --check

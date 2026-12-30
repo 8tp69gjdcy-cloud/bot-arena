@@ -21,12 +21,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests numpy
-      - name: Handl på tekniske signaler (kun papirkonti)
+      - name: Opdater de 15 bots (falske penge)
         env:
           ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
           ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
-          ALPACA_B_KEY: ${{ secrets.ALPACA_B_KEY }}
-          ALPACA_B_SECRET: ${{ secrets.ALPACA_B_SECRET }}
         run: python bots/run.py
       - name: Gem historik
         if: always()

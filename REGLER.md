@@ -1,60 +1,39 @@
-# Opgaven og reglerne
+# Opgaven og reglerne (sæson 3)
 
-## Opgaven
+15 bots med hver sin idé dyster mod hinanden og mod S&P 500. De starter med 10.000 USD hver.
+Den, der har tjent mest i procent, fører.
 
-To bots dyster mod hinanden. De har samme regler og vælger kun aktier ud fra kursgrafen.
-**Den, der tjener flest procent i en kalendermåned, vinder måneden.** Stillingen måles fra sæsonens start,
-så det er lige meget, at kontoerne ikke er præcis lige store. S&P 500 vises ved siden af som målestok.
+## Fælles regler
 
-## Fælles regler (`bots/engine.py`)
+1. Sæson 3 kører med falske penge. Hver bot har sit eget regnskab og handler til de rigtige børskurser.
+2. Hver bot holder sig til sin egen strategi. Ingen må kopiere hinanden.
+3. De må låne og shorte, hvis det er en del af strategien. Lån koster 6,25 % om året.
+4. Hver handel koster 0,02 % for fonde og 0,07 % for aktier.
+5. De beslutter sig én gang om dagen, kort efter børsen åbner, ud fra gårsdagens færdige kurser. Natteravnen handler også sidst på dagen.
+6. Aktier vælges blandt de 300 mest handlede i USA. Listen laves om hvert nytår.
+7. Hver bot har tre versioner af sin strategi og følger dem alle i skyggen. Den må skifte version ved et månedsskifte, men kun når en anden har været så meget bedre i to år, at det næppe er held.
+8. Hver lørdag skriver de en rapport om, hvad der gik galt, og hvad de har lært.
+9. Strategierne ændres kun af et menneske. Sker det, starter en ny sæson.
 
-1. Sæson 2 kører med falske penge på Alpacas papirkonti.
-2. Kun tekniske signaler fra kurs og volumen må udløse handler. Sektorens styrke må kun tælle med i rangeringen.
-3. Kernen er 50 store amerikanske aktier. Botterne leder også blandt de 300 mest handlede på børsen. Finder de noget med ekstra stærke signaler dér, må det fylde højst 2 af de 8 pladser.
-4. Højst 8 aktier ad gangen og højst 20 % af formuen i hver.
-5. De må låne penge. Med 8 fulde pladser er der 160 % af formuen på spil.
-6. De må shorte, altså tjene på fald. De gør det kun, når deres short-signaler har tjent penge i snit de sidste to år.
-7. Falder en bot mere end 25 % fra sin top, halveres nye handler, til den er tilbage.
-8. De ser på markedet hver time, mens børsen er åben, men køber og sælger ikke samme aktie frem og tilbage samme dag.
-9. Makro vælger aldrig aktier. I modvind må højst 60 % stå i køb, medmindre botten selv har klaret sig godt i den slags marked. Short er ikke begrænset.
-10. Botterne lærer selv: signaler vejer mere, mindre eller nul, når beviset er stærkt. En aktie, der har givet tab to gange i træk, får 40 handelsdages karantæne.
-11. Grundstrategien og reglerne her ændres kun af et menneske. Sker det, starter en ny sæson.
+## De 15 strategier
 
-## Sådan lærer de (`bots/learn.py`)
+- **Dobbelt momentum**: Ej det marked, der har klaret sig bedst. Er begge svage, så gå i obligationer. Vælger mellem USA og resten af verden efter det seneste års afkast. Skifter højst én gang om måneden.
+- **De fem kurve**: Fordel pengene på fem slags værdier, og ej kun dem i optrend. USA, verden, obligationer, råvarer og ejendomme får 20 % hver, når kursen er over 10-måneders snit. Sælger en kurv, når den falder under snittet ved månedsskiftet.
+- **Sektorhopperen**: Stærke brancher bliver ofte ved med at være stærke. Ejer de 3 bedste af 11 brancher. Vælger om hver måned.
+- **Månedsskiftet**: Aktier stiger mest omkring månedsskiftet, når løn og pension bliver investeret. Ejer S&P 500 fra sidste handelsdag til og med den tredje i den nye måned. Står i kontanter resten af tiden.
+- **Natteravnen**: En stor del af stigningerne sker, mens børsen er lukket. Køber S&P 500 sidst på dagen. Sælger næste dag efter åbning. Handler hver dag og betaler for det.
+- **Den kedelige**: Rolige aktier giver mere for risikoen end vilde aktier. Ejer de 10 aktier med mindst udsving blandt de 300 mest handlede. Vælger om hver måned.
+- **Parhandleren**: To ens firmaer, der skilles, finder ofte sammen igen. Køber den billige og shorter den dyre, når et par i samme branche er langt fra hinanden. Lukker, når de mødes, eller efter 60 dage.
+- **Bremseklodsen**: Invester meget, når markedet er roligt, og lidt, når det er uroligt. Holder udsvinget i S&P 500 omkring 15 % om året. Låner op til 50 %, når der er ro. Skruer op og ned, når udsvinget ændrer sig.
+- **Ligevægten**: Lad ingen enkelt slags værdi bestemme det hele. Deler risikoen mellem aktier, lange og korte obligationer, guld og råvarer. Justerer hver måned.
+- **Nyhedsjægeren**: Kursen reagerer for langsomt på store gode nyheder. Køber aktier, der åbner mindst 4 % højere på mindst 2,5 gange normal volumen og holder springet dagen ud. Sælger efter 40 handelsdage.
+- **Årstidsbotten**: Nogle aktier har en god måned, der gentager sig hvert år. Ejer de 10 aktier, der har klaret sig bedst i samme måned de seneste år. Skifter alle hver måned.
+- **Frygtkøberen**: Når alle er bange, er aktier ofte for billige. Køber S&P 500, når frygtindekset VIX springer mindst 15 % over sit 10-dages snit. Sælger, når frygten er under snittet, eller efter 15 dage.
+- **Økonomen**: Aktier klarer sig bedst, når økonomien er sund. Tjekker rentekurve, arbejdsløshed, inflation, nye ledige og kreditmarked. Ejer aktier, når mindst 4 af 5 er gode. Flytter over i obligationer, når økonomien skranter.
+- **Anti-lotteriet**: Aktier med vilde spring købes som lodsedler og er for dyre. Ejer S&P 500 og shorter de 5 aktier med de vildeste spring for 40 % af formuen. Vælger om hver måned.
+- **Vinterbotten**: Aktier har historisk klaret sig bedst fra november til april. Ejer S&P 500 om vinteren. Skifter til obligationer fra maj til oktober.
 
-- Hver dag følges alle bottens opskrifter fra de sidste to år til dørs: hvor mange R gav de? Egne handler tæller tredobbelt.
-- Et signal dømmes først efter 40 tilfælde og kun ved en t-værdi over 2. Så får det ekstra vægt (1,5), halv vægt (0,5) eller pause (0).
-- En aktie, der har givet tab to gange i træk, får 40 handelsdages karantæne.
-- Hver lørdag skriver hver bot en rapport (`bots/report.py`): sådan gik det, mine fejl, det har jeg lært, sådan bliver jeg bedre. En bot, der er mere end 5 procentpoint bag S&P 500 efter 30 handler, beder om en ny strategi.
+## Tidligere sæsoner
 
-- Køb og short læres hver for sig. Taber den ene side i snit over to år, holder den pause.
-
-## Makro (`bots/macro.py`)
-
-Syv ja/nej-tjek: markedets trend, bredde, kredit, frygt (VIX), renter, arbejdsløshed og inflation.
-Medvind er 5 eller flere af 7, modvind er 2 eller færre. Tallene bruges først fra den dag, de var offentlige.
-
-Alle regler for A og B er skrevet for køb. Short er det samme på en spejlvendt graf.
-Uden for kernen kræves ét signal mere.
-
-## A, Trendjægeren
-
-- **Skal være opfyldt:** kurs > 50-dages snit > 200-dages snit
-- **Udløser (mindst 1):** brud over 55-dages top · 20-dages top efter smalle Bollinger-bånd · MACD krydser op over nul
-- **Bekræftelse (mindst 3 af 5):** ADX over 20 med købepres · positiv MACD · volumen over 1,2 gange normalen · RSI 50-75 · inden for 5 % af 52-ugers top
-- **Valg:** stærkeste aktie de sidste 6 måneder først, vægtet med det lærte
-- **Salg:** lukkekurs 5 ATR under den højeste lukkekurs siden købet
-
-## B, Vendejægeren
-
-- **Skal være opfyldt:** kurs over 200-dages snit, og dagen lukker i plus
-- **Udløser (mindst 1):** hammer, bullish engulfing eller morgenstjerne · tilbage over nederste Bollinger-bånd · RSI-divergens · dobbeltbund med brud over halsen
-- **Mindst 2 signaler i alt.** Også RSI(2) under 10, RSI(14) under 40, støtte testet før og høj volumen tæller
-- **Valg:** flest signaler først, vægtet med det lærte
-- **Salg:** lukker under stoppet (under dykkets bund, mindst 1,5 ATR) · under 20-dages snit efter 20 dage
-- Stoppet flyttes op til købskursen, når handlen er 2 ATR i plus
-
-## Sæsoner
-
-- **Sæson 1** (14.-24. december 2026): Momentum mod Kontrarianer. Afsluttet.
-- **Sæson 2** (fra første handelsdag efter jul 2026): Trendjægeren mod Vendejægeren. De gamle aktier sælges den første dag.
+- Sæson 1 (14.-24. december 2026): Momentum +2,4 %, Kontrarianeren +4,3 %
+- Sæson 2 (28.-30. december 2026): Trendjægeren +0,4 %, Vendejægeren +0,3 %

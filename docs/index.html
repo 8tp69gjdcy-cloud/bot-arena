@@ -4,178 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bot Arena</title>
-<meta name="claude:search" content="Dashboard for Bot Arena, hvor to trading-bots dyster mod hinanden med falske penge på tekniske signaler. Viser stillingen, ugerapporter fra hver bot om fejl og læring, makroøkonomi, lysestagegrafer, handler, regler og test på historiske kurser. Mørkt dashboard med blåt og orange hold.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='15' height='32' fill='%234f8cff'/%3E%3Crect x='17' width='15' height='32' fill='%23e07a2c'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Dashboard for Bot Arena, hvor 15 handelsstrategier dyster mod hinanden med 10.000 USD hver i falske penge. Viser rangliste, kurver, hvad hver bot ejer, ugerapporter om fejl og læring, handler, regler og test på historiske kurser. Mørkt dashboard med blå fremhævning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='16' width='9' height='16' fill='%234f8cff'/%3E%3Crect x='11' y='4' width='9' height='28' fill='%234f8cff'/%3E%3Crect x='22' y='11' width='9' height='21' fill='%234f8cff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap">
 <style>
-:root{--bg:#0d1017;--card:#141821;--line:#262c39;--text:#eceff5;--mut:#9aa3b5;--a:#4f8cff;--b:#e07a2c;--spy:#8b93a5;--up:#45c48a;--down:#ef6b6b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:root{color-scheme:dark;--bg:#0d1017;--card:#141821;--line:#262c39;--text:#eceff5;--mut:#9aa3b5;--a:#4f8cff;--up:#45c48a;--down:#ef6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:1080px;margin:0 auto;padding:28px 16px 72px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:18px}
-h1{margin:0;font-size:30px;font-weight:800;font-stretch:80%}
-h2{margin:0 0 4px;font-size:19px;font-weight:700}
-h3{margin:0;font-size:16px;font-weight:700}
-p{margin:0}.mut{color:var(--mut)}.sm{font-size:13.5px}
-.up{color:var(--up)}.down{color:var(--down)}
-.duel{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden}
-.side{background:var(--card);padding:22px;border-top:6px solid var(--c)}
-.side:last-child{text-align:right}
-.side .nm{font-size:23px;font-weight:800;font-stretch:80%}
-.side .pc{font-size:clamp(34px,8vw,60px);font-weight:800;font-stretch:78%;line-height:1.1;margin-top:10px}
-.lead{padding:12px 22px;background:#1b202c;grid-column:1/-1;text-align:center}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 14px}
-nav button{font:inherit;font-weight:600;color:var(--mut);background:none;border:1px solid transparent;border-radius:9px;padding:9px 15px;min-height:44px;cursor:pointer;white-space:nowrap}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px}
+h1{margin:0;font-size:34px;font-weight:800;font-stretch:80%}
+h2{margin:0 0 4px;font-size:20px;font-weight:700}h3{margin:0;font-size:17px;font-weight:700}
+p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}.up{color:var(--up)}.down{color:var(--down)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav button{font-weight:600;color:var(--mut);border:1px solid transparent;border-radius:9px;padding:9px 14px;min-height:44px}
 nav button[aria-selected=true]{color:var(--text);background:var(--card);border-color:var(--line)}
-button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 section[hidden]{display:none}
 .card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.two>.card{margin:0}
-.bn{display:flex;align-items:center;gap:9px}.bn:before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
-.card ul,.card ol{margin:10px 0 0;padding-left:20px}.card li{margin:5px 0}
-.leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font-size:13.5px;color:var(--mut)}
-.leg span:before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:7px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}
+#rank button{display:grid;grid-template-columns:26px minmax(0,1fr) 84px;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border-radius:9px;text-align:left}
+#rank button[aria-pressed=true]{background:#1f2738}
+#rank .bar{height:4px;border-radius:2px;background:var(--line);margin-top:4px;position:relative;overflow:hidden}
+#rank .bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+#rank .v{text-align:right;font-weight:700}
+#rank .spy{display:grid;grid-template-columns:26px minmax(0,1fr) 84px;gap:10px;padding:8px 10px;border-block:1px dashed var(--line);color:var(--mut)}
+.side{position:sticky;top:12px}
 .ch{position:relative}.ch svg{display:block;width:100%;height:auto;touch-action:pan-y}
 .tip{position:absolute;top:4px;pointer-events:none;background:#05070b;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap;display:none;z-index:2}
-.tip b{margin-right:6px}
-.scr{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
-td{white-space:nowrap}td:first-child,td.l{white-space:normal}th{color:var(--mut);font-weight:500;text-align:right}td{text-align:right}th:first-child,td:first-child,.l{text-align:left!important}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}
-.tag{display:inline-block;background:#232a38;border-radius:6px;padding:2px 8px;margin:3px 4px 0 0;font-size:13px}
-.pos{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin:10px 0 24px}
-.pos .card{margin:0;padding:16px}.row{display:flex;justify-content:space-between;gap:10px}
-.rep h4{margin:16px 0 0;font-size:14px}.rep ul{margin-top:4px}.ask{margin-top:14px;padding:12px;border-radius:9px;background:#2c2430}
-.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 22px;margin-top:12px}.chk b{display:block}.chk .ic{font-weight:700;margin-right:6px}
-.empty{color:var(--mut);padding:16px 0}
-@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.side{padding:16px 14px}.side .nm{font-size:19px}.card{padding:16px}.pos{grid-template-columns:minmax(0,1fr)}table{font-size:12.5px}th,td{padding:8px 4px}nav button{padding:9px 11px}}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font-size:14px;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:7px}
+.tag{display:inline-block;background:#232a38;border-radius:6px;padding:2px 9px;margin:4px 5px 0 0;font-size:14px}
+dl{margin:12px 0 0}dt{font-weight:700;font-size:14px;margin-top:10px}dd{margin:0}
+.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}.reps .card{margin:0}
+.scr{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{color:var(--mut);font-weight:500}th,td{text-align:right;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,.l{text-align:left}td.w{white-space:normal}tr:last-child td{border:0}
+ol{margin:10px 0 0;padding-left:22px}li{margin:6px 0}
+.empty{color:var(--mut);padding:10px 0}
+@media(max-width:760px){.two,.reps{grid-template-columns:minmax(0,1fr)}.side{position:static}.card{padding:16px}table{font-size:13px}th,td{padding:8px 5px}nav button{padding:9px 11px}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Bot Arena</h1><p class="mut sm" id="stamp">Henter data</p></header>
-<div class="duel" id="duel"></div>
-<nav role="tablist" aria-label="Sider">
-<button role="tab" aria-selected="true" data-t="duellen">Duellen</button><button role="tab" aria-selected="false" data-t="grafer">Grafer</button><button role="tab" aria-selected="false" data-t="laering">Læring</button><button role="tab" aria-selected="false" data-t="handler">Handler</button><button role="tab" aria-selected="false" data-t="regler">Regler</button><button role="tab" aria-selected="false" data-t="test">Test på fortiden</button>
-</nav>
+<header><h1 id="lead">Bot Arena</h1><p class="mut sm" id="stamp">Henter data</p></header>
+<nav role="tablist" aria-label="Sider"><button role="tab" aria-selected="true" data-t="stilling">Stilling</button><button role="tab" aria-selected="false" data-t="rapporter">Rapporter</button><button role="tab" aria-selected="false" data-t="handler">Handler</button><button role="tab" aria-selected="false" data-t="regler">Regler</button><button role="tab" aria-selected="false" data-t="test">Test på fortiden</button></nav>
 
-<section id="duellen">
-<div class="card"><h2>Stillingen dag for dag</h2><p class="mut sm" id="live-note"></p><div id="live"></div></div>
-<h2 style="margin:26px 0 2px">Ugens rapporter</h2><p class="mut sm" id="r-note" style="margin-bottom:12px"></p><div class="two rep" id="rep"></div>
-<div class="card"><h2 id="w-h">Økonomien</h2><p class="mut sm" id="w-note"></p><div id="w"></div></div>
-<div class="card"><h2>Månedens vinder</h2><div class="scr" id="months"></div></div>
-<div class="card"><h2>Opgaven</h2><p>To bots dyster mod hinanden. De har samme regler og vælger kun aktier ud fra kursgrafen: ingen nyheder, regnskaber eller mavefornemmelser. Økonomien bestemmer kun, hvor meget de må satse. De lærer af deres resultater og skriver en rapport hver lørdag. Den, der tjener flest procent, vinder måneden. Pengene er falske.</p></div>
+<section id="stilling">
 <div class="two">
-<div class="card" style="--c:var(--a)"><h3 class="bn">Trendjægeren (Bot A)</h3><p class="mut" style="margin-top:8px">»Det, der stiger, bliver ved med at stige.«</p><ul><li>Køber aktier i optrend, når de bryder ud, og kan shorte dem, der bryder ned.</li><li>Leder efter: brud over 55-dages top, udbrud fra smalle Bollinger-bånd, MACD-kryds, ADX og volumen.</li><li>Rider med, til kursen falder ned til et glidende stop.</li></ul></div>
-<div class="card" style="--c:var(--b)"><h3 class="bn">Vendejægeren (Bot B)</h3><p class="mut" style="margin-top:8px">»Alle dyk slutter. Jeg venter på beviset.«</p><ul><li>Køber, når grafen viser, at et dyk er vendt, og kan shorte, når et hop er slut.</li><li>Leder efter: hammer, engulfing, morgenstjerne, dobbeltbund, RSI-divergens og støtte.</li><li>Sælger, hvis støtten brydes, eller vendingen udebliver.</li></ul></div>
+<div class="card" style="padding-inline:10px"><h2 style="padding-inline:10px">Rangliste</h2><p class="mut sm" style="padding-inline:10px">Alle startede med 10.000 USD i falske penge. Tryk på en bot.</p><div id="rank" style="margin-top:8px"></div></div>
+<div class="side"><div class="card" id="one"></div></div>
 </div>
 </section>
-
-<section id="grafer" hidden><p class="mut" id="g-note" style="margin-bottom:14px"></p><div id="g"></div></section>
-<section id="laering" hidden><div id="l"></div></section>
-<section id="handler" hidden><div id="h"></div></section>
-
+<section id="rapporter" hidden><p class="mut" id="r-note" style="margin-bottom:14px"></p><div class="reps" id="reps"></div></section>
+<section id="handler" hidden><div class="card"><h2>Seneste handler</h2><div class="scr" id="tr"></div></div></section>
 <section id="regler" hidden>
+<div class="card"><h2>Opgaven</h2><p>15 bots med hver sin idé dyster mod hinanden og mod S&amp;P 500. De starter med 10.000 USD hver. Den, der har tjent mest i procent, fører.</p></div>
 <div class="card"><h2>Fælles regler</h2><ol>
-<li>Sæson 2 kører med falske penge på Alpacas papirkonti.</li>
-<li>Kun tekniske signaler fra kurs og volumen må udløse handler. Sektorens styrke må kun tælle med i rangeringen.</li>
-<li>Kernen er 50 store amerikanske aktier. Botterne leder også blandt de 300 mest handlede på børsen. Finder de noget med ekstra stærke signaler dér, må det fylde højst 2 af de 8 pladser.</li>
-<li>Højst 8 aktier ad gangen og højst 20 % af formuen i hver.</li>
-<li>De må låne penge. Med 8 fulde pladser er der 160 % af formuen på spil.</li>
-<li>De må shorte, altså tjene på fald. De gør det kun, når deres short-signaler har tjent penge i snit de sidste to år.</li>
-<li>Falder en bot mere end 25 % fra sin top, halveres nye handler, til den er tilbage.</li>
-<li>De ser på markedet hver time, mens børsen er åben, men køber og sælger ikke samme aktie frem og tilbage samme dag.</li>
-<li>Makro vælger aldrig aktier. I modvind må højst 60 % stå i køb, medmindre botten selv har klaret sig godt i den slags marked. Short er ikke begrænset.</li>
-<li>Botterne lærer selv: signaler vejer mere, mindre eller nul, når beviset er stærkt. En aktie, der har givet tab to gange i træk, får 40 handelsdages karantæne.</li>
-<li>Grundstrategien og reglerne her ændres kun af et menneske. Sker det, starter en ny sæson.</li>
-</ol></div>
-<div class="two">
-<div class="card" style="--c:var(--a)"><h3 class="bn">Trendjægeren</h3><p class="mut" style="margin-top:8px">Vist for køb. Short er det modsatte.</p><p style="margin-top:8px"><b>Skal være opfyldt:</b> kurs over 50-dages snit, som er over 200-dages snit.</p><p style="margin-top:8px"><b>Køb:</b> mindst ét udbrud (55-dages top, smalle Bollinger-bånd eller MACD-kryds) og mindst 3 af 5 bekræftelser: ADX over 20, positiv MACD, høj volumen, RSI 50-75, tæt på 52-ugers top.</p><p style="margin-top:8px"><b>Valg:</b> stærkeste aktie de sidste 6 måneder først, ganget med det, signalerne har lært den.</p><p style="margin-top:8px"><b>Salg:</b> kursen lukker 5 ATR under den højeste lukkekurs siden købet.</p></div>
-<div class="card" style="--c:var(--b)"><h3 class="bn">Vendejægeren</h3><p class="mut" style="margin-top:8px">Vist for køb. Short er det modsatte.</p><p style="margin-top:8px"><b>Skal være opfyldt:</b> kurs over 200-dages snit, og dagen lukker i plus.</p><p style="margin-top:8px"><b>Køb:</b> mindst ét vendemønster (lysestage, tilbage over Bollinger-båndet, RSI-divergens eller dobbeltbund) og mindst 2 signaler i alt. Oversolgt RSI, testet støtte og høj volumen tæller med.</p><p style="margin-top:8px"><b>Valg:</b> flest signaler først. Signaler, der har bevist deres værd, tæller mest.</p><p style="margin-top:8px"><b>Salg:</b> lukker under stoppet lige under støtten, eller er under 20-dages snit efter 20 dage. Stoppet flyttes op til købskursen, når handlen er 2 ATR i plus.</p></div>
-</div>
-<div class="card"><h2>Ordbog</h2><p class="mut" style="margin-top:6px"><b>Short</b> er et væddemål på, at kursen falder. Reglerne er de samme, bare spejlvendt. <b>ATR</b> er aktiens normale daglige udsving. <b>RSI</b> måler fra 0 til 100, om noget er købt eller solgt for hårdt. <b>MACD</b> viser, om farten tager til. <b>ADX</b> viser, hvor stærk trenden er. <b>Bollinger-bånd</b> er et normalt område omkring kursen. <b>Støtte</b> er et niveau, hvor kursen før er vendt op.</p></div>
+<li>Sæson 3 kører med falske penge. Hver bot har sit eget regnskab og handler til de rigtige børskurser.</li>
+<li>Hver bot holder sig til sin egen strategi. Ingen må kopiere hinanden.</li>
+<li>De må låne og shorte, hvis det er en del af strategien. Lån koster 6,25 % om året.</li>
+<li>Hver handel koster 0,02 % for fonde og 0,07 % for aktier.</li>
+<li>De beslutter sig én gang om dagen, kort efter børsen åbner, ud fra gårsdagens færdige kurser. Natteravnen handler også sidst på dagen.</li>
+<li>Aktier vælges blandt de 300 mest handlede i USA. Listen laves om hvert nytår.</li>
+<li>Hver bot har tre versioner af sin strategi og følger dem alle i skyggen. Den må skifte version ved et månedsskifte, men kun når en anden har været så meget bedre i to år, at det næppe er held.</li>
+<li>Hver lørdag skriver de en rapport om, hvad der gik galt, og hvad de har lært.</li>
+<li>Strategierne ændres kun af et menneske. Sker det, starter en ny sæson.</li></ol></div>
+<h2 style="margin:24px 0 10px">De 15 strategier</h2><div class="reps" id="how"></div>
+<div class="card" style="margin-top:14px"><h2>Tidligere sæsoner</h2><div id="ark"></div></div>
 </section>
-
 <section id="test" hidden><div id="t"></div></section>
 </main>
 <script>
-const BOTS={A:{n:"Trendjægeren",c:"#4f8cff"},B:{n:"Vendejægeren",c:"#e07a2c"},SPY:{n:"S&P 500",c:"#8b93a5"}};
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const num=(v,d=0)=>v.toLocaleString("da-DK",{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=(v,d=1)=>(v=Math.round(v*10**(d+2))/10**(d+2)||0,v>0?"+":"")+num(v*100,d)+" %",cls=v=>v>0?"up":v<0?"down":"";
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const num=(v,d=0)=>Number(v).toLocaleString("da-DK",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=1)=>(v=Math.round(v*10**(d+2))/10**(d+2)||0,v>0?"+":"")+num(v*100,d)+" %",cls=v=>v>5e-5?"up":v<-5e-5?"down":"";
 const dato=s=>new Date(s.slice(0,10)+"T12:00Z").toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"});
 // Samme side to steder: på GitHub hentes filerne direkte, i Claude ligger de i sidens database.
 let packs;const inClaude=!!(window.claude&&window.claude.use);
 async function pack(){const db=await window.claude.use("db");if(!db)return null;const one=async c=>{const q=await db.collection(c).orderBy("stamp","desc").limit(1).get();return q.docs.length?JSON.parse(q.docs[0].data().json):{}};const [a,b]=await Promise.all([one("core"),one("grafer")]);return {...a,...b}}
-const get=u=>inClaude?(packs??=pack().catch(()=>null)).then(p=>p&&p[u.replace(".json","")]||null):fetch("data/"+u+"?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-document.querySelectorAll("nav button").forEach((b,i,all)=>{b.onclick=()=>{all.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$(x.dataset.t).hidden=!on});history.replaceState(null,"","#"+b.dataset.t)};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+all.length)%all.length];n.focus();n.click()}}});
-const start=document.querySelector(`nav [data-t="${location.hash.slice(1)}"]`);if(start)start.click();
-const legend=ks=>`<div class="leg">${ks.map(k=>`<span style="--c:${BOTS[k].c}">${esc(BOTS[k].n)}</span>`).join("")}</div>`;
-const path=(v,X,Y)=>{let o="",on=false;v.forEach((y,i)=>{if(y==null){on=false;return}o+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(y).toFixed(1);on=true});return o};
-function hover(box,n,X,W,show){const s=box.querySelector("svg"),t=box.querySelector(".tip"),l=box.querySelector(".x");
- const at=i=>{i=Math.max(0,Math.min(n-1,i));box.i=i;l.setAttribute("x1",X(i));l.setAttribute("x2",X(i));l.style.display="";t.innerHTML=show(i);t.style.display="block";const w=box.clientWidth,px=X(i)/W*w;t.style.left=(px>w/2?Math.max(0,px-t.offsetWidth-12):Math.min(w-t.offsetWidth,px+12))+"px"};
- s.onpointermove=e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;at(b)};
- const off=()=>{t.style.display="none";l.style.display="none"};s.onpointerleave=off;s.onblur=off;s.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();at((box.i??0)+d)}}}
-function lines(el,days,ser,fmt,label){const small=el.clientWidth&&el.clientWidth<560,W=small?420:1000,H=small?280:330,L=small?52:62,R=12,T=12,B=28,n=days.length;
- const all=Object.values(ser).flat().filter(v=>v!=null);let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo||.02)*.08;lo-=pad;hi+=pad;
- const X=i=>n<2?(L+W-R)/2:L+i/(n-1)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),ks=Object.keys(ser);
- const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*m).find(k=>k>=raw);let g="";for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262c39"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fmt(Math.abs(v)<1e-9?0:v)}</text>`;
- const q=n<2?[0]:small?[0,n-1]:[0,Math.round((n-1)/3),Math.round((n-1)*2/3),n-1],u=[...new Set(q)];
- g+=u.map((i,k)=>`<text x="${X(i)}" y="${H-6}" text-anchor="${n<2?"middle":k==0?"start":k==u.length-1?"end":"middle"}">${dato(days[i])}</text>`).join("");
- el.innerHTML=legend(ks)+`<div class="ch"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(label)}" font-size="13" fill="#9aa3b5">${g}${ks.map(k=>`<path d="${path(ser[k],X,Y)}" fill="none" stroke="${BOTS[k].c}" stroke-width="2" stroke-linejoin="round"/>${n<8?ser[k].map((v,i)=>v==null?"":`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="${BOTS[k].c}" stroke="#141821" stroke-width="2"/>`).join(""):""}`).join("")}<line class="x" y1="${T}" y2="${H-B}" stroke="#9aa3b5" style="display:none"/></svg><div class="tip"></div></div>`;
- hover(el.querySelector(".ch"),n,X,W,i=>`<div class="mut">${dato(days[i])}</div>`+ks.map(k=>`<div><b>${ser[k][i]==null?"-":fmt(ser[k][i])}</b>${esc(BOTS[k].n)}</div>`).join(""))}
-function candles(el,ch,o,name){const W=460,H=250,L=4,R=50,T=10,B=8,n=ch.d.length,bb=o.bot=="B";
- const vs=[...ch.h,...ch.l,o.stop,o.entry].filter(v=>v!=null);let lo=Math.min(...vs),hi=Math.max(...vs);const p=(hi-lo)*.05;lo-=p;hi+=p;
- const X=i=>L+(i+.5)/n*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),w=Math.max(1.6,(W-L-R)/n-1.6);
- const body=ch.d.map((_,i)=>{const up=ch.c[i]>=ch.o[i],c=up?"#45c48a":"#ef6b6b",a=Y(Math.max(ch.o[i],ch.c[i])),b=Y(Math.min(ch.o[i],ch.c[i]));return `<path d="M${X(i).toFixed(1)} ${Y(ch.h[i]).toFixed(1)}V${Y(ch.l[i]).toFixed(1)}" stroke="${c}"/><rect x="${(X(i)-w/2).toFixed(1)}" y="${a.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,b-a).toFixed(1)}" fill="${up?"#141821":c}" stroke="${c}"/>`}).join("");
- const clip=v=>v.map(y=>y==null||y>hi||y<lo?null:y),ln=(v,c,d="")=>`<path d="${path(clip(v),X,Y)}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="${d}"/>`;
- let ys=o.entry&&Math.abs(Y(o.entry)-Y(o.stop))<13?(Y(o.stop)>Y(o.entry)?[Y(o.entry)-2,Y(o.entry)+12]:[Y(o.stop)+12,Y(o.stop)-2]):[o.entry?Y(o.entry):0,Y(o.stop)];
- const lev=(v,t,c,y)=>v==null?"":`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 4"/><text x="${W-R+5}" y="${y+4}" fill="${c}">${t}</text>`;
- el.innerHTML=`<div class="ch"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Kursgraf for ${esc(name)}, seneste ${n} handelsdage" font-size="13">${bb?ln(ch.bb_up,"#6d778c")+ln(ch.bb_low,"#6d778c"):ln(ch.sma50,"#c9a7ff")}${ln(ch.sma200,"#e8d48a")}${body}${lev(o.entry,o.side=="short"?"Solgt":"Købt","#eceff5",ys[0])}${lev(o.stop,"Stop","#ff9a9a",ys[1])}<line class="x" y1="${T}" y2="${H-B}" stroke="#9aa3b5" style="display:none"/></svg><div class="tip"></div></div>`;
- hover(el.querySelector(".ch"),n,X,W,i=>`<div class="mut">${dato(ch.d[i])}</div><div><b>${num(ch.c[i],2)}</b>luk</div><div class="mut">høj ${num(ch.h[i],2)}, lav ${num(ch.l[i],2)}</div>`)}
-const gain=p=>(p.side=="short"?-1:1)*(p.close/p.entry-1);
-const tags=s=>`<div style="margin-top:8px">${s.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`;
-const head=(k,t="")=>`<h2 class="bn" style="--c:${BOTS[k].c}">${BOTS[k].n}${t}</h2>`;
+const get=u=>inClaude?(packs??=pack().catch(()=>null)).then(p=>p&&p[u]||null):fetch("data/"+u+".json?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const tabs=[...document.querySelectorAll("nav button")];
+const show=b=>{tabs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$(x.dataset.t).hidden=!on});history.replaceState(null,"","#"+b.dataset.t);b.dispatchEvent(new Event("shown"))};
+tabs.forEach((b,i)=>{b.onclick=()=>show(b);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n)}}});
+const path=(v,X,Y)=>v.map((y,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(y).toFixed(1)).join("");
+// Alle bots i grå, den valgte i blå, S&P 500 i hvid.
+function lines(el,days,ser,sel,names,fmt,label){const small=(el.clientWidth||600)<620,W=small?420:900,H=small?270:340,L=54,R=10,T=10,B=26,n=days.length;
+ const all=Object.values(ser).flat();let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo||.01)*.06;lo-=pad;hi+=pad;
+ const X=i=>n<2?(L+W-R)/2:L+i/(n-1)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*m).find(k=>k>=raw);
+ let g="";for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#262c39"/><text x="${L-7}" y="${Y(v)+4}" text-anchor="end">${fmt(Math.abs(v)<1e-9?0:v)}</text>`;
+ const u=n<2?[0]:[0,n-1];g+=u.map((i,k)=>`<text x="${X(i)}" y="${H-6}" text-anchor="${n<2?"middle":k?"end":"start"}">${dato(days[i])}</text>`).join("");
+ const one=(k,c,w)=>`<path d="${path(ser[k],X,Y)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`+(n<6?ser[k].map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${w+1.5}" fill="${c}"/>`).join(""):"");
+ el.innerHTML=`<div class="leg"><span style="--c:#4f8cff">${esc(names[sel])}</span><span style="--c:#eceff5">S&amp;P 500</span><span style="--c:#4a5366">De andre</span></div><div class="ch"><svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(label)}" font-size="13" fill="#9aa3b5">${g}${Object.keys(ser).filter(k=>k!=sel&&k!="SPY").map(k=>one(k,"#4a5366",1.2)).join("")}${one("SPY","#eceff5",2)}${one(sel,"#4f8cff",3)}<line class="x" y1="${T}" y2="${H-B}" stroke="#9aa3b5" style="display:none"/></svg><div class="tip"></div></div>`;
+ const box=el.querySelector(".ch"),s=box.querySelector("svg"),t=box.querySelector(".tip"),l=box.querySelector(".x");let cur=n-1;
+ const at=i=>{cur=i=Math.max(0,Math.min(n-1,i));l.setAttribute("x1",X(i));l.setAttribute("x2",X(i));l.style.display="";t.innerHTML=`<div class="mut">${dato(days[i])}</div><div><b>${fmt(ser[sel][i],1)}</b> ${esc(names[sel])}</div><div><b>${fmt(ser.SPY[i],1)}</b> S&amp;P 500</div>`;t.style.display="block";const w=box.clientWidth,px=X(i)/W*w;t.style.left=(px>w/2?Math.max(0,px-t.offsetWidth-12):Math.min(w-t.offsetWidth,px+12))+"px"};
+ s.onpointermove=e=>{const r=s.getBoundingClientRect();at(n<2?0:Math.round(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*(n-1)))};const off=()=>{t.style.display="none";l.style.display="none"};s.onpointerleave=off;s.onblur=off;s.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();at(cur+d)}}}
 
 (async()=>{
-const [hist,st,an,tr,bt,le,rp]=await Promise.all(["history.json","state.json","analysis.json","trades.json","backtest.json","learning.json","reports.json"].map(get));
-if(inClaude&&!hist){$("stamp").textContent="Kunne ikke hente data. Åbn siden igen, mens du er logget ind.";return}
-const H=hist||[],s1=H.filter(e=>!e.season||e.season<2),s2=H.filter(e=>e.season>=2),live=!!(st&&st.start&&s2.length),last=s2[s2.length-1];
-const ser={A:[],B:[]};s2.forEach(e=>["A","B"].forEach(k=>ser[k].push(e.bots[k]?e.bots[k].equity/st.bots[k].start_equity-1:ser[k][ser[k].length-1]??0)));
-const now=k=>live?ser[k][ser[k].length-1]:0,eq=k=>{for(const e of [...H].reverse())if(e.bots[k])return e.bots[k].equity;return 1e5};
-$("stamp").textContent=live?`Sæson 2, startet ${dato(st.start.date)}. Opdateret ${new Date(last.time).toLocaleString("da-DK",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:"Sæson 2 starter ved næste handelsdag";
-$("duel").innerHTML=["A","B"].map(k=>`<div class="side" style="--c:${BOTS[k].c}"><div class="nm">${BOTS[k].n}</div><div class="pc">${pct(now(k),2)}</div><div class="mut">${num(eq(k))} USD i falske penge</div></div>`).join("")+`<div class="lead">${!live?"Begge starter på 0 % i den nye sæson.":Math.abs(now("A")-now("B"))<5e-5?"Det står lige.":`<b>${BOTS[now("A")>now("B")?"A":"B"].n}</b> fører med ${num(Math.abs(now("A")-now("B"))*100,2)} procentpoint.`}</div>`;
-const r1=s1.length?s1[s1.length-1]:null,f1=r1?`Sæson 1 med de gamle strategier sluttede ${dato(r1.time)}: Bot A ${pct(r1.bots.A.equity/1e5-1)}, Bot B ${pct(r1.bots.B.equity/1e5-1)}.`:"";
-if(live){$("live-note").textContent="Afkast siden sæsonstart. "+f1;const sp=s2.map(e=>e.spy?e.spy/st.start.spy-1:null);lines($("live"),s2.map(e=>e.time),{...ser,SPY:sp},v=>pct(v,Math.abs(v)<.1?1:0),"Afkast for begge bots og S&P 500 siden sæsonstart");
- const m={};s2.forEach((e,i)=>{m[e.time.slice(0,7)]=i});let p={A:0,B:0},w={A:0,B:0},cur=last.time.slice(0,7);
- const rows=Object.entries(m).map(([mo,i])=>{const r={};["A","B"].forEach(k=>{r[k]=(1+ser[k][i])/(1+p[k])-1;p[k]=ser[k][i]});const v=r.A===r.B?null:r.A>r.B?"A":"B";if(v&&mo!==cur)w[v]++;return `<tr><td>${new Date(mo+"-15").toLocaleDateString("da-DK",{month:"long",year:"numeric"})}</td><td class="${cls(r.A)}">${pct(r.A,2)}</td><td class="${cls(r.B)}">${pct(r.B,2)}</td><td>${mo===cur?"I gang":v?BOTS[v].n:"Uafgjort"}</td></tr>`}).reverse();
- $("months").innerHTML=`<p class="mut">Vundne måneder: ${BOTS.A.n} ${w.A}, ${BOTS.B.n} ${w.B}</p><table><tr><th>Måned</th><th>${BOTS.A.n}</th><th>${BOTS.B.n}</th><th>Vinder</th></tr>${rows.join("")}</table>`}
-else{$("live-note").textContent=f1;$("live").innerHTML='<p class="empty">Grafen begynder ved første handel i sæson 2.</p>';$("months").innerHTML='<p class="empty">Den første måned er ikke afgjort endnu.</p>'}
+const [hist,st,tr,rp,meta,ark,bt,ver]=await Promise.all(["history","state","trades","reports","meta","arkiv","backtest","versions"].map(get));
+if(!meta){$("stamp").textContent="Kunne ikke hente data. Åbn siden igen"+(inClaude?", mens du er logget ind.":".");return}
+const H=hist||[],live=!!(st&&st.start&&H.length),B=Object.fromEntries(meta.map(b=>[b.id,b])),names={...Object.fromEntries(meta.map(b=>[b.id,b.name])),SPY:"S&P 500"};
+const g=k=>live?st.bots[k].equity/1e4-1:0,order=meta.map(b=>b.id).sort((a,b)=>g(b)-g(a)),last=rp&&rp.length?rp[rp.length-1]:null;
+$("stamp").textContent=live?`Sæson 3, startet ${dato(st.start.date)}. Opdateret ${new Date(st.time).toLocaleString("da-DK",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:"Sæson 3 starter ved næste handelsdag";
+if(live&&g(order[0])>g(order[1]))$("lead").textContent=`${names[order[0]]} fører`;
+let sel=order[0];
+const days=H.map(h=>h.d),ser=Object.fromEntries([...meta.map(b=>b.id),"SPY"].map(k=>[k,H.map(h=>h.eq[k]/1e4-1)]));
+const rep=(r,b)=>`<dl><dt>Sådan gik det</dt><dd>${esc(r.went)}</dd><dt>Mine fejl</dt><dd>${esc(r.wrong)}</dd><dt>Det har jeg lært</dt><dd>${esc(r.learned)}</dd><dt>Det gør jeg nu</dt><dd>${esc(r.plan)}</dd></dl>`;
+function one(){const b=B[sel],s=live&&st.bots[sel],pos=s?Object.entries(s.pos).map(([k,p])=>({k,v:p.qty*p.px,r:Math.sign(p.qty)*(p.px/p.avg-1),short:p.qty<0})).sort((x,y)=>Math.abs(y.v)-Math.abs(x.v)):[];
+ $("one").innerHTML=`<h2 style="font-size:24px;font-weight:800">${esc(b.name)}</h2><p>${esc(b.idea)}</p><p class="mut sm" style="margin-top:6px">${esc(b.how)} ${esc(b.exits)}</p>${live?`<p style="font-size:38px;font-weight:800;font-stretch:80%;line-height:1.2;margin-top:12px" class="${cls(g(sel))}">${pct(g(sel),2)}</p><p class="mut sm">${num(s.equity)} USD. ${s.gross>.005?`${num(s.gross*100)} % er investeret${s.gross>1.01?", altså med lån eller short":""}.`:"Står i kontanter lige nu."}</p><div id="c1" style="margin-top:10px"></div><h3 style="margin-top:16px">Ejer nu</h3>${pos.length?`<div class="scr"><table><tr><th>Navn</th><th>Værdi</th><th>Resultat</th></tr>${pos.map(p=>`<tr><td>${esc(p.k)}${p.short?' <span class="tag" style="margin:0">Short</span>':""}</td><td>${num(Math.abs(p.v))} USD</td><td class="${cls(p.r)}">${pct(p.r,2)}</td></tr>`).join("")}</table></div>`:'<p class="empty">Ingenting. Venter på sit signal.</p>'}`:""}${last?`<h3 style="margin-top:16px">Seneste rapport</h3>${rep(last.bots[sel],b)}`:""}`;
+ if(live)lines($("c1"),days,ser,sel,names,(v,d)=>pct(v,d??(Math.max(...Object.values(ser).flat().map(Math.abs))<.05?1:0)),"Afkast for "+b.name+" mod S&P 500 og de andre")}
+const mx=Math.max(.001,...order.map(k=>Math.abs(g(k)))),spyRow=`<div class="spy"><span></span><span>S&amp;P 500 til sammenligning</span><span class="v">${pct(g("SPY"),2)}</span></div>`;
+function rank(){let done=!live;$("rank").innerHTML=order.map((k,i)=>{const v=g(k),pre=!done&&v<g("SPY")?(done=true,spyRow):"";return pre+`<button aria-pressed="${k==sel}" data-k="${k}"><span class="mut">${live?i+1:"·"}</span><span>${esc(names[k])}<span class="bar" style="display:block"><i style="${v<0?"right":"left"}:50%;width:${Math.abs(v)/mx*50}%;background:var(--${v<0?"down":"up"})"></i></span></span><span class="v ${cls(v)}">${pct(v,2)}</span></button>`}).join("")+(done?"":spyRow);
+ $("rank").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel=b.dataset.k;rank();one();$("rank").querySelector(`[data-k="${sel}"]`).focus({preventScroll:true});if(innerWidth<=760)$("one").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+rank();one();
 
-const M=(le||an||{}).macro;if(M){const n={medvind:"Økonomien giver medvind",blandet:"Økonomien er blandet",modvind:"Økonomien giver modvind"};$("w-h").textContent=n[M.level]||M.level;$("w-note").textContent=`${M.score} tjek er gode. Makro bestemmer, hvor meget der må investeres, ikke hvilke aktier.`;$("w").innerHTML=`<div class="chk">${M.checks.map(c=>`<div><b><span class="ic ${c.ok?"up":"down"}">${c.ok?"✓":"✕"}</span>${esc(c.name)}</b><span class="mut sm">${esc(c.text)}</span></div>`).join("")}</div>`}
-const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,rep=(r,k)=>`<div class="card">${head(k)}<h4>Sådan gik det</h4>${li(r.went)}<h4>Mine fejl</h4>${li(r.mistakes)}<h4>Det har jeg lært</h4>${li(r.learned)}<h4>Sådan bliver jeg bedre</h4>${li(r.plan)}${r.changed?`<p class="mut sm" style="margin-top:12px">${esc(r.changed)}</p>`:""}${r.ask?`<div class="ask"><b>Jeg har brug for hjælp</b><br>${esc(r.ask)}</div>`:""}</div>`;
-if(rp&&rp.length){const x=rp[rp.length-1];$("r-note").textContent=`Skrevet ${dato(x.date)}. Næste kommer lørdag.`;$("rep").innerHTML=["A","B"].map(k=>rep(x.bots[k],k)).join("")}else $("r-note").textContent="Den første rapport kommer lørdag.";
-if(le){const w=v=>v==0?"Sat på pause":v<1?"Halv vægt":v>1?"Ekstra vægt":"Normal";$("l").innerHTML=`<div class="card"><h2>Sådan lærer de</h2><p>Hver dag regner de efter, hvad der skete, når deres signaler kom de sidste to år. Egne handler tæller tredobbelt. Et signal får kun ny vægt, når forskellen er for stor til at være tilfældig. R er gevinsten målt i afstanden fra købskurs til stop. Short er på pause, indtil det har tjent penge i snit de sidste to år.</p></div><div class="two">${["A","B"].map(k=>{const b=le.bots[k];return b?`<div class="card">${head(k)}${[["long","Køb"],["short","Short"]].map(([q,t])=>{const x=b[q];return `<h4 style="margin:14px 0 0">${t}: ${x.ok?"i brug":"på pause"}</h4><p class="mut sm">${num(x.n)} eksempler, i snit ${num(x.base_r,2)} R</p><div class="scr"><table><tr><th>Signal</th><th>Gange</th><th>R</th><th>Vægt</th></tr>${x.signals.map(q=>`<tr><td>${esc(q.signal)}</td><td>${num(q.n)}</td><td>${num(q.r,2)}</td><td class="${q.weight>1?"up":q.weight<1?"down":"mut"}">${w(q.weight)}</td></tr>`).join("")}</table></div>`}).join("")}${Object.keys(b.quarantine).length?`<p class="sm" style="margin-top:10px"><b>I karantæne:</b> ${Object.entries(b.quarantine).map(([a,q])=>`${esc(a)} (${num(q.left)} dage)`).join(", ")}</p>`:""}</div>`:""}).join("")}</div>${rp&&rp.length>1?`<h2 style="margin:24px 0 10px">Tidligere rapporter</h2>${rp.slice(0,-1).reverse().map(x=>`<details class="card"><summary style="cursor:pointer;font-weight:600">${dato(x.date)}</summary><div class="two rep" style="margin:14px 0 0">${["A","B"].map(k=>rep(x.bots[k],k)).join("")}</div></details>`).join("")}`:""}`}else $("l").innerHTML='<p class="empty">Ingen læring endnu.</p>';
+if(last){$("r-note").textContent=`Skrevet ${dato(last.date)}. Næste kommer lørdag.`;$("reps").innerHTML=order.map(k=>`<div class="card"><h3>${esc(names[k])}</h3>${rep(last.bots[k],B[k])}</div>`).join("")}
+$("how").innerHTML=meta.map(b=>`<div class="card"><h3>${esc(b.name)}</h3><p style="margin-top:4px">${esc(b.idea)}</p><p class="mut sm" style="margin-top:8px">${esc(b.how)} ${esc(b.exits)}</p>${st||ver?`<p class="sm" style="margin-top:8px">Bruger nu: ${esc(b.text[live?st.bots[b.id].version:ver.bots[b.id].now])}</p>`:""}</div>`).join("");
+$("ark").innerHTML=(ark||[]).map(a=>`<p style="margin-top:8px">Sæson ${a.season}, sluttede ${dato(a.to)}: ${a.results.map(r=>`${esc(r[0])} ${pct(r[1])}`).join(", ")}</p>`).join("");
+const T=(tr||[]).slice(-120).reverse();
+$("tr").innerHTML=T.length?`<table><tr><th>Bot</th><th class="l">Handel</th><th>Beløb</th><th>Resultat</th></tr>${T.map(t=>`<tr><td class="w">${esc(names[t.bot]||t.bot)}<br><span class="mut">${dato(t.time)}</span></td><td class="l">${t.qty>0?"Køb":"Salg"} ${esc(t.s)}</td><td>${num(Math.abs(t.qty*t.px))} USD</td><td class="${t.pnl!=null?cls(t.pnl):"mut"}">${t.pnl!=null?num(t.pnl,2)+" USD":"-"}</td></tr>`).join("")}</table>`:'<p class="empty">Ingen handler endnu.</p>';
 
-if(an){$("g-note").innerHTML=`Kurser til og med ${dato(an.day)}. Lysestager: grøn og hul er en dag i plus, rød er en dag i minus. Lilla er 50-dages snit, gul er 200-dages snit, grå er Bollinger-bånd.${an.planned?" <b>Det her er en plan, ikke handler.</b> Den regnes om, før der handles.":""}`;
- for(const k of ["A","B"]){const b=an.bots[k];if(!b)continue;const d=document.createElement("div"),sold=new Set(b.sells.map(x=>x.symbol));const cards=[...b.positions.map(p=>({...p,t:"ejer"})),...b.buys.map(p=>({...p,t:"køb"}))];
- d.innerHTML=head(k)+(b.gross?`<p class="mut sm">${num(b.gross*100)} % af formuen er på spil lige nu${b.gross>1?", altså med lånte penge":""}.</p>`:"")+(cards.length?`<div class="pos">${cards.map(p=>`<div class="card"><div class="row"><h3>${esc(p.symbol)}${p.side=="short"?' <span class="tag">Short</span>':""}</h3><span class="${p.t=="ejer"?cls(gain(p)):"mut"}">${p.t=="ejer"?pct(gain(p))+(sold.has(p.symbol)?", lukkes":""):p.side=="short"?(an.planned?"Vil shorte":"Shortet nu"):an.planned?"Vil købe":"Købt nu"}</span></div><div class="c"></div>${tags(p.signals||[])}</div>`).join("")}</div>`:'<p class="empty">Ingen aktier lige nu.</p>')+(b.watch.length?`<p class="mut sm" style="margin:-10px 0 28px">Fravalgt i dag: ${b.watch.map(x=>`${esc(x.symbol)}${x.side=="short"?" short":""} (${esc(x.no)})`).join(", ")}</p>`:"");
- $("g").append(d);d.querySelectorAll(".c").forEach((e,i)=>candles(e,cards[i].chart,{stop:cards[i].stop,entry:cards[i].entry,bot:k,side:cards[i].side},cards[i].symbol))}}
-else $("g").innerHTML='<p class="empty">Ingen analyse endnu.</p>';
-
-$("h").innerHTML=["A","B"].map(k=>{const t=(tr||[]).filter(x=>x.bot==k),w=t.filter(x=>x.ret>0).length,log=s2.filter(e=>e.bots[k]&&e.bots[k].trades.length).slice(-10).reverse();
- return `<div class="card">${head(k)}<p class="mut">${t.length?`${t.length} afsluttede handler, ${num(w/t.length*100)} % med gevinst, i alt ${t.reduce((a,x)=>a+x.pnl,0)>0?"+":""}${num(t.reduce((a,x)=>a+x.pnl,0))} USD`:"Ingen afsluttede handler endnu"}</p>${log.length?`<div class="scr"><table><tr><th>Handel</th><th class="l">Hvorfor</th></tr>${log.map(e=>e.bots[k].trades.map(x=>`<tr><td style="white-space:nowrap"><b>${{"KØB":"Køb","SHORT":"Short","DÆK":"Luk short"}[x.side]||"Salg"}: ${num(Math.abs(x.qty))} ${esc(x.symbol)}</b><br><span class="mut">${dato(e.time)}</span></td><td class="l">${esc(x.why)}</td></tr>`).join("")).join("")}</table></div>`:""}</div>`}).join("");
-
-if(bt&&bt.stats){const S=bt.stats,row=(t,f)=>`<tr><td>${t}</td>${["A","B","SPY"].map(k=>`<td>${f(S[k])??"-"}</td>`).join("")}</tr>`,th=`<th>${BOTS.A.n}</th><th>${BOTS.B.n}</th><th>S&amp;P 500</th>`;
- const best=["A","B"].filter(k=>S[k].total>S.SPY.total);
- $("t").innerHTML=`<div class="card"><h2>${best.length==2?"Begge slog S&amp;P 500":best.length?BOTS[best[0]].n+" slog S&amp;P 500, den anden gjorde ikke":"Ingen af dem slog S&amp;P 500"}</h2><p class="mut">Hvad 100.000 USD var blevet til fra ${dato(bt.from)} til ${dato(bt.to)}, med 0,05-0,1 % i omkostning pr. handel og 6,25 % i rente på lån.</p><div id="bt"></div></div>
- <div class="card"><h2>Tallene</h2><div class="scr"><table><tr><th></th>${th}</tr>${row("Samlet afkast",s=>pct(s.total,0))}${row("Afkast pr. år",s=>pct(s.cagr))}${row("Største fald undervejs",s=>pct(s.maxdd))}${row("Afkast ift. udsving (Sharpe)",s=>num(s.sharpe,2))}${row("Handler",s=>s.trades?num(s.trades):null)}${row("Handler med gevinst",s=>s.winrate?num(s.winrate*100)+" %":null)}${row("Dage pr. handel",s=>s.avg_days?num(s.avg_days):null)}${row("Short-handler",s=>s.shorts!=null?num(s.shorts):null)}${row("Uden for kernen",s=>s.outside!=null?num(s.outside):null)}</table></div></div>
- <div class="card"><h2>År for år</h2><div class="scr"><table><tr><th>År</th>${th}</tr>${Object.keys(bt.years.SPY).map(y=>`<tr><td>${y}</td>${["A","B","SPY"].map(k=>`<td class="${cls(bt.years[k][y])}">${pct(bt.years[k][y])}</td>`).join("")}</tr>`).join("")}</table></div></div>
- ${bt.before&&bt.before.A?`<div class="card"><h2>Hvad gjorde de friere regler?</h2><p class="mut">Samlet afkast og største fald undervejs.</p><div class="scr"><table><tr><th></th><th>Gamle regler</th><th>Nye regler</th></tr>${["A","B"].map(k=>`<tr><td>${BOTS[k].n}</td><td>${pct(bt.before[k].total,0)}<br><span class="mut">${pct(bt.before[k].maxdd,0)}</span></td><td>${pct(S[k].total,0)}<br><span class="mut">${pct(S[k].maxdd,0)}</span></td></tr>`).join("")}</table></div></div>`:""}
- <div class="card"><h2>Læs det med forbehold</h2><p class="mut">Kernen på 50 aktier er valgt i dag, fordi de er store nu, og det pynter på fortiden. Aktierne uden for kernen er valgt, som markedet så ud dengang, og de trak resultatet ned. Testen handler én gang om dagen, mens botterne nu ser på markedet hver time, så den del er ikke testet. Omkring 160 varianter er prøvet i alt. De rigtige resultater er dem i Duellen.</p></div>`;
- const sec=$("test"),draw=()=>{const cs=bt.curves,m={A:{},B:{},SPY:{}};for(const k in m)cs[k].forEach(([d,v])=>m[k][d]=v);const ds=cs.SPY.map(x=>x[0]);lines($("bt"),ds,{A:ds.map(d=>m.A[d]??null),B:ds.map(d=>m.B[d]??null),SPY:ds.map(d=>m.SPY[d])},v=>num(v/1000)+"k","Test på historiske kurser")};
- if(!sec.hidden)draw();document.querySelector('[data-t="test"]').addEventListener("click",draw)}
-else $("t").innerHTML='<p class="empty">Testen er ikke kørt endnu.</p>';
+if(bt){const S=bt.stats,o=meta.map(b=>b.id).sort((a,b)=>S[b].total-S[a].total),beat=o.filter(k=>S[k].total>S.SPY.total);let ts=o[0];const c={};for(const k in bt.curves)c[k]=bt.curves[k].map(v=>v/1e4-1);
+ $("t").innerHTML=`<div class="card"><h2>${beat.length?`${beat.length} af 15 slog S&amp;P 500`:"Ingen af de 15 slog S&amp;P 500"}</h2><p class="mut">Samlet afkast fra ${dato(bt.from)} til ${dato(bt.to)}, med omkostninger og renter. Tryk på en bot i tabellen for at se dens kurve.</p><div id="tc"></div></div><div class="card"><div class="scr"><table><tr><th>Bot</th><th>I alt</th><th>Pr. år</th><th>Største fald</th></tr>${[...o,"SPY"].sort((a,b)=>S[b].total-S[a].total).map(k=>`<tr${k=="SPY"?' style="color:var(--mut)"':""}><td class="w">${k=="SPY"?"S&amp;P 500":`<button data-k="${k}" style="padding:6px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px">${esc(names[k])}</button>`}</td><td class="${cls(S[k].total)}">${pct(S[k].total,0)}</td><td>${pct(S[k].cagr)}</td><td>${pct(S[k].maxdd,0)}</td></tr>`).join("")}</table></div></div><div class="card"><h2>Læs det med forbehold</h2><p class="mut">Strategierne er kendte fra bøger og forskning, og mange har virket bedre før, end de gør nu. Reglerne er ikke skruet til efter testen. Aktielisterne er lavet, som markedet så ud dengang, men Parhandleren bruger en liste fra i dag, og det pynter. Natteravnen køber i testen præcis ved lukketid, men i virkeligheden cirka en halv time før. De rigtige resultater er dem i Stilling.</p></div>`;
+ const draw=()=>lines($("tc"),bt.dates,c,ts,names,(v,d)=>pct(v,0),"Test på fortiden for "+names[ts]);
+ $("t").querySelectorAll("button").forEach(b=>b.onclick=()=>{ts=b.dataset.k;draw();$("tc").scrollIntoView({block:"center"})});
+ tabs[4].addEventListener("shown",draw);if(!$("test").hidden)draw()}else $("t").innerHTML='<p class="empty">Testen er ikke kørt endnu.</p>';
 })();
+const start=tabs.find(b=>"#"+b.dataset.t==location.hash);if(start)show(start);
+addEventListener("hashchange",()=>{const b=tabs.find(b=>"#"+b.dataset.t==location.hash);if(b)show(b)});
+}
 </script>
 </body>
 </html>
