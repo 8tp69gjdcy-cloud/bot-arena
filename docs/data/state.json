@@ -104,7 +104,7 @@
     },
     "MCD": {
      "qty": 71,
-     "entry": 289.79,
+     "entry": 289.48,
      "stop": 268.06797780656814,
      "stop0": 268.06797780656814,
      "atr": 4.344404438686378,
@@ -117,7 +117,8 @@
       "MACD positiv",
       "RSI 66: styrke uden overophedning"
      ],
-     "level": "medvind"
+     "level": "medvind",
+     "high": 289.7849
     }
    }
   },

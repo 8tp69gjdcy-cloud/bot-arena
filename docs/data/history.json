@@ -500,12 +500,12 @@
   }
  },
  {
-  "time": "2026-12-30T15:31Z",
+  "time": "2026-12-30T16:28Z",
   "season": 2,
-  "spy": 736.29,
+  "spy": 732.58,
   "bots": {
    "A": {
-    "equity": 103065.15,
+    "equity": 102934.8,
     "positions": [
      "CSCO",
      "ICE",
@@ -524,7 +524,7 @@
     ]
    },
    "B": {
-    "equity": 103189.04,
+    "equity": 103016.86,
     "positions": [
      "COP",
      "COST",
