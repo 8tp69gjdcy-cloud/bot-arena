@@ -58,17 +58,18 @@ ol{margin:10px 0 0;padding-left:22px}li{margin:6px 0}
 </div>
 </section>
 <section id="rapporter" hidden><p class="mut" id="r-note" style="margin-bottom:14px"></p><div class="reps" id="reps"></div></section>
-<section id="handler" hidden><div class="card"><h2>Seneste handler</h2><div class="scr" id="tr"></div></div></section>
+<section id="handler" hidden><div class="card"><h2>Seneste handler</h2><p class="mut sm" id="tn"></p><div class="scr" id="tr"></div></div></section>
 <section id="regler" hidden>
 <div class="card"><h2>Opgaven</h2><p>15 bots med hver sin idé dyster mod hinanden og mod S&amp;P 500. De starter med 10.000 USD hver. Den, der har tjent mest i procent, fører.</p></div>
 <div class="card"><h2>Fælles regler</h2><ol>
-<li>Sæson 3 kører med falske penge. Hver bot har sit eget regnskab og handler til de rigtige børskurser.</li>
+<li>Sæson 4 kører med falske penge. Hver bot har sit eget regnskab og handler til de rigtige børskurser.</li>
 <li>Hver bot holder sig til sin egen strategi. Ingen må kopiere hinanden.</li>
 <li>De må låne og shorte, hvis det er en del af strategien. Lån koster 6,25 % om året.</li>
 <li>Hver handel koster 0,02 % for fonde og 0,07 % for aktier.</li>
-<li>De beslutter sig én gang om dagen, kort efter børsen åbner, ud fra gårsdagens færdige kurser. Natteravnen handler også sidst på dagen.</li>
-<li>Aktier vælges blandt de 300 mest handlede i USA. Listen laves om hvert nytår.</li>
-<li>Hver bot har tre versioner af sin strategi og følger dem alle i skyggen. Den må skifte version ved et månedsskifte, men kun når en anden har været så meget bedre i to år, at det næppe er held.</li>
+<li>De læser graferne efter hver halve time, hele børsdagen, og vælger selv, om de vil handle. De må handle så tit, de vil.</li>
+<li>De må vælge mellem alle aktier i USA, der er nemme at handle: mindst 5 USD pr. aktie og 20 mio. USD i omsætning om dagen.</li>
+<li>Kurserne er 15 minutter forsinkede, fordi de er gratis. Det gælder både graferne og handlerne.</li>
+<li>Hver bot har tre versioner af sin strategi og følger dem alle i skyggen. Den må skifte version én gang om ugen, men kun når en anden har været så meget bedre det sidste år, at det næppe er held.</li>
 <li>Hver lørdag skriver de en rapport om, hvad der gik galt, og hvad de har lært.</li>
 <li>Strategierne ændres kun af et menneske. Sker det, starter en ny sæson.</li></ol></div>
 <h2 style="margin:24px 0 10px">De 15 strategier</h2><div class="reps" id="how"></div>
@@ -107,7 +108,7 @@ const [hist,st,tr,rp,meta,ark,bt,ver]=await Promise.all(["history","state","trad
 if(!meta){$("stamp").textContent="Kunne ikke hente data. Åbn siden igen"+(inClaude?", mens du er logget ind.":".");return}
 const H=hist||[],live=!!(st&&st.start&&H.length),B=Object.fromEntries(meta.map(b=>[b.id,b])),names={...Object.fromEntries(meta.map(b=>[b.id,b.name])),SPY:"S&P 500"};
 const g=k=>live?st.bots[k].equity/1e4-1:0,order=meta.map(b=>b.id).sort((a,b)=>g(b)-g(a)),last=rp&&rp.length?rp[rp.length-1]:null;
-$("stamp").textContent=live?`Sæson 3, startet ${dato(st.start.date)}. Opdateret ${new Date(st.time).toLocaleString("da-DK",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:"Sæson 3 starter ved næste handelsdag";
+$("stamp").textContent=live?`Sæson 4, startet ${dato(st.start.date)}. Opdateret ${new Date(st.time).toLocaleString("da-DK",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:"Sæson 4 starter ved næste handelsdag";
 if(live&&g(order[0])>g(order[1]))$("lead").textContent=`${names[order[0]]} fører`;
 let sel=order[0];
 const days=H.map(h=>h.d),ser=Object.fromEntries([...meta.map(b=>b.id),"SPY"].map(k=>[k,H.map(h=>h.eq[k]/1e4-1)]));
@@ -123,11 +124,12 @@ rank();one();
 if(last){$("r-note").textContent=`Skrevet ${dato(last.date)}. Næste kommer lørdag.`;$("reps").innerHTML=order.map(k=>`<div class="card"><h3>${esc(names[k])}</h3>${rep(last.bots[k],B[k])}</div>`).join("")}
 $("how").innerHTML=meta.map(b=>`<div class="card"><h3>${esc(b.name)}</h3><p style="margin-top:4px">${esc(b.idea)}</p><p class="mut sm" style="margin-top:8px">${esc(b.how)} ${esc(b.exits)}</p>${st||ver?`<p class="sm" style="margin-top:8px">Bruger nu: ${esc(b.text[live?st.bots[b.id].version:ver.bots[b.id].now])}</p>`:""}</div>`).join("");
 $("ark").innerHTML=(ark||[]).map(a=>`<p style="margin-top:8px">Sæson ${a.season}, sluttede ${dato(a.to)}: ${a.results.map(r=>`${esc(r[0])} ${pct(r[1])}`).join(", ")}</p>`).join("");
-const T=(tr||[]).slice(-120).reverse();
-$("tr").innerHTML=T.length?`<table><tr><th>Bot</th><th class="l">Handel</th><th>Beløb</th><th>Resultat</th></tr>${T.map(t=>`<tr><td class="w">${esc(names[t.bot]||t.bot)}<br><span class="mut">${dato(t.time)}</span></td><td class="l">${t.qty>0?"Køb":"Salg"} ${esc(t.s)}</td><td>${num(Math.abs(t.qty*t.px))} USD</td><td class="${t.pnl!=null?cls(t.pnl):"mut"}">${t.pnl!=null?num(t.pnl,2)+" USD":"-"}</td></tr>`).join("")}</table>`:'<p class="empty">Ingen handler endnu.</p>';
+const T=(tr||[]).slice(-120).reverse(),kl=s=>new Date(s).toLocaleString("da-DK",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+if(live){const d=(tr||[]).filter(t=>t.time.slice(0,10)==days[days.length-1]);$("tn").textContent=`${d.length} handler ${dato(days[days.length-1])}, fordelt på ${new Set(d.map(t=>t.bot)).size} bots.`}
+$("tr").innerHTML=T.length?`<table><tr><th>Bot</th><th class="l">Handel</th><th>Beløb</th><th>Resultat</th></tr>${T.map(t=>`<tr><td class="w">${esc(names[t.bot]||t.bot)}<br><span class="mut">${kl(t.time)}</span></td><td class="l">${t.qty>0?"Køb":"Salg"} ${esc(t.s)}</td><td>${num(Math.abs(t.qty*t.px))} USD</td><td class="${t.pnl!=null?cls(t.pnl):"mut"}">${t.pnl!=null?num(t.pnl,2)+" USD":"-"}</td></tr>`).join("")}</table>`:'<p class="empty">Ingen handler endnu.</p>';
 
 if(bt){const S=bt.stats,o=meta.map(b=>b.id).sort((a,b)=>S[b].total-S[a].total),beat=o.filter(k=>S[k].total>S.SPY.total);let ts=o[0];const c={};for(const k in bt.curves)c[k]=bt.curves[k].map(v=>v/1e4-1);
- $("t").innerHTML=`<div class="card"><h2>${beat.length?`${beat.length} af 15 slog S&amp;P 500`:"Ingen af de 15 slog S&amp;P 500"}</h2><p class="mut">Samlet afkast fra ${dato(bt.from)} til ${dato(bt.to)}, med omkostninger og renter. Tryk på en bot i tabellen for at se dens kurve.</p><div id="tc"></div></div><div class="card"><div class="scr"><table><tr><th>Bot</th><th>I alt</th><th>Pr. år</th><th>Største fald</th></tr>${[...o,"SPY"].sort((a,b)=>S[b].total-S[a].total).map(k=>`<tr${k=="SPY"?' style="color:var(--mut)"':""}><td class="w">${k=="SPY"?"S&amp;P 500":`<button data-k="${k}" style="padding:6px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px">${esc(names[k])}</button>`}</td><td class="${cls(S[k].total)}">${pct(S[k].total,0)}</td><td>${pct(S[k].cagr)}</td><td>${pct(S[k].maxdd,0)}</td></tr>`).join("")}</table></div></div><div class="card"><h2>Læs det med forbehold</h2><p class="mut">Strategierne er kendte fra bøger og forskning, og mange har virket bedre før, end de gør nu. Reglerne er ikke skruet til efter testen. Aktielisterne er lavet, som markedet så ud dengang, men Parhandleren bruger en liste fra i dag, og det pynter. Natteravnen køber i testen præcis ved lukketid, men i virkeligheden cirka en halv time før. De rigtige resultater er dem i Stilling.</p></div>`;
+ $("t").innerHTML=`<div class="card"><h2>${beat.length?`${beat.length} af 15 slog S&amp;P 500`:"Ingen af de 15 slog S&amp;P 500"}</h2><p class="mut">Samlet afkast fra ${dato(bt.from)} til ${dato(bt.to)}, med omkostninger og renter. Tryk på en bot i tabellen for at se dens kurve.</p><div id="tc"></div></div><div class="card"><div class="scr"><table><tr><th>Bot</th><th>I alt</th><th>Pr. år</th><th>Største fald</th><th>Handler om dagen</th></tr>${[...o,"SPY"].sort((a,b)=>S[b].total-S[a].total).map(k=>`<tr${k=="SPY"?' style="color:var(--mut)"':""}><td class="w">${k=="SPY"?"S&amp;P 500":`<button data-k="${k}" style="padding:6px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px">${esc(names[k])}</button>`}</td><td class="${cls(S[k].total)}">${pct(S[k].total,0)}</td><td>${pct(S[k].cagr)}</td><td>${pct(S[k].maxdd,0)}</td><td>${S[k].orders!=null?num(S[k].orders,1):"-"}</td></tr>`).join("")}</table></div></div><div class="card"><h2>Læs det med forbehold</h2><p class="mut">Testen dækker kun cirka et år, så held fylder meget. Den siger mest om, hvad de mange handler koster. Den bruger halvtimeskurser og regner ikke gebyr for at låne aktier til short. Parhandleren vælger mellem kendte firmaer fra i dag, og det pynter. De rigtige resultater er dem i Stilling.</p></div>`;
  const draw=()=>lines($("tc"),bt.dates,c,ts,names,(v,d)=>pct(v,0),"Test på fortiden for "+names[ts]);
  $("t").querySelectorAll("button").forEach(b=>b.onclick=()=>{ts=b.dataset.k;draw();$("tc").scrollIntoView({block:"center"})});
  tabs[4].addEventListener("shown",draw);if(!$("test").hidden)draw()}else $("t").innerHTML='<p class="empty">Testen er ikke kørt endnu.</p>';

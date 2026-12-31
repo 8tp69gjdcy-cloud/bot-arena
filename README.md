@@ -12,8 +12,8 @@ Regnskaberne er virtuelle: botterne sender ingen ordrer til en børs. De handler
 |---|---|
 | `bots/strategies.py` | De 15 strategier |
 | `bots/book.py` | Regnskabet: køb, salg, omkostninger og renter. Samme kode i test og dagligt |
-| `bots/data.py`, `scan.py`, `fred.py`, `alpaca.py` | Kurser, aktielister og økonomiske tal |
-| `bots/run.py` | Den daglige kørsel, cirka hver time mens børsen er åben |
+| `bots/data.py`, `scan.py`, `alpaca.py` | Grafer og aktielister |
+| `bots/run.py` | Kører hele børsdagen og lader botterne beslutte sig efter hver halve time |
 | `bots/learn.py` | Hvornår en bot må skifte version |
 | `bots/backtest.py` | Test på fortiden, hver lørdag |
 | `bots/report.py` | Ugerapporterne |

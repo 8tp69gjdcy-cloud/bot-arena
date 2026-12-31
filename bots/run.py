@@ -3,7 +3,7 @@
 Regnskaberne er virtuelle: hver bot har 10.000 USD i falske penge og handler til de rigtige kurser.
 Gratis kurser er 15 minutter forsinkede. Beslutninger og handler bruger samme forsinkede ur, så ingen kender fremtiden.
 
-python bots/run.py --check   tjekker kun, at der kan hentes kurser
+python bots/run.py --check   prøver det hele på seneste handelsdag uden at gemme noget
 """
 import json
 import os
@@ -172,10 +172,29 @@ def step(api, day, n):
     return True
 
 
+def check(api):
+    """Prøver det hele på seneste handelsdag uden at gemme noget: henter graferne og spørger alle bots."""
+    began, sessions = time.time(), api.calendar(400, 40)
+    today = datetime.now(NY).strftime("%Y-%m-%d")
+    k = max(i for i, s in enumerate(sessions) if s["date"] < today)
+    print("Kurser:", api.today(["SPY"]), "| næste handelsdag:", sessions[k + 1], flush=True)
+    day = Day(api, sessions, k, set())
+    print(f"Hentet på {time.time() - began:.0f} sekunder", flush=True)
+    G = day.charts(day.closed())
+    print(f"{G.ok(len(G.C) - 1).sum()} aktier er nemme at handle. Sidste graf {G.times[-1]}, {time.time() - began:.0f} sekunder", flush=True)
+    for b in BOTS.values():
+        mem, n, x = {}, 0, None
+        for t in range(day.old, len(G.C)):
+            y = b.decide(G, t, b.versions[0], mem)
+            x, n = (x, n) if y is None else (y, n + 1)
+        json.dumps(mem)
+        print(f"{b.name}: skiftede {n} gange den dag, til sidst {x}", flush=True)
+
+
 def main():
     began, api = time.time(), Alpaca("ALPACA_A_KEY", "ALPACA_A_SECRET")
     if "--check" in sys.argv:
-        print("Kurser:", api.today(["SPY"]), "næste handelsdage:", api.calendar(0, 7))
+        check(api)
         return
     sessions = api.calendar(400, 40)
     today = datetime.now(NY).strftime("%Y-%m-%d")
