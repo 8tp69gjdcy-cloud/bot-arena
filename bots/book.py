@@ -3,7 +3,7 @@ import math
 
 START = 10_000.0
 LOAN = 0.0625           # årlig rente på lånte penge (Alpacas sats)
-SMALL = 0.01            # ændringer under 1 % af formuen er ikke en handel værd
+SMALL = 0.02            # ændringer under 2 % af formuen er ikke en handel værd
 ETF_COST, STOCK_COST = 0.0002, 0.0007   # spread og glidning pr. handel
 
 

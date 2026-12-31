@@ -1,5 +1,5 @@
 """Ugerapport fra hver bot: hvordan gik det, hvad gik galt, hvad har den lært, og hvad gør den nu.
-Alt er regnet ud fra data. Lover en bot at skifte version, sker det automatisk ved næste månedsskifte.
+Alt er regnet ud fra data. Lover en bot at skifte version, sker det automatisk fra næste handelsdag.
 Skriver også meta.json med beskrivelsen af hver bot til dashboardet."""
 import json
 from datetime import datetime, timezone
@@ -43,12 +43,12 @@ def write(k, bot, state, history, trades, ver, test, since):
     best = max(range(3), key=lambda x: cmp_[x]["year"])
     name = lambda x: f"»{bot.text[x]}«"
     if best == using:
-        r["learned"] = f"Min version {name(using)} har været den bedste af mine tre de sidste to år med {pct(cmp_[using]['year'])} om året."
+        r["learned"] = f"Min version {name(using)} har været den bedste af mine tre det sidste år med {pct(cmp_[using]['year'])} om året."
     else:
-        r["learned"] = f"Version {name(best)} har givet {pct(cmp_[best]['year'])} om året de sidste to år mod {pct(cmp_[using]['year'])} for min egen, {name(using)}."
+        r["learned"] = f"Version {name(best)} har givet {pct(cmp_[best]['year'])} om året det sidste år mod {pct(cmp_[using]['year'])} for min egen, {name(using)}."
         if now != best:
             r["learned"] += " Forskellen er for usikker til at stole på."
-    r["plan"] = f"Jeg skifter til {name(now)} ved næste månedsskifte." if now != using else f"Jeg bliver ved med {name(using)}."
+    r["plan"] = f"Jeg skifter til {name(now)} fra næste handelsdag." if now != using else f"Jeg bliver ved med {name(using)}."
     if test["total"] < 0:
         r["plan"] += " Pas på: jeg tabte penge i testen på fortiden."
     return r

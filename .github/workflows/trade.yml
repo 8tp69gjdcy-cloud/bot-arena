@@ -2,7 +2,7 @@ name: Kør bots
 
 on:
   schedule:
-    - cron: "47 14-20 * * 1-5"   # hver time, mens USA-markedet er åbent. Er børsen lukket, sker der intet
+    - cron: "23 13-20 * * 1-5"   # kørslen varer hele børsdagen. De senere tider tager over, hvis den første stopper
   workflow_dispatch:
 
 permissions:
@@ -15,22 +15,18 @@ concurrency:
 jobs:
   trade:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests numpy
-      - name: Opdater de 15 bots (falske penge)
+      - run: |
+          git config user.name "bot-arena"
+          git config user.email "bot-arena@users.noreply.github.com"
+      - name: Kør de 15 bots (falske penge), og gem efter hver halve time
         env:
           ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
           ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
-        run: python bots/run.py
-      - name: Gem historik
-        if: always()
-        run: |
-          git config user.name "bot-arena"
-          git config user.email "bot-arena@users.noreply.github.com"
-          git add docs/data
-          git diff --cached --quiet || git commit -m "Dagens resultater"
-          git push
+        run: python -u bots/run.py

@@ -2,9 +2,11 @@
 import os
 import re
 import time
-from datetime import datetime, timedelta
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import requests
 
 PAPER_URL = "https://paper-api.alpaca.markets"  # hardkodet: ingen rigtige penge
@@ -22,10 +24,15 @@ class Alpaca:
         self.s.headers.update({"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret})
 
     def _req(self, method, base, path, **kw):
-        for attempt in range(4):
-            r = self.s.request(method, base + path, timeout=30, **kw)
-            if r.status_code == 429:
-                time.sleep(2 ** attempt)
+        for attempt in range(9):
+            try:
+                r = self.s.request(method, base + path, timeout=60, **kw)
+            except requests.RequestException as e:
+                print("Prøver igen:", type(e).__name__)
+                time.sleep(min(2 ** attempt, 20))
+                continue
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(min(2 ** attempt, 20))
                 continue
             if r.status_code >= 400:
                 raise RuntimeError(f"{method} {path}: {r.status_code} {r.text[:300]}")
@@ -43,38 +50,55 @@ class Alpaca:
     def clock(self):
         return self._req("GET", PAPER_URL, "/v2/clock")
 
-    def calendar(self, days):
-        """De næste handelsdage fra og med i dag (New York-tid)."""
+    def calendar(self, back, ahead):
+        """Handelsdage fra `back` dage siden til `ahead` dage frem: [{date, open, close}] i New York-tid."""
         ny = datetime.now(ZoneInfo("America/New_York"))
-        q = self._req("GET", PAPER_URL, "/v2/calendar", params={"start": ny.strftime("%Y-%m-%d"), "end": (ny + timedelta(days=days)).strftime("%Y-%m-%d")})
-        return [x["date"] for x in q]
+        q = self._req("GET", PAPER_URL, "/v2/calendar", params={"start": (ny - timedelta(days=back)).strftime("%Y-%m-%d"), "end": (ny + timedelta(days=ahead)).strftime("%Y-%m-%d")})
+        return [{k: x[k] for k in ("date", "open", "close")} for x in q]
 
     # --- kursdata ---
     def assets(self, status="active"):
         return self._req("GET", PAPER_URL, "/v2/assets", params={"status": status, "asset_class": "us_equity"})
 
-    def daily_bars(self, symbols, start, end=None):
-        """{symbol: {d, o, h, l, c, v}} med FÆRDIGE dagskurser (til og med i går, New York-tid)."""
-        ny = datetime.now(ZoneInfo("America/New_York"))
-        end = end or (ny - timedelta(days=1)).strftime("%Y-%m-%d")
-        out = {}
-        for k in range(0, len(symbols), 150):
-            self._chunk(list(symbols[k:k + 150]), start, end, out)
-        return out
+    def grid(self, symbols, keys, frame):
+        """Færdige kurser som tabeller (O, C, V) med en række pr. nøgle og en kolonne pr. aktie. Kurser under 16 minutter gamle er ikke gratis."""
+        n = 10 if frame == "1Day" else 16
+        row, size = {k: i for i, k in enumerate(keys)}, 100 if frame == "1Day" else 40
+        M = [np.full((len(keys), len(symbols)), np.nan, np.float32) for _ in range(3)]
+        col = {s: k for k, s in enumerate(symbols)}
+        end = datetime.now(timezone.utc) - timedelta(minutes=16)
+        if frame == "1Day":
+            stop = keys[-1]
+        else:
+            stop = min(datetime.fromisoformat(keys[-1] + "+00:00") + timedelta(minutes=29), end).strftime("%Y-%m-%dT%H:%M:%SZ")
+        start = keys[0] if frame == "1Day" else keys[0] + ":00Z"
 
-    def _chunk(self, symbols, start, end, out):
-        for feed in ("sip", "iex"):  # sip = alle børser; iex er reserven
-            part = {s: {k: [] for k in "dohlcv"} for s in symbols}
-            try:
-                self._fetch(symbols, start, end, feed, part)
-                out.update(part)
-                return
-            except RuntimeError as e:
-                bad = re.search(r"invalid symbol: ([A-Za-z0-9./_-]+)", str(e))
-                if bad and bad.group(1) in symbols:
-                    return self._chunk([s for s in symbols if s != bad.group(1)], start, end, out)
-                if feed == "iex" or not any(k in str(e) for k in (" 403 ", " 422 ")):
-                    raise
+        def part(names):
+            token = None
+            while names:
+                q = {"symbols": ",".join(names), "timeframe": frame, "start": start, "end": stop, "adjustment": "all", "feed": "sip", "limit": 10000}
+                if token:
+                    q["page_token"] = token
+                try:
+                    data = self._req("GET", DATA_URL, "/v2/stocks/bars", params=q)
+                except RuntimeError as e:
+                    bad = re.search(r"invalid symbol: ([A-Za-z0-9./_-]+)", str(e))
+                    if not bad or bad.group(1) not in names:
+                        raise
+                    names, token = [s for s in names if s != bad.group(1)], None
+                    continue
+                for s, bars in (data.get("bars") or {}).items():
+                    k = col[s]
+                    for b in bars:
+                        i = row.get(b["t"][:n])
+                        if i is not None:
+                            M[0][i, k], M[1][i, k], M[2][i, k] = b["o"], b["c"], b["v"]
+                token = data.get("next_page_token")
+                if not token:
+                    return
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(part, [list(symbols[k:k + size]) for k in range(0, len(symbols), size)]))
+        return M
 
     def today(self, symbols):
         """Dagens kurser indtil nu: {symbol: {o, h, l, c, v, d}}. Helst alle børser, 15 min. forsinket."""
@@ -93,20 +117,3 @@ class Alpaca:
                 if feed == "iex":
                     raise
                 print("Skifter til iex:", str(e)[:120])
-
-    def _fetch(self, symbols, start, end, feed, out):
-        token = None
-        while True:
-            params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start, "end": end,
-                      "adjustment": "all", "feed": feed, "limit": 10000}
-            if token:
-                params["page_token"] = token
-            data = self._req("GET", DATA_URL, "/v2/stocks/bars", params=params)
-            for sym, bars in (data.get("bars") or {}).items():
-                for b in bars:
-                    out[sym]["d"].append(b["t"][:10])
-                    for k in "ohlcv":
-                        out[sym][k].append(float(b[k]))
-            token = data.get("next_page_token")
-            if not token:
-                return

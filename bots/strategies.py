@@ -1,212 +1,237 @@
-"""15 forskellige strategier. Hver er en funktion af det, der var kendt ved lukketid på dag i.
+"""15 forskellige strategier. Alle kigger på graferne efter hver halve time og vælger selv, om de vil handle.
 
-decide(D, i, p, mem, first) -> {symbol: andel af formuen} eller None (ingen ændring)
-  D     alle kurser (se data.py)      p      den version, botten bruger lige nu
-  mem   bottens egen hukommelse       first  True første gang: find startpositionen
+decide(G, t, p, mem) -> {symbol: andel af formuen} eller None (ingen ændring)
+  G     alle grafer (se data.py)      t      den sidste færdige halve time
+  p     den version, botten bruger    mem    bottens egen hukommelse (skal kunne gemmes som JSON)
 Hver strategi har tre versioner. Den første er standard; botten skifter kun ved stærkt bevis (se learn.py).
+Handler koster, så alle har en margen: et lille udsving er ikke nok til at skifte mening. En dag er 13 halve timer.
 """
 import numpy as np
 
-STOCKS = "stocks"
 SECTORS = ["XLK", "XLF", "XLV", "XLE", "XLP", "XLY", "XLI", "XLC", "XLB", "XLU", "XLRE"]
-ETFS = sorted({"SPY", "EFA", "AGG", "BIL", "IEF", "TLT", "GLD", "DBC", "VNQ", "HYG", "QQQ", *SECTORS})
+MARKETS = ["SPY", "QQQ", "IWM", "EFA", "EEM", "GLD", "TLT"]
+ETFS = sorted({"SPY", "EFA", "IEF", "TLT", "GLD", "DBC", "VNQ", "HYG", "QQQ", "IWM", "EEM", "CPER", "VIXY", *SECTORS})
 SECTOR = {s: k for k, l in {
     "tek": "AAPL MSFT NVDA AVGO AMD CRM ORCL CSCO INTC QCOM TXN ADBE IBM", "bank": "JPM BAC GS MS", "kort": "V MA",
     "medicin": "JNJ MRK PFE ABT LLY UNH", "olie": "XOM CVX COP", "hverdag": "PG KO PEP", "butik": "COST WMT TGT HD LOW",
     "forbrug": "MCD SBUX NKE", "industri": "GE CAT BA HON UPS", "medie": "GOOGL META NFLX DIS"}.items() for s in l.split()}
+YEAR = 13 * 252
 
 
-def ret(D, s, i, n):
-    a, b = D.C[i - n, D.ix[s]], D.C[i, D.ix[s]]
-    return b / a - 1 if a == a and b == b else np.nan
-
-
-def equal(names, total=1.0, slots=None):
-    return {s: total / (slots or len(names)) for s in names}
-
-
-def dual_momentum(D, i, p, mem, first):
-    if not (first or D.month_end(i)):
+def change(mem, own, weight):
+    """Et nyt mål, men kun når listen er en anden end før."""
+    own = sorted(own)
+    if own == mem.get("own", []):
         return None
-    us, world, safe = ret(D, "SPY", i, p), ret(D, "EFA", i, p), ret(D, "BIL", i, p)
-    return {("SPY" if us >= world else "EFA") if max(us, world) > safe else "AGG": 1.0}
+    mem["own"] = own
+    return {s: weight for s in own}
 
 
-def five_baskets(D, i, p, mem, first):
-    if not (first or D.month_end(i)):
+def keep_top(ranked, held, slots, slack):
+    """Behold det, der stadig ligger blandt de bedste `slack`, og fyld op fra toppen."""
+    own = [s for s in ranked[:slack] if s in held][:slots]
+    return own + [s for s in ranked if s not in own][:slots - len(own)]
+
+
+def dual_momentum(G, t, p, mem):
+    r = {s: G.ret(t, s, p) for s in MARKETS}
+    r = {s: v for s, v in r.items() if v == v}
+    best, now = max(r, key=r.get), (mem.get("own") or [None])[0]
+    if now and r.get(now, -1) > -0.002 and r[best] - r[now] < 0.004:
         return None
-    return {s: 0.2 for s in ("SPY", "EFA", "IEF", "DBC", "VNQ") if D.C[i, D.ix[s]] > D.C[i - p + 1:i + 1, D.ix[s]].mean()}
+    return change(mem, [best] if r[best] > 0.002 else [], 1.0)
 
 
-def sector_rotation(D, i, p, mem, first):
-    if not (first or D.month_end(i)):
+def five_baskets(G, t, p, mem):
+    own = []
+    for s in ("SPY", "EFA", "IEF", "DBC", "VNQ"):
+        gap = G.px(t, s) / G.mean(t, s, p) - 1
+        if gap > (-0.002 if s in mem.get("own", []) else 0.002):
+            own.append(s)
+    return change(mem, own, 0.2)
+
+
+def sector_rotation(G, t, p, mem):
+    r = {s: G.ret(t, s, p) for s in SECTORS}
+    ranked = sorted((s for s in r if r[s] > 0), key=r.get, reverse=True)
+    return change(mem, keep_top(ranked, mem.get("own", []), 3, 5), 1 / 3)
+
+
+def turn_of_month(G, t, p, mem):
+    d = int(G.day[t]) + (G.left(t) == 0)        # dagen, hvor der handles
+    m = [k for k, x in enumerate(G.sessions) if x[:7] == G.sessions[d][:7]]
+    if m[-1] - d < p or d - m[0] < 3:
+        return change(mem, ["SPY"], 1.0)
+    left, k = G.left(t), G.ix["SPY"]
+    if left == 3 and G.C[t, k] / G.before(t)[k] - 1 > 0.003:
+        return change(mem, ["SPY"], 1.0)
+    return None if left == 2 else change(mem, [], 1.0)
+
+
+def overnight(G, t, p, mem):
+    left = G.left(t)
+    if left != 1:
+        return change(mem, [], 1.0)
+    up = G.px(t, "SPY") > G.mean(t, "SPY", 130)
+    if p != "alle" and (p == "optrend") != up:
         return None
-    r = {s: ret(D, s, i, p) for s in SECTORS}
-    return equal(sorted((s for s in r if r[s] == r[s]), key=r.get, reverse=True)[:3])
+    return change(mem, [max(("SPY", "QQQ", "IWM"), key=lambda s: G.C[t, G.ix[s]] / G.before(t)[G.ix[s]])], 1.0)
 
 
-def turn_of_month(D, i, p, mem, first):
-    left, gone = D.days_left(i + 1), D.day_no(i + 1)      # i morgen, når der handles
-    want = left < p or gone <= 3
-    if want == mem.get("in") and not first:
-        return None
-    mem["in"] = want
-    return {"SPY": 1.0} if want else {}
+def low_volatility(G, t, p, mem):
+    d = int(G.day[t]) - 1
+    if mem.get("day") != G.sessions[d]:         # de rolige findes én gang om dagen, graferne læses hele dagen
+        v = G.DR[d - p + 1:d + 1].std(axis=0)
+        v = np.where(G.ok(t) & (v > 0.006), v, np.nan)      # helt døde aktier er som regel ved at blive opkøbt
+        mem["day"], mem["calm"] = G.sessions[d], [G.names[k] for k in np.argsort(v)[:40] if v[k] == v[k]]
+    r = {s: G.ret(t, s, 65) for s in mem["calm"] if s in G.ix}
+    ranked = sorted((s for s in r if r[s] == r[s]), key=r.get, reverse=True)
+    return change(mem, keep_top(ranked, mem.get("own", []), 10, 22), 0.1)
 
 
-def overnight(D, i, p, mem, first):
-    """Ejer kun om natten. Selve handlen ved luk og åbning styres af kørslen."""
-    spy = D.C[:i + 1, D.ix["SPY"]]
-    return {"SPY": 1.0} if p == "alle" or (p == "optrend") == (spy[-1] > spy[-200:].mean()) else {}
-
-
-def low_volatility(D, i, p, mem, first):
-    if not (first or D.month_end(i)):
-        return None
-    v = np.where(D.member(i), D.vol(i, p), np.nan)
-    return equal([D.names[k] for k in np.argsort(v)[:10] if v[k] == v[k]])
-
-
-def pairs(D, i, p, mem, first):
+def pairs(G, t, p, mem):
     """Finder par i samme branche, der plejer at følges ad. Køber den billige og shorter den dyre, når de skilles."""
-    op = mem.setdefault("open", [])
-    before = [tuple(x[:2]) for x in op]
+    op, day = mem.setdefault("open", []), G.sessions[int(G.day[t])]
+    before = [x[:2] for x in op]
 
     def spread(a, b):
-        w = np.log(D.C[i - 251:i + 1, [D.ix[a], D.ix[b]]])
+        w = np.log(G.C[t - 129:t + 1, [G.ix[a], G.ix[b]]].astype(float))
         s = w[:, 0] - w[:, 1]
-        return (s[-1] - s.mean()) / s.std() if s.std() > 0 else np.nan
+        gap = s[-1] - s.mean()
+        return (gap / s.std(), abs(gap)) if s.std() > 0 else (np.nan, 0)
     keep = []
     for a, b, side, age in op:
-        z = spread(a, b)
-        if z == z and z * side < -0.5 and abs(z) < 4 and age < 60 and D.live(i, a) and D.live(i, b):
+        z = spread(a, b)[0]
+        if z * side < -0.3 and abs(z) < 5 and age < 130:
             keep.append([a, b, side, age + 1])
-    if first or D.month_end(i) or not mem.get("pairs"):
-        names = [s for s in SECTOR if s in D.ix and np.isfinite(D.C[i - 251:i + 1, D.ix[s]]).all()]
-        L = {s: np.log(D.C[i - 251:i + 1, D.ix[s]]) for s in names}
-        L = {s: v - v[0] for s, v in L.items()}
+    if mem.get("day") != day:
+        L = {s: np.log(G.C[t - 259:t + 1, G.ix[s]].astype(float)) for s in SECTOR if s in G.ix and np.isfinite(G.C[t - 259:t + 1, G.ix[s]]).all()}
+        L = {s: v - v.mean() for s, v in L.items()}
+        names = list(L)
         d = sorted((float(((L[a] - L[b]) ** 2).sum()), a, b) for k, a in enumerate(names) for b in names[k + 1:] if SECTOR[a] == SECTOR[b])
-        mem["pairs"] = [[a, b] for _, a, b in d[:20]]
+        mem["pairs"], mem["day"] = [[a, b] for _, a, b in d[:25]], day
     busy = {s for x in keep for s in x[:2]}
     for a, b in mem["pairs"]:
         if len(keep) >= 5:
             break
-        z = spread(a, b)
-        if a not in busy and b not in busy and z == z and p <= abs(z) < 4 and [a, b] not in [list(x) for x in before]:
+        if a in busy or b in busy or [a, b] in before:
+            continue
+        z, gap = spread(a, b)
+        if p <= abs(z) < 4 and gap > 0.008:       # skal kunne betale for fire handler
             keep.append([a, b, -1 if z > 0 else 1, 0])      # 1: køb a, short b
             busy |= {a, b}
     mem["open"] = keep
-    if [tuple(x[:2]) for x in keep] == before and not first:
+    if [x[:2] for x in keep] == before:
         return None
-    t = {}
+    out = {}
     for a, b, side, _ in keep:
-        t[a], t[b] = 0.2 * side, -0.2 * side
-    return t
+        out[a], out[b] = 0.2 * side, -0.2 * side
+    return out
 
 
-def volatility_control(D, i, p, mem, first):
-    r = D.R[i - 19:i + 1, D.ix["SPY"]]
-    w = round(min(1.5, p / (r.std() * 252 ** 0.5)), 2)
-    if not first and abs(w - mem.get("w", 0)) < 0.15:
+def volatility_control(G, t, p, mem):
+    w = round(float(min(1.5, p / max(G.R[t - 38:t + 1, G.ix["SPY"]].std() * YEAR ** 0.5, 0.01))), 2)
+    if abs(w - mem.get("w", 0)) < 0.15:
         return None
     mem["w"] = w
     return {"SPY": w}
 
 
-def risk_parity(D, i, p, mem, first):
-    if not (first or D.month_end(i)):
-        return None
+def risk_parity(G, t, p, mem):
     names = ["SPY", "TLT", "IEF", "GLD", "DBC"]
-    inv = 1 / D.R[i - p + 1:i + 1][:, [D.ix[s] for s in names]].std(axis=0)
-    return {s: float(w) for s, w in zip(names, inv / inv.sum())}
+    inv = 1 / np.maximum(G.R[t - p + 1:t + 1][:, [G.ix[s] for s in names]].std(axis=0), 1e-5)
+    w = {s: round(float(x), 3) for s, x in zip(names, inv / inv.sum())}
+    old = mem.get("w")
+    if old and max(abs(w[s] - old[s]) for s in names) < 0.05:
+        return None
+    mem["w"] = w
+    return w
 
 
-def news_shock(D, i, p, mem, first):
+def news_shock(G, t, p, mem):
     """Et stort spring op på høj volumen betyder, at der er kommet godt nyt. Kursen plejer at drive videre."""
-    own = mem.setdefault("own", {})
-    n = len(own)
-    for s in [s for s, d in own.items() if d >= p or not D.live(i, s)]:
-        own.pop(s)
-    for s in own:
-        own[s] += 1
-    gone, slots = n - len(own), 10 - len(own)
-    if slots > 0:
+    top, day = mem.setdefault("top", {}), G.sessions[int(G.day[t])]     # {aktie: [højeste kurs, alder]}
+    if mem.get("day") != day:
+        mem["day"], mem["done"] = day, []
+    for s in list(top):
+        x = G.px(t, s)
+        top[s] = [max(top[s][0], x), top[s][1] + 1]
+        if x < top[s][0] * (1 - p) or top[s][1] >= 130:
+            top.pop(s)
+            mem["done"].append(s)
+    if len(top) < 10 and G.left(t) >= 1:
+        past = G.same_time(t, 20)
         with np.errstate(invalid="ignore", divide="ignore"):
-            gap = D.O[i] / D.C[i - 1] - 1
-            vol = D.V[i] / np.nanmean(D.V[i - 50:i], axis=0)
-            hit = D.member(i) & (gap >= 0.04) & (D.C[i] >= D.O[i]) & (vol >= 2.5)
-        new = [D.names[k] for k in sorted(np.flatnonzero(hit), key=lambda k: -vol[k]) if D.names[k] not in own][:slots]
-        own.update({s: 0 for s in new})
-        gone += len(new)
-    return {s: 0.1 for s in own} if gone or first else None
+            vol = G.cumV[t] / G.cumV[past].mean(axis=0)
+            hit = G.ok(t) & (G.open[t] / G.before(t) >= 1.04) & (G.C[t] > G.open[t]) & (G.C[t] > G.vwap[t]) & (vol >= 2.5)
+        new = [G.names[k] for k in sorted(np.flatnonzero(hit), key=lambda k: -vol[k])]
+        for s in [s for s in new if s not in top and s not in mem["done"]][:10 - len(top)]:
+            top[s] = [G.px(t, s), 0]
+    return change(mem, top, 0.1)
 
 
-def same_month(D, i, p, mem, first):
-    """Nogle aktier plejer at klare sig godt i samme måned hvert år."""
-    if not (first or D.month_end(i)):
+def same_time(G, t, p, mem):
+    """Nogle aktier plejer at stige på samme tid af dagen. Køber dem lige før og sælger lige efter."""
+    if G.left(t) < 1:
+        return change(mem, [], 0.1)
+    r = G.R[G.same_time(t, p, 1)]
+    if len(r) < p - 2:
         return None
-    y, m = map(int, D.date(i + 1)[:7].split("-"))
-    rows = [D.month_ret(y - k, m) for k in range(1, p + 1)]
-    rows = np.array([r for r in rows if r is not None])
-    if len(rows) < 3:
-        return {}
-    score = np.where(D.member(i) & (np.isfinite(rows).sum(axis=0) >= 3), np.nanmean(np.where(np.isfinite(rows), rows, np.nan), axis=0), np.nan)
-    return equal([D.names[k] for k in np.argsort(-score)[:10] if score[k] == score[k]])
+    m, sd = r.mean(axis=0), r.std(axis=0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        score = m / sd * len(r) ** 0.5
+        hit = G.ok(t) & (m > 0.003) & (score > 3)       # skal være over det dobbelte af, hvad handlen koster
+    return change(mem, [G.names[k] for k in sorted(np.flatnonzero(hit), key=lambda k: -score[k])[:10]], 0.1)
 
 
-def buy_fear(D, i, p, mem, first):
-    v = D.fred["VIXCLS"].at(D.date(i + 1))[-10:]
-    if len(v) < 10:
+def buy_fear(G, t, p, mem):
+    fear = G.px(t, "VIXY") / G.mean(t, "VIXY", 65)
+    if mem.get("own"):
+        mem["age"] += 1
+        return change(mem, [], 1.0) if fear < 1 or mem["age"] >= 65 else None
+    if fear >= p:
+        mem["age"] = 0
+        return change(mem, ["SPY"], 1.0)
+    return None
+
+
+def economist(G, t, p, mem):
+    def rising(a, b):
+        r = G.C[t - 64:t + 1, G.ix[a]] / (G.C[t - 64:t + 1, G.ix[b]] if b else 1)
+        return bool(r[-1] > r.mean())
+    ch = [["Usikre lån klarer sig bedre end sikre", rising("HYG", "IEF")], ["Folk køber mere end det nødvendige", rising("XLY", "XLP")],
+          ["Små firmaer følger med de store", rising("IWM", "SPY")], ["Kobber stiger mere end guld", rising("CPER", "GLD")], ["Aktiemarkedet stiger", rising("SPY", None)]]
+    n = sum(b for _, b in ch)
+    want = "god" if n >= p else "blandet" if n == p - 1 else "dårlig"
+    mem["checks"], mem["same"] = ch, mem.get("same", 0) + 1 if want == mem.get("want") else 1
+    mem["want"] = want
+    if want == mem.get("state") or mem["same"] < 3 and mem.get("state"):     # tre ens svar i træk, før den skifter mening
         return None
-    if mem.get("days") is not None:
-        mem["days"] += 1
-        if v[-1] < v.mean() or mem["days"] >= 15:
-            mem["days"] = None
-            return {}
-        return None
-    if v[-1] >= p * v.mean():
-        mem["days"] = 0
-        return {"SPY": 1.0}
-    return {} if first else None
+    mem["state"] = want
+    return {"god": {"SPY": 1.0}, "blandet": {"SPY": 0.5, "IEF": 0.5}, "dårlig": {"IEF": 1.0}}[want]
 
 
-def macro_checks(D, i):
-    day = D.date(i + 1)
-    f = {k: D.fred[k].at(day) for k in ("T10Y3M", "UNRATE", "CPIAUCSL", "ICSA")}
-    u, c = f["UNRATE"], f["CPIAUCSL"]
-    m3 = np.convolve(u, np.ones(3) / 3, "valid")
-    yoy = 100 * (c[12:] / c[:-12] - 1)
-    ratio = D.C[i - 49:i + 1, D.ix["HYG"]] / D.C[i - 49:i + 1, D.ix["IEF"]]
-    return [("Rentekurven er normal", f["T10Y3M"][-1] > 0), ("Arbejdsløsheden stiger ikke", m3[-1] - m3[-13:-1].min() < 0.5),
-            ("Inflationen stiger ikke", yoy[-1] < yoy[-7] + 0.3), ("Færre nye ledige end normalt", f["ICSA"][-4:].mean() < f["ICSA"][-52:].mean() * 1.02),
-            ("Kreditmarkedet er roligt", ratio[-1] > ratio.mean())]
-
-
-def economist(D, i, p, mem, first):
-    if not (first or D.month_end(i)):
-        return None
-    ch = macro_checks(D, i)
-    mem["checks"] = [[a, bool(b)] for a, b in ch]
-    n = sum(bool(b) for _, b in ch)
-    return {"SPY": 1.0} if n >= p else {"SPY": 0.5, "IEF": 0.5} if n == p - 1 else {"IEF": 1.0}
-
-
-def anti_lottery(D, i, p, mem, first):
+def anti_lottery(G, t, p, mem):
     """Aktier med vilde spring bliver købt som lodsedler og er for dyre bagefter."""
-    if not (first or D.month_end(i)):
+    d = int(G.day[t]) - 1
+    if mem.get("day") != G.sessions[d]:
+        r = np.sort(G.DR[d - 20:d + 1], axis=0)[-5:].mean(axis=0)
+        score = np.where(G.ok(t) & np.isfinite(r), r, -np.inf)
+        mem["day"], mem["wild"] = G.sessions[d], [G.names[k] for k in np.argsort(-score)[:30] if score[k] > -np.inf]
+    held = [s for s in mem.get("own", []) if s in G.ix and G.px(t, s) < G.mean(t, s, 26) * 1.01]
+    new = [s for s in mem["wild"] if s in G.ix and s not in held and G.px(t, s) < G.mean(t, s, 26) * 0.98 and G.px(t, s) < G.vwap[t, G.ix[s]]]
+    own = change(mem, (held + new)[:p], -0.4 / p)
+    if own is None and mem.get("spy"):
         return None
-    r = np.sort(D.R[i - 20:i + 1], axis=0)[-5:].mean(axis=0)
-    score = np.where(D.member(i) & np.isfinite(r), r, -np.inf)
-    return {"SPY": 1.0, **{D.names[k]: -0.4 / p for k in np.argsort(-score)[:p] if score[k] > -np.inf}}
+    mem["spy"] = True
+    return {"SPY": 1.0, **(own or {})}
 
 
-def winter(D, i, p, mem, first):
-    m = int(D.date(i + 1)[5:7])
-    cold = m >= 11 or m <= 4
-    if cold == mem.get("cold") and not first:
-        return None
-    mem["cold"] = cold
-    return {p: 1.0} if cold else {"IEF": 1.0}
+def winter(G, t, p, mem):
+    m = int(G.sessions[int(G.day[t]) + (G.left(t) == 0)][5:7])
+    gap = G.px(t, p) / G.mean(t, p, 130) - 1
+    cold = (m >= 11 or m <= 4) and gap > (-0.006 if mem.get("own") == [p] else 0.0)
+    return change(mem, [p if cold else "IEF"], 1.0)
 
 
 class Bot:
@@ -217,34 +242,34 @@ class Bot:
 
 # text: sådan kaldes versionerne i rapporten
 BOTS = {b.id: b for b in [
-    Bot("dobbelt", "Dobbelt momentum", dual_momentum, (252, 126, 189), "Ej det marked, der har klaret sig bedst. Er begge svage, så gå i obligationer.",
-        "Vælger mellem USA og resten af verden efter det seneste års afkast.", "Skifter højst én gang om måneden.", ("12 måneders afkast", "6 måneders afkast", "9 måneders afkast")),
-    Bot("kurve", "De fem kurve", five_baskets, (210, 150, 250), "Fordel pengene på fem slags værdier, og ej kun dem i optrend.",
-        "USA, verden, obligationer, råvarer og ejendomme får 20 % hver, når kursen er over 10-måneders snit.", "Sælger en kurv, når den falder under snittet ved månedsskiftet.", ("10 måneders snit", "7 måneders snit", "12 måneders snit")),
-    Bot("sektor", "Sektorhopperen", sector_rotation, (126, 63, 252), "Stærke brancher bliver ofte ved med at være stærke.",
-        "Ejer de 3 bedste af 11 brancher.", "Vælger om hver måned.", ("6 måneders afkast", "3 måneders afkast", "12 måneders afkast")),
-    Bot("maaned", "Månedsskiftet", turn_of_month, (1, 2, 4), "Aktier stiger mest omkring månedsskiftet, når løn og pension bliver investeret.",
-        "Ejer S&P 500 fra sidste handelsdag til og med den tredje i den nye måned.", "Står i kontanter resten af tiden.", ("1 dag før", "2 dage før", "4 dage før")),
+    Bot("dobbelt", "Dobbelt momentum", dual_momentum, (65, 26, 130), "Ej det marked, der har klaret sig bedst. Falder de alle, så ej ingenting.",
+        "Sammenligner graferne for 7 markeder: USA, teknologi, små firmaer, verden, nye lande, guld og obligationer.", "Skifter, så snart et andet marked er klart stærkere.", ("5 dages graf", "2 dages graf", "10 dages graf")),
+    Bot("kurve", "De fem kurve", five_baskets, (130, 65, 195), "Fordel pengene på fem slags værdier, og ej kun dem i optrend.",
+        "USA, verden, obligationer, råvarer og ejendomme får 20 % hver, når kursen ligger over sit snit.", "Sælger en kurv, så snart den falder under snittet.", ("10 dages snit", "5 dages snit", "15 dages snit")),
+    Bot("sektor", "Sektorhopperen", sector_rotation, (65, 26, 130), "Stærke brancher bliver ofte ved med at være stærke.",
+        "Ejer de 3 stærkeste af 11 brancher, men kun hvis de stiger.", "Skifter en branche ud, når den ryger ud af top 5.", ("5 dages graf", "2 dages graf", "10 dages graf")),
+    Bot("maaned", "Månedsskiftet", turn_of_month, (1, 2, 4), "De store fonde køber på faste tidspunkter: omkring månedsskiftet og sidst på dagen.",
+        "Ejer S&P 500 omkring månedsskiftet. Ellers køber den kun den sidste time på dage, der er gået godt.", "Sælger igen kort før lukketid.", ("1 dag før", "2 dage før", "4 dage før")),
     Bot("nat", "Natteravnen", overnight, ("alle", "optrend", "nedtrend"), "En stor del af stigningerne sker, mens børsen er lukket.",
-        "Køber S&P 500 sidst på dagen.", "Sælger næste dag efter åbning. Handler hver dag og betaler for det.", ("alle nætter", "kun i optrend", "kun i nedtrend")),
+        "Køber dagens stærkeste af S&P 500, Nasdaq og små firmaer sidst på dagen.", "Sælger, når børsen åbner næste dag.", ("alle nætter", "kun i optrend", "kun i nedtrend")),
     Bot("kedelig", "Den kedelige", low_volatility, (252, 126, 63), "Rolige aktier giver mere for risikoen end vilde aktier.",
-        "Ejer de 10 aktier med mindst udsving blandt de 300 mest handlede.", "Vælger om hver måned.", ("12 måneders udsving", "6 måneders udsving", "3 måneders udsving")),
+        "Finder hver dag de 40 roligste aktier i hele markedet og ejer de 10 med den bedste graf.", "Sælger, når en aktie ikke længere er i den bedste halvdel.", ("12 måneders udsving", "6 måneders udsving", "3 måneders udsving")),
     Bot("par", "Parhandleren", pairs, (2.0, 1.5, 2.5), "To ens firmaer, der skilles, finder ofte sammen igen.",
-        "Køber den billige og shorter den dyre, når et par i samme branche er langt fra hinanden.", "Lukker, når de mødes, eller efter 60 dage.", ("afstand 2,0", "afstand 1,5", "afstand 2,5")),
+        "Køber den billige og shorter den dyre, når to grafer i samme branche er langt fra hinanden.", "Lukker, når de mødes, eller efter 10 dage.", ("afstand 2,0", "afstand 1,5", "afstand 2,5")),
     Bot("svingning", "Bremseklodsen", volatility_control, (0.15, 0.12, 0.18), "Invester meget, når markedet er roligt, og lidt, når det er uroligt.",
-        "Holder udsvinget i S&P 500 omkring 15 % om året. Låner op til 50 %, når der er ro.", "Skruer op og ned, når udsvinget ændrer sig.", ("15 % udsving", "12 % udsving", "18 % udsving")),
-    Bot("risiko", "Ligevægten", risk_parity, (60, 120, 20), "Lad ingen enkelt slags værdi bestemme det hele.",
-        "Deler risikoen mellem aktier, lange og korte obligationer, guld og råvarer.", "Justerer hver måned.", ("3 måneders udsving", "6 måneders udsving", "1 måneds udsving")),
-    Bot("nyhed", "Nyhedsjægeren", news_shock, (40, 20, 60), "Kursen reagerer for langsomt på store gode nyheder.",
-        "Køber aktier, der åbner mindst 4 % højere på mindst 2,5 gange normal volumen og holder springet dagen ud.", "Sælger efter 40 handelsdage.", ("40 dage", "20 dage", "60 dage")),
-    Bot("aarstid", "Årstidsbotten", same_month, (5, 3, 8), "Nogle aktier har en god måned, der gentager sig hvert år.",
-        "Ejer de 10 aktier, der har klaret sig bedst i samme måned de seneste år.", "Skifter alle hver måned.", ("5 års mønster", "3 års mønster", "8 års mønster")),
-    Bot("frygt", "Frygtkøberen", buy_fear, (1.15, 1.10, 1.25), "Når alle er bange, er aktier ofte for billige.",
-        "Køber S&P 500, når frygtindekset VIX springer mindst 15 % over sit 10-dages snit.", "Sælger, når frygten er under snittet, eller efter 15 dage.", ("15 % spring", "10 % spring", "25 % spring")),
-    Bot("oekonom", "Økonomen", economist, (4, 3, 5), "Aktier klarer sig bedst, når økonomien er sund.",
-        "Tjekker rentekurve, arbejdsløshed, inflation, nye ledige og kreditmarked. Ejer aktier, når mindst 4 af 5 er gode.", "Flytter over i obligationer, når økonomien skranter.", ("4 af 5 tjek", "3 af 5 tjek", "5 af 5 tjek")),
+        "Måler uroen i S&P 500 de sidste 3 dage og sigter efter et udsving på 15 % om året. Låner op til 50 %, når der er ro.", "Skruer op og ned, så snart uroen ændrer sig.", ("15 % udsving", "12 % udsving", "18 % udsving")),
+    Bot("risiko", "Ligevægten", risk_parity, (130, 260, 65), "Lad ingen enkelt slags værdi bestemme det hele.",
+        "Deler risikoen mellem aktier, lange og korte obligationer, guld og råvarer.", "Justerer, når fordelingen er blevet skæv.", ("10 dages udsving", "20 dages udsving", "5 dages udsving")),
+    Bot("nyhed", "Nyhedsjægeren", news_shock, (0.06, 0.03, 0.10), "Kursen reagerer for langsomt på store gode nyheder.",
+        "Holder øje med hele markedet. Køber aktier, der åbner mindst 4 % højere på 2,5 gange normal volumen og bliver ved med at stige.", "Sælger, når kursen er faldet fra toppen, eller efter 10 dage.", ("stop ved 6 % fald", "stop ved 3 % fald", "stop ved 10 % fald")),
+    Bot("aarstid", "Årstidsbotten", same_time, (20, 15, 10), "Nogle aktier stiger på samme tid af dagen, dag efter dag.",
+        "Leder i hele markedet efter aktier, der plejer at stige den næste halve time.", "Sælger en halv time efter og leder videre.", ("20 dages mønster", "15 dages mønster", "10 dages mønster")),
+    Bot("frygt", "Frygtkøberen", buy_fear, (1.08, 1.05, 1.12), "Når alle er bange, er aktier ofte for billige.",
+        "Køber S&P 500, når frygten (fonden VIXY) springer mindst 8 % over sit 5-dages snit.", "Sælger, når frygten er under snittet igen, eller efter 5 dage.", ("8 % spring", "5 % spring", "12 % spring")),
+    Bot("oekonom", "Økonomen", economist, (4, 3, 5), "Aktier klarer sig bedst, når markedet tror på økonomien.",
+        "Læser fem grafer: lån, forbrug, små firmaer, kobber mod guld og aktiemarkedet. Ejer aktier, når mindst 4 af 5 er gode.", "Flytter over i obligationer, når troen forsvinder.", ("4 af 5 tjek", "3 af 5 tjek", "5 af 5 tjek")),
     Bot("lotteri", "Anti-lotteriet", anti_lottery, (5, 10, 3), "Aktier med vilde spring købes som lodsedler og er for dyre.",
-        "Ejer S&P 500 og shorter de 5 aktier med de vildeste spring for 40 % af formuen.", "Vælger om hver måned.", ("5 aktier", "10 aktier", "3 aktier")),
+        "Ejer S&P 500 og shorter op til 5 af de 30 vildeste aktier for 40 % af formuen, når deres graf knækker nedad.", "Lukker en short, når aktien stiger igen.", ("5 aktier", "10 aktier", "3 aktier")),
     Bot("vinter", "Vinterbotten", winter, ("SPY", "QQQ", "XLI"), "Aktier har historisk klaret sig bedst fra november til april.",
-        "Ejer S&P 500 om vinteren.", "Skifter til obligationer fra maj til oktober.", ("S&P 500", "Nasdaq", "industri")),
+        "Ejer S&P 500 om vinteren, så længe kursen er over sit 10-dages snit.", "Skifter til obligationer, når kursen falder under snittet, og fra maj til oktober.", ("S&P 500", "Nasdaq", "industri")),
 ]}

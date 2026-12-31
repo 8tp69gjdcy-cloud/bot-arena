@@ -1,10 +1,10 @@
 """Læring: hver bot har tre versioner af sin strategi, og alle tre bliver fulgt i skyggen.
 
-Én gang om måneden må botten skifte til en anden version. Det kræver, at den har været bedre de sidste to år,
+Én gang om ugen må botten skifte til en anden version. Det kræver, at den har været bedre det sidste år,
 og at forskellen er for stor til at være tilfældig (t-værdi over 2). Ellers jager botten bare held."""
 import numpy as np
 
-WINDOW, PROOF = 504, 2.0
+WINDOW, PROOF = 252, 2.0
 
 
 def compare(ret, now, end):
