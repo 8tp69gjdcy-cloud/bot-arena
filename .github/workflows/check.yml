@@ -22,4 +22,4 @@ jobs:
         env:
           ALPACA_A_KEY: ${{ secrets.ALPACA_A_KEY }}
           ALPACA_A_SECRET: ${{ secrets.ALPACA_A_SECRET }}
-        run: python bots/run.py --check
+        run: python bots/diag.py
