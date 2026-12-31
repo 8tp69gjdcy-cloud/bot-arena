@@ -93,5 +93,100 @@
     "plan": "Jeg bliver ved med »Nasdaq«."
    }
   }
+ },
+ {
+  "date": "2026-12-31",
+  "bots": {
+   "dobbelt": {
+    "went": "Nummer 12 af 15. 0,00 % siden sidste rapport og -0,46 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på SPY (-46 USD).",
+    "learned": "Min version »5 dages graf« har været den bedste af mine tre det sidste år med -10,2 % om året.",
+    "plan": "Jeg bliver ved med »5 dages graf«. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "kurve": {
+    "went": "Nummer 7 af 15. 0,00 % siden sidste rapport og -0,14 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på SPY (-9 USD) og VNQ (-5 USD).",
+    "learned": "Version »5 dages snit« har givet +4,7 % om året det sidste år mod +3,1 % for min egen, »10 dages snit«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »10 dages snit«."
+   },
+   "sektor": {
+    "went": "Nummer 10 af 15. 0,00 % siden sidste rapport og -0,32 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på XLP (-12 USD), XLV (-12 USD) og XLE (-9 USD).",
+    "learned": "Version »5 dages graf« har givet +0,5 % om året det sidste år mod -3,1 % for min egen, »10 dages graf«.",
+    "plan": "Jeg skifter til »5 dages graf« fra næste handelsdag."
+   },
+   "maaned": {
+    "went": "Nummer 2 af 15. 0,00 % siden sidste rapport og 0,00 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Version »4 dage før« har givet +6,8 % om året det sidste år mod +5,9 % for min egen, »1 dag før«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »1 dag før«."
+   },
+   "nat": {
+    "went": "Nummer 3 af 15. 0,00 % siden sidste rapport og 0,00 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Min version »kun i nedtrend« har været den bedste af mine tre det sidste år med +11,6 % om året.",
+    "plan": "Jeg skifter til »alle nætter« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "kedelig": {
+    "went": "Nummer 9 af 15. 0,00 % siden sidste rapport og -0,21 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Version »12 måneders udsving« har givet -10,2 % om året det sidste år mod -12,1 % for min egen, »6 måneders udsving«.",
+    "plan": "Jeg skifter til »12 måneders udsving« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "par": {
+    "went": "Nummer 4 af 15. 0,00 % siden sidste rapport og 0,00 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Version »afstand 1,5« har givet +0,9 % om året det sidste år mod -5,1 % for min egen, »afstand 2,5«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg skifter til »afstand 2,0« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "svingning": {
+    "went": "Nummer 11 af 15. 0,00 % siden sidste rapport og -0,41 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på SPY (-41 USD).",
+    "learned": "Min version »18 % udsving« har været den bedste af mine tre det sidste år med +1,0 % om året.",
+    "plan": "Jeg skifter til »15 % udsving« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "risiko": {
+    "went": "Nummer 6 af 15. 0,00 % siden sidste rapport og -0,11 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på SPY (-5 USD).",
+    "learned": "Version »20 dages udsving« har givet -0,1 % om året det sidste år mod -1,1 % for min egen, »10 dages udsving«.",
+    "plan": "Jeg skifter til »20 dages udsving« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "nyhed": {
+    "went": "Nummer 1 af 15. 0,00 % siden sidste rapport og +0,27 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Min version »stop ved 3 % fald« har været den bedste af mine tre det sidste år med -19,8 % om året.",
+    "plan": "Jeg skifter til »stop ved 6 % fald« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "aarstid": {
+    "went": "Nummer 8 af 15. 0,00 % siden sidste rapport og -0,17 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på BBAI (-16 USD), WULF (-12 USD) og ONDS (-9 USD).",
+    "learned": "Version »20 dages mønster« har givet -40,5 % om året det sidste år mod -54,1 % for min egen, »15 dages mønster«.",
+    "plan": "Jeg skifter til »20 dages mønster« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "frygt": {
+    "went": "Nummer 5 af 15. 0,00 % siden sidste rapport og 0,00 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Version »8 % spring« har givet +10,7 % om året det sidste år mod +9,8 % for min egen, »5 % spring«.",
+    "plan": "Jeg skifter til »8 % spring« fra næste handelsdag."
+   },
+   "oekonom": {
+    "went": "Nummer 13 af 15. 0,00 % siden sidste rapport og -0,46 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på SPY (-46 USD).",
+    "learned": "Min version »3 af 5 tjek« har været den bedste af mine tre det sidste år med +4,7 % om året.",
+    "plan": "Jeg skifter til »4 af 5 tjek« fra næste handelsdag."
+   },
+   "lotteri": {
+    "went": "Nummer 15 af 15. 0,00 % siden sidste rapport og -0,64 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på SPY (-46 USD) og IONQ (-22 USD).",
+    "learned": "Version »3 aktier« har givet +272,0 % om året det sidste år mod +159,0 % for min egen, »5 aktier«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »5 aktier«."
+   },
+   "vinter": {
+    "went": "Nummer 14 af 15. 0,00 % siden sidste rapport og -0,53 % i alt. S&P 500 har givet -0,46 %.",
+    "wrong": "Tabte mest på QQQ (-53 USD).",
+    "learned": "Version »industri« har givet +8,0 % om året det sidste år mod -5,1 % for min egen, »Nasdaq«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg skifter til »S&P 500« fra næste handelsdag. Pas på: jeg tabte penge i testen på fortiden."
+   }
+  }
  }
 ]

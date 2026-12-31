@@ -2,45 +2,45 @@
  {
   "id": "dobbelt",
   "name": "Dobbelt momentum",
-  "idea": "Ej det marked, der har klaret sig bedst. Er begge svage, så gå i obligationer.",
-  "how": "Vælger mellem USA og resten af verden efter det seneste års afkast.",
-  "exits": "Skifter højst én gang om måneden.",
+  "idea": "Ej det marked, der har klaret sig bedst. Falder de alle, så ej ingenting.",
+  "how": "Sammenligner graferne for 7 markeder: USA, teknologi, små firmaer, verden, nye lande, guld og obligationer.",
+  "exits": "Skifter, så snart et andet marked er klart stærkere.",
   "text": [
-   "12 måneders afkast",
-   "6 måneders afkast",
-   "9 måneders afkast"
+   "5 dages graf",
+   "2 dages graf",
+   "10 dages graf"
   ]
  },
  {
   "id": "kurve",
   "name": "De fem kurve",
   "idea": "Fordel pengene på fem slags værdier, og ej kun dem i optrend.",
-  "how": "USA, verden, obligationer, råvarer og ejendomme får 20 % hver, når kursen er over 10-måneders snit.",
-  "exits": "Sælger en kurv, når den falder under snittet ved månedsskiftet.",
+  "how": "USA, verden, obligationer, råvarer og ejendomme får 20 % hver, når kursen ligger over sit snit.",
+  "exits": "Sælger en kurv, så snart den falder under snittet.",
   "text": [
-   "10 måneders snit",
-   "7 måneders snit",
-   "12 måneders snit"
+   "10 dages snit",
+   "5 dages snit",
+   "15 dages snit"
   ]
  },
  {
   "id": "sektor",
   "name": "Sektorhopperen",
   "idea": "Stærke brancher bliver ofte ved med at være stærke.",
-  "how": "Ejer de 3 bedste af 11 brancher.",
-  "exits": "Vælger om hver måned.",
+  "how": "Ejer de 3 stærkeste af 11 brancher, men kun hvis de stiger.",
+  "exits": "Skifter en branche ud, når den ryger ud af top 5.",
   "text": [
-   "6 måneders afkast",
-   "3 måneders afkast",
-   "12 måneders afkast"
+   "5 dages graf",
+   "2 dages graf",
+   "10 dages graf"
   ]
  },
  {
   "id": "maaned",
   "name": "Månedsskiftet",
-  "idea": "Aktier stiger mest omkring månedsskiftet, når løn og pension bliver investeret.",
-  "how": "Ejer S&P 500 fra sidste handelsdag til og med den tredje i den nye måned.",
-  "exits": "Står i kontanter resten af tiden.",
+  "idea": "De store fonde køber på faste tidspunkter: omkring månedsskiftet og sidst på dagen.",
+  "how": "Ejer S&P 500 omkring månedsskiftet. Ellers køber den kun den sidste time på dage, der er gået godt.",
+  "exits": "Sælger igen kort før lukketid.",
   "text": [
    "1 dag før",
    "2 dage før",
@@ -51,8 +51,8 @@
   "id": "nat",
   "name": "Natteravnen",
   "idea": "En stor del af stigningerne sker, mens børsen er lukket.",
-  "how": "Køber S&P 500 sidst på dagen.",
-  "exits": "Sælger næste dag efter åbning. Handler hver dag og betaler for det.",
+  "how": "Køber dagens stærkeste af S&P 500, Nasdaq og små firmaer sidst på dagen.",
+  "exits": "Sælger, når børsen åbner næste dag.",
   "text": [
    "alle nætter",
    "kun i optrend",
@@ -63,8 +63,8 @@
   "id": "kedelig",
   "name": "Den kedelige",
   "idea": "Rolige aktier giver mere for risikoen end vilde aktier.",
-  "how": "Ejer de 10 aktier med mindst udsving blandt de 300 mest handlede.",
-  "exits": "Vælger om hver måned.",
+  "how": "Finder hver dag de 40 roligste aktier i hele markedet og ejer de 10 med den bedste graf.",
+  "exits": "Sælger, når en aktie ikke længere er i den bedste halvdel.",
   "text": [
    "12 måneders udsving",
    "6 måneders udsving",
@@ -75,8 +75,8 @@
   "id": "par",
   "name": "Parhandleren",
   "idea": "To ens firmaer, der skilles, finder ofte sammen igen.",
-  "how": "Køber den billige og shorter den dyre, når et par i samme branche er langt fra hinanden.",
-  "exits": "Lukker, når de mødes, eller efter 60 dage.",
+  "how": "Køber den billige og shorter den dyre, når to grafer i samme branche er langt fra hinanden.",
+  "exits": "Lukker, når de mødes, eller efter 10 dage.",
   "text": [
    "afstand 2,0",
    "afstand 1,5",
@@ -87,8 +87,8 @@
   "id": "svingning",
   "name": "Bremseklodsen",
   "idea": "Invester meget, når markedet er roligt, og lidt, når det er uroligt.",
-  "how": "Holder udsvinget i S&P 500 omkring 15 % om året. Låner op til 50 %, når der er ro.",
-  "exits": "Skruer op og ned, når udsvinget ændrer sig.",
+  "how": "Måler uroen i S&P 500 de sidste 3 dage og sigter efter et udsving på 15 % om året. Låner op til 50 %, når der er ro.",
+  "exits": "Skruer op og ned, så snart uroen ændrer sig.",
   "text": [
    "15 % udsving",
    "12 % udsving",
@@ -100,55 +100,55 @@
   "name": "Ligevægten",
   "idea": "Lad ingen enkelt slags værdi bestemme det hele.",
   "how": "Deler risikoen mellem aktier, lange og korte obligationer, guld og råvarer.",
-  "exits": "Justerer hver måned.",
+  "exits": "Justerer, når fordelingen er blevet skæv.",
   "text": [
-   "3 måneders udsving",
-   "6 måneders udsving",
-   "1 måneds udsving"
+   "10 dages udsving",
+   "20 dages udsving",
+   "5 dages udsving"
   ]
  },
  {
   "id": "nyhed",
   "name": "Nyhedsjægeren",
   "idea": "Kursen reagerer for langsomt på store gode nyheder.",
-  "how": "Køber aktier, der åbner mindst 4 % højere på mindst 2,5 gange normal volumen og holder springet dagen ud.",
-  "exits": "Sælger efter 40 handelsdage.",
+  "how": "Holder øje med hele markedet. Køber aktier, der åbner mindst 4 % højere på 2,5 gange normal volumen og bliver ved med at stige.",
+  "exits": "Sælger, når kursen er faldet fra toppen, eller efter 10 dage.",
   "text": [
-   "40 dage",
-   "20 dage",
-   "60 dage"
+   "stop ved 6 % fald",
+   "stop ved 3 % fald",
+   "stop ved 10 % fald"
   ]
  },
  {
   "id": "aarstid",
   "name": "Årstidsbotten",
-  "idea": "Nogle aktier har en god måned, der gentager sig hvert år.",
-  "how": "Ejer de 10 aktier, der har klaret sig bedst i samme måned de seneste år.",
-  "exits": "Skifter alle hver måned.",
+  "idea": "Nogle aktier stiger på samme tid af dagen, dag efter dag.",
+  "how": "Leder i hele markedet efter aktier, der plejer at stige den næste halve time.",
+  "exits": "Sælger en halv time efter og leder videre.",
   "text": [
-   "5 års mønster",
-   "3 års mønster",
-   "8 års mønster"
+   "20 dages mønster",
+   "15 dages mønster",
+   "10 dages mønster"
   ]
  },
  {
   "id": "frygt",
   "name": "Frygtkøberen",
   "idea": "Når alle er bange, er aktier ofte for billige.",
-  "how": "Køber S&P 500, når frygtindekset VIX springer mindst 15 % over sit 10-dages snit.",
-  "exits": "Sælger, når frygten er under snittet, eller efter 15 dage.",
+  "how": "Køber S&P 500, når frygten (fonden VIXY) springer mindst 8 % over sit 5-dages snit.",
+  "exits": "Sælger, når frygten er under snittet igen, eller efter 5 dage.",
   "text": [
-   "15 % spring",
-   "10 % spring",
-   "25 % spring"
+   "8 % spring",
+   "5 % spring",
+   "12 % spring"
   ]
  },
  {
   "id": "oekonom",
   "name": "Økonomen",
-  "idea": "Aktier klarer sig bedst, når økonomien er sund.",
-  "how": "Tjekker rentekurve, arbejdsløshed, inflation, nye ledige og kreditmarked. Ejer aktier, når mindst 4 af 5 er gode.",
-  "exits": "Flytter over i obligationer, når økonomien skranter.",
+  "idea": "Aktier klarer sig bedst, når markedet tror på økonomien.",
+  "how": "Læser fem grafer: lån, forbrug, små firmaer, kobber mod guld og aktiemarkedet. Ejer aktier, når mindst 4 af 5 er gode.",
+  "exits": "Flytter over i obligationer, når troen forsvinder.",
   "text": [
    "4 af 5 tjek",
    "3 af 5 tjek",
@@ -159,8 +159,8 @@
   "id": "lotteri",
   "name": "Anti-lotteriet",
   "idea": "Aktier med vilde spring købes som lodsedler og er for dyre.",
-  "how": "Ejer S&P 500 og shorter de 5 aktier med de vildeste spring for 40 % af formuen.",
-  "exits": "Vælger om hver måned.",
+  "how": "Ejer S&P 500 og shorter op til 5 af de 30 vildeste aktier for 40 % af formuen, når deres graf knækker nedad.",
+  "exits": "Lukker en short, når aktien stiger igen.",
   "text": [
    "5 aktier",
    "10 aktier",
@@ -171,8 +171,8 @@
   "id": "vinter",
   "name": "Vinterbotten",
   "idea": "Aktier har historisk klaret sig bedst fra november til april.",
-  "how": "Ejer S&P 500 om vinteren.",
-  "exits": "Skifter til obligationer fra maj til oktober.",
+  "how": "Ejer S&P 500 om vinteren, så længe kursen er over sit 10-dages snit.",
+  "exits": "Skifter til obligationer, når kursen falder under snittet, og fra maj til oktober.",
   "text": [
    "S&P 500",
    "Nasdaq",
