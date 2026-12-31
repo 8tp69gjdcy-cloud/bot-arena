@@ -2,7 +2,7 @@ name: Kør bots
 
 on:
   schedule:
-    - cron: "23 13-20 * * 1-5"   # kørslen varer hele børsdagen. De senere tider tager over, hvis den første stopper
+    - cron: "23 12-20 * * 1-5"   # kørslen varer hele børsdagen. De senere tider tager over, hvis den første stopper
   workflow_dispatch:
 
 permissions:

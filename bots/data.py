@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
 NY, UTC = ZoneInfo("America/New_York"), ZoneInfo("UTC")
 STEP = timedelta(minutes=30)
 HISTORY = 25                        # handelsdage med halvtimesgrafer, før botterne må begynde
-MIN_PRICE, MIN_TURN = 5, 20e6       # aktien skal koste mindst 5 USD og omsætte for 20 mio. USD om dagen
+MIN_PRICE, MIN_TURN = 5, 50e6       # aktien skal koste mindst 5 USD og omsætte for 50 mio. USD om dagen
 
 
 def bar_times(sessions):

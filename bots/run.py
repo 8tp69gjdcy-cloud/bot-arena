@@ -64,7 +64,7 @@ class Day:
         cut = max(0, k - WARM)
         self.sessions, self.k = sessions[cut:], k - cut
         names = sorted(set(ETFS) | set(SECTOR) | set(scan.stocks(api)) | held)
-        _, C, V = api.grid(names, [s["date"] for s in self.sessions[:self.k]], "1Day")
+        _, C, V = api.daily(names, [s["date"] for s in self.sessions[:self.k]])
         use = live_names(names, C[-90:], V[-90:], held)
         self.names, self.C, self.V = [names[i] for i in use], C[:, use], V[:, use]
         self.first = self.k - HISTORY
@@ -72,8 +72,9 @@ class Day:
         self.keys = [x[0] for x in t]
         self.old = sum(x[1] < self.k for x in t)
         self.bars = [np.full((len(t), len(use)), np.nan, np.float32) for _ in range(3)]
-        for M, P in zip(self.bars, api.grid(self.names, self.keys[:self.old], "30Min")):
+        for M, P in zip(self.bars, api.half_hours(self.names, self.keys[:self.old])):
             M[:self.old] = P
+        self.have = self.old
         self.day = self.sessions[self.k - 1]["date"]
         self.marks = {s: [self.day, float(c)] for s, c in zip(self.names, C[-1, use]) if c == c}
         print(f"{self.today}: følger {len(self.names)} aktier og fonde", flush=True)
@@ -84,9 +85,10 @@ class Day:
         return sum(datetime.fromisoformat(x + "+00:00") + STEP <= now for x in self.keys)
 
     def charts(self, n):
-        if n > self.old:
-            for M, P in zip(self.bars, self.api.grid(self.names, self.keys[self.old:n], "30Min")):
-                M[self.old:n] = P
+        if n > self.have:           # kun det nye hentes
+            for M, P in zip(self.bars, self.api.half_hours(self.names, self.keys[self.have:n])):
+                M[self.have:n] = P
+            self.have = n
         return Charts(self.names, self.sessions, self.first, (self.C, self.V), [M[:n] for M in self.bars])
 
     def adjust(self, book):

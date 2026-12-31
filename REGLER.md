@@ -10,7 +10,7 @@ Den, der har tjent mest i procent, fører.
 3. De må låne og shorte, hvis det er en del af strategien. Lån koster 6,25 % om året.
 4. Hver handel koster 0,02 % for fonde og 0,07 % for aktier.
 5. De læser graferne efter hver halve time, hele børsdagen, og vælger selv, om de vil handle. De må handle så tit, de vil.
-6. De må vælge mellem alle aktier i USA, der er nemme at handle: mindst 5 USD pr. aktie og 20 mio. USD i omsætning om dagen.
+6. De må vælge mellem alle aktier i USA, der er nemme at handle: mindst 5 USD pr. aktie og 50 mio. USD i omsætning om dagen.
 7. Kurserne er 15 minutter forsinkede, fordi de er gratis. Det gælder både graferne og handlerne.
 8. Hver bot har tre versioner af sin strategi og følger dem alle i skyggen. Den må skifte version én gang om ugen, men kun når en anden har været så meget bedre det sidste år, at det næppe er held.
 9. Hver lørdag skriver de en rapport om, hvad der gik galt, og hvad de har lært.

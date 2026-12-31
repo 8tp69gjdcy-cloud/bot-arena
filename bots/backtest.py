@@ -6,7 +6,7 @@ import numpy as np
 import learn
 import scan
 from book import START, Book
-from data import DATA, HISTORY, Charts, bar_times, live_names
+from data import DATA, HISTORY, Charts, bar_times, liquid, live_names
 from strategies import BOTS, ETFS, SECTOR
 
 DAYS, WARM = 250, 260       # dage i testen, og dage med dagskurser før den
@@ -66,13 +66,15 @@ def load(api):
     cut = last - DAYS - HISTORY - WARM + 1
     sessions, last = sessions[cut:], last - cut
     names = sorted(set(ETFS) | set(SECTOR) | set(scan.stocks(api, gone=True)))
-    _, C, V = api.grid(names, [s["date"] for s in sessions[:last + 1]], "1Day")
+    _, C, V = api.daily(names, [s["date"] for s in sessions[:last + 1]])
     use = live_names(names, C, V)
     names, C, V = [names[k] for k in use], C[:, use], V[:, use]
-    print(len(names), "aktier og fonde. Henter grafer", flush=True)
     first = WARM
     keys = [x[0] for x in bar_times(sessions[:last + 1]) if x[1] >= first]
-    return Charts(names, sessions, first, (C, V), api.grid(names, keys, "30Min"))
+    good, must = liquid(C, V), np.array([s in ETFS or s in SECTOR for s in names])
+    want = {sessions[k]["date"]: [names[i] for i in np.flatnonzero(must | good[k - 22:k + 23].any(axis=0))] for k in range(first, last + 1)}
+    print(f"{len(names)} aktier og fonde, {np.mean([len(x) for x in want.values()]):.0f} om dagen. Henter grafer", flush=True)
+    return Charts(names, sessions, first, (C, V), api.half_hours(names, keys, want))
 
 
 def main():
