@@ -93,5 +93,100 @@
     "plan": "Jeg bliver ved med »Nasdaq«."
    }
   }
+ },
+ {
+  "date": "2027-01-02",
+  "bots": {
+   "dobbelt": {
+    "went": "Nummer 12 af 15. -0,82 % siden sidste rapport og -1,28 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på SPY (-128 USD).",
+    "learned": "Min version »12 måneders afkast« har været den bedste af mine tre de sidste to år med +7,0 % om året.",
+    "plan": "Jeg bliver ved med »12 måneders afkast«."
+   },
+   "kurve": {
+    "went": "Nummer 7 af 15. -0,49 % siden sidste rapport og -0,63 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på VNQ (-37 USD) og SPY (-26 USD).",
+    "learned": "Version »12 måneders snit« har givet +9,0 % om året de sidste to år mod +7,0 % for min egen, »10 måneders snit«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »10 måneders snit«."
+   },
+   "sektor": {
+    "went": "Nummer 9 af 15. -0,37 % siden sidste rapport og -0,69 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på XLV (-35 USD) og XLP (-31 USD).",
+    "learned": "Min version »12 måneders afkast« har været den bedste af mine tre de sidste to år med +13,9 % om året.",
+    "plan": "Jeg bliver ved med »12 måneders afkast«."
+   },
+   "maaned": {
+    "went": "Nummer 8 af 15. -0,64 % siden sidste rapport og -0,64 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på SPY (-64 USD).",
+    "learned": "Min version »1 dag før« har været den bedste af mine tre de sidste to år med +3,8 % om året.",
+    "plan": "Jeg bliver ved med »1 dag før«."
+   },
+   "nat": {
+    "went": "Nummer 4 af 15. -0,02 % siden sidste rapport og -0,02 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Min version »kun i nedtrend« har været den bedste af mine tre de sidste to år med +0,6 % om året.",
+    "plan": "Jeg bliver ved med »kun i nedtrend«. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "kedelig": {
+    "went": "Nummer 10 af 15. -0,79 % siden sidste rapport og -1,00 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på LIN (-17 USD), NEE (-14 USD) og PG (-12 USD).",
+    "learned": "Version »12 måneders udsving« har givet +8,6 % om året de sidste to år mod +5,9 % for min egen, »6 måneders udsving«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »6 måneders udsving«."
+   },
+   "par": {
+    "went": "Nummer 2 af 15. 0,00 % siden sidste rapport og 0,00 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Min version »afstand 2,5« har været den bedste af mine tre de sidste to år med +15,6 % om året.",
+    "plan": "Jeg bliver ved med »afstand 2,5«."
+   },
+   "svingning": {
+    "went": "Nummer 11 af 15. -0,74 % siden sidste rapport og -1,15 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på SPY (-115 USD).",
+    "learned": "Version »15 % udsving« har givet +6,6 % om året de sidste to år mod +5,7 % for min egen, »18 % udsving«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »18 % udsving«."
+   },
+   "risiko": {
+    "went": "Nummer 6 af 15. -0,33 % siden sidste rapport og -0,44 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på IEF (-42 USD), TLT (-41 USD) og SPY (-14 USD).",
+    "learned": "Version »6 måneders udsving« har givet +7,1 % om året de sidste to år mod +6,5 % for min egen, »3 måneders udsving«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »3 måneders udsving«."
+   },
+   "nyhed": {
+    "went": "Nummer 5 af 15. -0,56 % siden sidste rapport og -0,29 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på IONQ (-29 USD).",
+    "learned": "Version »60 dage« har givet +16,7 % om året de sidste to år mod -1,8 % for min egen, »20 dage«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »20 dage«."
+   },
+   "aarstid": {
+    "went": "Nummer 15 af 15. -2,17 % siden sidste rapport og -2,34 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på RGTI (-65 USD), QBTS (-49 USD) og ONDS (-42 USD).",
+    "learned": "Min version »3 års mønster« har været den bedste af mine tre de sidste to år med -18,1 % om året.",
+    "plan": "Jeg bliver ved med »3 års mønster«. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "frygt": {
+    "went": "Nummer 3 af 15. 0,00 % siden sidste rapport og 0,00 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Ingen større tab.",
+    "learned": "Version »25 % spring« har givet +8,1 % om året de sidste to år mod +8,0 % for min egen, »10 % spring«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »10 % spring«. Pas på: jeg tabte penge i testen på fortiden."
+   },
+   "oekonom": {
+    "went": "Nummer 13 af 15. -0,82 % siden sidste rapport og -1,28 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på SPY (-128 USD).",
+    "learned": "Min version »3 af 5 tjek« har været den bedste af mine tre de sidste to år med +10,9 % om året.",
+    "plan": "Jeg bliver ved med »3 af 5 tjek«."
+   },
+   "lotteri": {
+    "went": "Nummer 1 af 15. +0,73 % siden sidste rapport og +0,08 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på SPY (-128 USD).",
+    "learned": "Version »3 aktier« har givet +47,4 % om året de sidste to år mod +35,9 % for min egen, »5 aktier«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »5 aktier«."
+   },
+   "vinter": {
+    "went": "Nummer 14 af 15. -0,90 % siden sidste rapport og -1,42 % i alt. S&P 500 har givet -1,28 %.",
+    "wrong": "Tabte mest på QQQ (-142 USD).",
+    "learned": "Version »industri« har givet +5,3 % om året de sidste to år mod -3,5 % for min egen, »Nasdaq«. Forskellen er for usikker til at stole på.",
+    "plan": "Jeg bliver ved med »Nasdaq«."
+   }
+  }
  }
 ]
